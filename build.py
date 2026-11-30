@@ -85,6 +85,8 @@ PAGES = [
      "Cara memperpanjang masa kerja pekerja E-9 sampai 1 tahun 10 bulan: pengajuan majikan 60–7 hari sebelum habis dan perpanjangan izin tinggal."),
     ("rekening-bank", "panduan", "Rekening Bank", "Cara Buka Rekening Bank di Korea untuk Pekerja Asing: Dokumen dan Batas Transfer",
      "Dokumen untuk membuka rekening bank di Korea (ARC, paspor, bukti kerja), batas transaksi rekening baru (한도제한계좌), cara menaikkannya, dan bahaya meminjamkan rekening."),
+    ("sim-korea", "panduan", "SIM Korea", "Menukar SIM Indonesia ke SIM Korea: Dokumen, Biaya, dan Tes (외국면허 교환)",
+     "Cara menukar SIM Indonesia menjadi SIM Korea: apostille, dokumen, biaya, tes kesehatan dan tes tertulis (tidak ada bahasa Indonesia), dan kelas SIM yang didapat."),
     ("aplikasi-penting", "panduan", "Aplikasi Penting", "Aplikasi Penting untuk Pekerja Indonesia di Korea: Chat, Penerjemah, Peta, Taksi",
      "Aplikasi yang wajib dipunya pekerja asing di Korea: KakaoTalk, Papago, Naver Map, Kakao T, HiKorea, dan tips menghindari penipuan."),
     ("nomor-penting", "panduan", "Nomor Penting", "Nomor Telepon Penting untuk Pekerja Indonesia di Korea (Bahasa Indonesia)",
@@ -203,6 +205,10 @@ SOURCES = {
     "perpanjangan-kerja": [
         ("찾기쉬운 생활법령정보: perpanjangan masa kerja (재고용)", "https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=2042&ccfNo=3&cciNo=2&cnpClsNo=2"),
         ("Kementerian Ketenagakerjaan: perpanjangan 1 tahun 10 bulan", "https://www.moel.go.kr/local/uijeongbu/info/dataroom/view.do?bbs_seq=20220700794"),
+    ],
+    "sim-korea": [
+        ("Korea Road Traffic Authority: menukar SIM luar negeri", "https://www.safedriving.or.kr/guide/larGuide031.do?menuCode=MN-PO-1213"),
+        ("Kementerian Luar Negeri Korea: panduan penukaran SIM asing", "https://overseas.mofa.go.kr/do-ko/brd/m_5869/view.do?seq=991987"),
     ],
     "nomor-penting": [
         ("Imigrasi Korea: Pusat Informasi Orang Asing 1345", "https://www.immigration.go.kr/immigration/1530/subview.do"),
