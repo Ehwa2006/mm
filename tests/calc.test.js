@@ -193,3 +193,10 @@ test('akhir tahun: tanggungan menurunkan pajak, tidak pernah negatif', () => {
   assert.strictEqual(low.taxAfter, 0);
   assert.strictEqual(low.saving, low.taxBefore);
 });
+
+test('pertanian (pasal 63): lembur & hari libur tanpa tambahan, malam tetap +0,5', () => {
+  const r = C.monthlyPay({ hourly: 10000, overtimeHours: 10, nightHours: 10, holidayHours: 8, holidayOver8Hours: 2, agriculture: true });
+  assert.strictEqual(r.overtimePay, 100000);
+  assert.strictEqual(r.nightPay, 50000);
+  assert.strictEqual(r.holidayPay, 100000);
+});

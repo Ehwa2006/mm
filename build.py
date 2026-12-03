@@ -59,6 +59,10 @@ PAGES = [
      "Jadwal 연말정산, dokumen tanggungan keluarga di Indonesia (Kartu Keluarga), dan kalkulator berapa pajak yang dihemat jika menambah tanggungan."),
     ("pajak-berhenti-kerja", "panduan", "Pajak Saat Berhenti", "Pajak Saat Berhenti Kerja atau Pulang dari Korea: Pengembalian Pajak (중도퇴사 연말정산)",
      "Cara perhitungan ulang pajak saat berhenti kerja di tengah tahun, pengembalian pajak bersama gaji terakhir, tanggungan keluarga di Indonesia, dan batas 5 tahun."),
+    ("kerja-pertanian", "panduan", "Pertanian & Peternakan", "Kerja di Pertanian, Peternakan, Perikanan Korea: Jam Kerja dan Lembur (근로기준법 63조)",
+     "Aturan khusus pasal 63 untuk pekerja E-9 di pertanian, peternakan, dan perikanan Korea: lembur dan hari libur tergantung kontrak, upah minimum tetap wajib."),
+    ("kerja-musim-panas", "panduan", "Musim Panas", "Bekerja di Musim Panas Korea: Istirahat Wajib 20 Menit Saat 33°C (폭염)",
+     "Aturan istirahat wajib saat panas ekstrem di Korea sejak Juli 2025 (20 menit setiap 2 jam pada suhu terasa 33°C), gejala penyakit panas, dan hak pekerja asing."),
     ("kerja-musim-dingin", "panduan", "Musim Dingin", "Bekerja di Musim Dingin Korea: Keselamatan, Penyakit Akibat Dingin, dan Hak Pekerja (한파)",
      "5 aturan dasar keselamatan musim dingin di Korea, gejala hipotermia dan radang dingin, bahaya pemanas di asrama kontainer, dan hak pekerja asing jika sakit karena dingin."),
     ("sakit", "panduan", "Sakit & Cuti Sakit", "Sakit Saat Bekerja di Korea: Cuti Sakit dan Tunjangan Sakit (상병수당) untuk Pekerja Asing",
@@ -89,6 +93,8 @@ PAGES = [
      "Dokumen untuk membuka rekening bank di Korea (ARC, paspor, bukti kerja), batas transaksi rekening baru (한도제한계좌), cara menaikkannya, dan bahaya meminjamkan rekening."),
     ("sim-korea", "panduan", "SIM Korea", "Menukar SIM Indonesia ke SIM Korea: Dokumen, Biaya, dan Tes (외국면허 교환)",
      "Cara menukar SIM Indonesia menjadi SIM Korea: apostille, dokumen, biaya, tes kesehatan dan tes tertulis (tidak ada bahasa Indonesia), dan kelas SIM yang didapat."),
+    ("ponsel-korea", "panduan", "Nomor Ponsel", "Membuat Nomor Ponsel di Korea untuk Pekerja Asing: Prabayar, 알뜰폰, dan Dokumen",
+     "Cara membuat nomor ponsel Korea untuk pekerja E-9: prabayar dengan paspor, paket hemat 알뜰폰, dokumen ARC dan rekening, serta bahaya meminjamkan nama."),
     ("aplikasi-penting", "panduan", "Aplikasi Penting", "Aplikasi Penting untuk Pekerja Indonesia di Korea: Chat, Penerjemah, Peta, Taksi",
      "Aplikasi yang wajib dipunya pekerja asing di Korea: KakaoTalk, Papago, Naver Map, Kakao T, HiKorea, dan tips menghindari penipuan."),
     ("nomor-penting", "panduan", "Nomor Penting", "Nomor Telepon Penting untuk Pekerja Indonesia di Korea (Bahasa Indonesia)",
@@ -163,6 +169,14 @@ SOURCES = {
     "pajak-berhenti-kerja": [
         ("Korea Tax: perhitungan pajak untuk pekerja yang berhenti", "https://www.koreatax.org/tax/taxpayers/work/retiree_info_1.html"),
         ("Hometax (국세청 홈택스)", "https://www.hometax.go.kr/"),
+    ],
+    "kerja-pertanian": [
+        ("Undang-Undang Standar Ketenagakerjaan (근로기준법) Pasal 63", "https://www.law.go.kr/법령/근로기준법"),
+        ("Workon: jam kerja pekerja asing di pertanian dan manufaktur", "https://workon.net/guide/docs/%EC%99%B8%EA%B5%AD%EC%9D%B8-%EA%B7%BC%EB%A1%9C%EC%9E%90%EC%9D%98-%EA%B7%BC%EB%A1%9C%EC%8B%9C%EA%B0%84-%EB%B0%8F-%ED%9C%B4%EA%B2%8C-%EB%86%8D%EC%B6%95%EC%82%B0%EC%97%85-%ED%8A%B9%EB%A1%80%EC%99%80/"),
+    ],
+    "kerja-musim-panas": [
+        ("Korea.kr: istirahat wajib 20 menit setiap 2 jam saat panas ekstrem", "https://www.korea.kr/news/policyNewsView.do?newsId=148946031"),
+        ("Korea.kr: perlindungan pekerja saat panas", "https://www.korea.kr/news/policyNewsView.do?newsId=148946238"),
     ],
     "kerja-musim-dingin": [
         ("Kementerian Ketenagakerjaan: 5 aturan dasar keselamatan musim dingin", "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=18592"),

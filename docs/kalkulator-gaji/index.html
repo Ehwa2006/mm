@@ -45,6 +45,7 @@
 <h1>Kalkulator Gaji Bersih Korea 2026</h1>
 <p class="updated">Terakhir diperbarui: <time datetime="2026-12-03">3 Desember 2026</time></p>
 <p class="lead">Masukkan upah per jam dan jam lembur per bulan. Hasilnya gaji kotor, semua potongan, dan gaji bersih yang diterima.</p>
+<details class="toc"><summary>Daftar isi (5 bagian)</summary><ol><li><a href="#cara-menghitung-upah-lembur-di-korea">Cara menghitung upah lembur di Korea</a></li><li><a href="#contoh-perhitungan-lengkap">Contoh perhitungan lengkap</a></li><li><a href="#kesalahan-yang-sering-terjadi">Kesalahan yang sering terjadi</a></li><li><a href="#pertanian-peternakan-dan-perikanan">Pertanian, peternakan, dan perikanan</a></li><li><a href="#pertanyaan-umum">Pertanyaan umum</a></li></ol></details>
 <form class="card grid" onsubmit="return false">
   <div><label for="hourly">Upah per jam (₩)</label><input id="hourly" inputmode="numeric" data-money value="10.320"><div class="hint">Upah minimum 2026: ₩10.320</div></div>
   <div><label for="base">Jam dasar per bulan</label><input id="base" type="number" min="0" value="209"><div class="hint">40 jam/minggu = 209 jam</div></div>
@@ -55,6 +56,7 @@
   <div><label for="dorm">Potongan asrama/makan (₩)</label><input id="dorm" inputmode="numeric" data-money value="0"><div class="hint">Ada batasnya: <a href="../potongan-asrama/">cek di sini</a></div></div>
   <div><label for="rate">Kurs: 1 Won = berapa Rupiah</label><input id="rate" inputmode="decimal" value="11,5"><div class="hint">Cek kurs hari ini di aplikasi kiriman uang</div></div>
   <div class="check"><input id="small" type="checkbox"><label for="small">Tempat kerja kurang dari 5 pekerja</label></div>
+  <div class="check"><input id="agri" type="checkbox"><label for="agri">Pertanian, peternakan, atau perikanan</label></div>
   <div class="check"><input id="ei" type="checkbox" checked><label for="ei">Ikut asuransi pengangguran (고용보험 0,9%)</label></div>
 </form>
 <div class="card result">
@@ -103,6 +105,8 @@
   <li><strong>Jam malam tidak dimasukkan</strong> karena dianggap sudah termasuk lembur. Tambahan malam dibayar terpisah.</li>
   <li><strong>Lupa bonus rutin.</strong> Sejak Desember 2024, bonus rutin ikut menaikkan dasar upah lembur. Cek di <a href="../upah-normal/">kalkulator upah normal</a>.</li>
 </ul>
+<h2 id="pertanian-peternakan-dan-perikanan">Pertanian, peternakan, dan perikanan</h2>
+<p>Di sektor ini, tambahan 50% untuk lembur dan kerja hari libur tidak diwajibkan undang-undang (pasal 63), kecuali dijanjikan dalam kontrak. Centang opsi "Pertanian, peternakan, atau perikanan" untuk menghitung tanpa tambahan itu. Baca selengkapnya di <a href="../kerja-pertanian/">aturan kerja di pertanian</a>.</p>
 <h2 id="pertanyaan-umum">Pertanyaan umum</h2>
 <p><strong>Kenapa gaji bersih saya sedikit berbeda?</strong><br>Perusahaan memotong pajak memakai tabel resmi (간이세액표), dan sebagian upah lembur pekerja produksi bisa bebas pajak. Jadi pajak sebenarnya bisa sedikit lebih kecil. Kelebihan pajak dikembalikan lewat penyesuaian pajak tahunan (연말정산) setiap Februari.</p>
 <p><strong>Apakah pekerja asing wajib bayar pensiun nasional?</strong><br>Ya, pemegang visa E-9 ikut 국민연금. Uangnya bisa diklaim kembali saat pulang. Hitung perkiraannya di <a href="../pengembalian-pensiun/">kalkulator pengembalian pensiun</a>.</p>
@@ -112,7 +116,7 @@
 document.addEventListener('DOMContentLoaded', function () {
   function run() {
     var r = Calc.monthlyPay({ hourly: num(hourly), baseHours: num(base), overtimeHours: num(ot), nightHours: num(night),
-      holidayHours: num(hol), holidayOver8Hours: num(hol8), dormDeduction: num(dorm), exchangeRate: num(rate), smallWorkplace: small.checked, noEmploymentInsurance: !ei.checked });
+      holidayHours: num(hol), holidayOver8Hours: num(hol8), dormDeduction: num(dorm), exchangeRate: num(rate), smallWorkplace: small.checked, agriculture: agri.checked, noEmploymentInsurance: !ei.checked });
     net.textContent = won(r.net);
     netRp.textContent = r.netRupiah ? '≈ ' + rp(r.netRupiah) : '';
     msg.innerHTML = r.belowMinimum ? '<span class="warn">Upah per jam di bawah upah minimum 2026 (₩10.320).</span>' : '';
@@ -124,7 +128,7 @@ document.addEventListener('DOMContentLoaded', function () {
     itax.textContent = minus(r.deductions.incomeTax); ltax.textContent = minus(r.deductions.localTax);
     dormOut.textContent = minus(r.dormDeduction);
   }
-  [hourly, base, ot, night, hol, hol8, dorm, rate, small, ei].forEach(function (el) { el.addEventListener('input', run); });
+  [hourly, base, ot, night, hol, hol8, dorm, rate, small, agri, ei].forEach(function (el) { el.addEventListener('input', run); });
   run();
 });
 </script>
@@ -137,7 +141,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <footer>
   <div class="footer-cols">
     <div><h3>Kalkulator</h3><ul><li><a href="../kalkulator-gaji/">Gaji Bersih</a></li><li><a href="../pesangon/">Pesangon</a></li><li><a href="../pengembalian-pensiun/">Pengembalian Pensiun</a></li><li><a href="../kalkulator-tabungan/">Tabungan</a></li><li><a href="../kalkulator-shift/">Kerja Shift</a></li><li><a href="../upah-normal/">Upah Normal & Bonus</a></li><li><a href="../uang-libur-mingguan/">Uang Libur Mingguan</a></li><li><a href="../cuti-tahunan/">Cuti Tahunan</a></li><li><a href="../libur-nasional/">Libur Nasional</a></li><li><a href="../tunjangan-pengangguran/">Tunjangan Pengangguran</a></li><li><a href="../potongan-asrama/">Potongan Asrama</a></li><li><a href="../pajak-akhir-tahun/">Pajak Akhir Tahun</a></li></ul></div>
-    <div><h3>Panduan</h3><ul><li><a href="../slip-gaji/">Membaca Slip Gaji</a></li><li><a href="../batas-jam-kerja/">Batas Jam Kerja</a></li><li><a href="../pajak-berhenti-kerja/">Pajak Saat Berhenti</a></li><li><a href="../kerja-musim-dingin/">Musim Dingin</a></li><li><a href="../sakit/">Sakit & Cuti Sakit</a></li><li><a href="../hamil-melahirkan/">Hamil & Melahirkan</a></li><li><a href="../upah-minimum/">Upah Minimum</a></li><li><a href="../pindah-kerja/">Pindah Kerja</a></li><li><a href="../gaji-tidak-dibayar/">Gaji Tidak Dibayar</a></li><li><a href="../kecelakaan-kerja/">Kecelakaan Kerja</a></li><li><a href="../asuransi-kesehatan/">Asuransi Kesehatan</a></li><li><a href="../asuransi-khusus-eps/">4 Asuransi EPS</a></li><li><a href="../pekerja-setia/">Pekerja Setia</a></li><li><a href="../alur-eps/">Alur EPS</a></li><li><a href="../kartu-arc/">Kartu ARC</a></li><li><a href="../perpanjangan-kerja/">Perpanjangan Kerja</a></li><li><a href="../rekening-bank/">Rekening Bank</a></li><li><a href="../sim-korea/">SIM Korea</a></li><li><a href="../aplikasi-penting/">Aplikasi Penting</a></li><li><a href="../nomor-penting/">Nomor Penting</a></li></ul></div>
+    <div><h3>Panduan</h3><ul><li><a href="../slip-gaji/">Membaca Slip Gaji</a></li><li><a href="../batas-jam-kerja/">Batas Jam Kerja</a></li><li><a href="../pajak-berhenti-kerja/">Pajak Saat Berhenti</a></li><li><a href="../kerja-pertanian/">Pertanian & Peternakan</a></li><li><a href="../kerja-musim-panas/">Musim Panas</a></li><li><a href="../kerja-musim-dingin/">Musim Dingin</a></li><li><a href="../sakit/">Sakit & Cuti Sakit</a></li><li><a href="../hamil-melahirkan/">Hamil & Melahirkan</a></li><li><a href="../upah-minimum/">Upah Minimum</a></li><li><a href="../pindah-kerja/">Pindah Kerja</a></li><li><a href="../gaji-tidak-dibayar/">Gaji Tidak Dibayar</a></li><li><a href="../kecelakaan-kerja/">Kecelakaan Kerja</a></li><li><a href="../asuransi-kesehatan/">Asuransi Kesehatan</a></li><li><a href="../asuransi-khusus-eps/">4 Asuransi EPS</a></li><li><a href="../pekerja-setia/">Pekerja Setia</a></li><li><a href="../alur-eps/">Alur EPS</a></li><li><a href="../kartu-arc/">Kartu ARC</a></li><li><a href="../perpanjangan-kerja/">Perpanjangan Kerja</a></li><li><a href="../rekening-bank/">Rekening Bank</a></li><li><a href="../sim-korea/">SIM Korea</a></li><li><a href="../ponsel-korea/">Nomor Ponsel</a></li><li><a href="../aplikasi-penting/">Aplikasi Penting</a></li><li><a href="../nomor-penting/">Nomor Penting</a></li></ul></div>
     <div><h3>Situs</h3><ul><li><a href="../tentang/">Tentang</a></li><li><a href="../kontak/">Kontak</a></li><li><a href="../syarat-ketentuan/">Syarat & Disclaimer</a></li><li><a href="../kebijakan-privasi/">Kebijakan Privasi</a></li></ul></div>
   </div>
   <p>Hasil perhitungan adalah perkiraan dan bisa berbeda dari slip gaji atau pembayaran resmi. Situs ini bukan situs resmi pemerintah Korea atau Indonesia. Berdasarkan aturan Korea tahun 2026.</p>

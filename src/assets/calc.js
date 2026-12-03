@@ -81,12 +81,16 @@
     var holiday = Math.max(0, +opts.holidayHours || 0);
     var holidayOver8 = Math.max(0, +opts.holidayOver8Hours || 0);
     var small = !!opts.smallWorkplace; // usaha <5 pekerja: tanpa tambahan 50%
+    // Pertanian/peternakan/perikanan (근로기준법 63조): aturan jam kerja, lembur dan hari libur tidak berlaku,
+    // tetapi tambahan kerja malam tetap dihitung (tafsiran Kementerian), kecuali kontrak memberi lebih.
+    var agri = !!opts.agriculture;
+    var noPremium = small || agri;
 
     var basePay = Math.round(hourly * baseHours);
-    var premium = small ? 1 : 1.5;
+    var premium = noPremium ? 1 : 1.5;
     var overtimePay = Math.round(hourly * overtime * premium);
     var nightPay = small ? 0 : Math.round(hourly * night * 0.5);
-    var holidayPay = Math.round(hourly * (holiday * premium + holidayOver8 * (small ? 1 : 2)));
+    var holidayPay = Math.round(hourly * (holiday * premium + holidayOver8 * (noPremium ? 1 : 2)));
     var gross = basePay + overtimePay + nightPay + holidayPay;
 
     var d = deductions(gross, opts.noEmploymentInsurance);
