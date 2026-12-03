@@ -59,6 +59,8 @@ PAGES = [
      "Jadwal 연말정산, dokumen tanggungan keluarga di Indonesia (Kartu Keluarga), dan kalkulator berapa pajak yang dihemat jika menambah tanggungan."),
     ("pajak-berhenti-kerja", "panduan", "Pajak Saat Berhenti", "Pajak Saat Berhenti Kerja atau Pulang dari Korea: Pengembalian Pajak (중도퇴사 연말정산)",
      "Cara perhitungan ulang pajak saat berhenti kerja di tengah tahun, pengembalian pajak bersama gaji terakhir, tanggungan keluarga di Indonesia, dan batas 5 tahun."),
+    ("kerja-musim-dingin", "panduan", "Musim Dingin", "Bekerja di Musim Dingin Korea: Keselamatan, Penyakit Akibat Dingin, dan Hak Pekerja (한파)",
+     "5 aturan dasar keselamatan musim dingin di Korea, gejala hipotermia dan radang dingin, bahaya pemanas di asrama kontainer, dan hak pekerja asing jika sakit karena dingin."),
     ("sakit", "panduan", "Sakit & Cuti Sakit", "Sakit Saat Bekerja di Korea: Cuti Sakit dan Tunjangan Sakit (상병수당) untuk Pekerja Asing",
      "Apa yang bisa dilakukan pekerja asing di Korea saat sakit bukan karena kerja: cuti tahunan, aturan perusahaan, dan tunjangan sakit percontohan ₩49.540 per hari."),
     ("hamil-melahirkan", "panduan", "Hamil & Melahirkan", "Cuti Melahirkan di Korea untuk Pekerja Asing: 90 Hari, Cuti Suami 20 Hari (출산휴가)",
@@ -161,6 +163,11 @@ SOURCES = {
     "pajak-berhenti-kerja": [
         ("Korea Tax: perhitungan pajak untuk pekerja yang berhenti", "https://www.koreatax.org/tax/taxpayers/work/retiree_info_1.html"),
         ("Hometax (국세청 홈택스)", "https://www.hometax.go.kr/"),
+    ],
+    "kerja-musim-dingin": [
+        ("Kementerian Ketenagakerjaan: 5 aturan dasar keselamatan musim dingin", "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=18592"),
+        ("Korea.kr: penyesuaian jam kerja saat peringatan cuaca dingin", "https://www.korea.kr/news/policyNewsView.do?newsId=148954812"),
+        ("Korea.kr: cek pencegahan penyakit akibat dingin", "https://www.korea.kr/news/policyNewsView.do?newsId=148954862"),
     ],
     "sakit": [
         ("Kementerian Kesehatan: program percontohan tunjangan sakit", "https://www.mohw.go.kr/menu.es?mid=a10705020300"),
