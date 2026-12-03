@@ -29,20 +29,23 @@
 </head>
 <body>
 <header>
-  <a class="logo" href="../"><img src="../assets/favicon.svg" alt="" width="24" height="24">Hitung Gaji Korea</a>
-  <nav>
+ <div class="header-inner">
+  <a class="logo" href="../"><img src="../assets/favicon.svg" alt="" width="26" height="26">Hitung Gaji Korea</a>
+  <nav aria-label="Menu utama">
     <a href="../kalkulator-gaji/">Gaji Bersih</a>
     <a href="../pesangon/">Pesangon</a>
     <a href="../pengembalian-pensiun/" aria-current="page">Pengembalian Pensiun</a>
     <a href="../kalkulator-tabungan/">Tabungan</a>
     <a href="../">Semua</a>
   </nav>
+ </div>
 </header>
 <main>
 <nav class="crumb" aria-label="breadcrumb"><a href="../">Beranda</a> › <span>Kalkulator</span> › <span>Pengembalian Pensiun</span></nav>
 <h1>Kalkulator Pengembalian Pensiun Korea (반환일시금)</h1>
 <p class="updated">Terakhir diperbarui: <time datetime="2026-12-03">3 Desember 2026</time></p>
 <p class="lead">Pekerja visa E-9 bisa mengambil kembali iuran pensiun nasional Korea (국민연금), termasuk bagian majikan dan bunganya, saat pulang ke Indonesia.</p>
+<details class="toc"><summary>Daftar isi (7 bagian)</summary><ol><li><a href="#siapa-yang-bisa-klaim">Siapa yang bisa klaim?</a></li><li><a href="#cara-klaim">Cara klaim</a></li><li><a href="#batas-waktu-klaim-5-tahun">Batas waktu klaim: 5 tahun</a></li><li><a href="#kenapa-iuran-naik-tahun-2026">Kenapa iuran naik tahun 2026?</a></li><li><a href="#contoh-perhitungan">Contoh perhitungan</a></li><li><a href="#kesalahan-yang-sering-terjadi">Kesalahan yang sering terjadi</a></li><li><a href="#pertanyaan-umum">Pertanyaan umum</a></li></ol></details>
 <form class="card grid" onsubmit="return false">
   <div><label for="wage">Gaji kotor rata-rata per bulan (₩)</label><input id="wage" inputmode="numeric" data-money value="2.800.000"></div>
   <div><label for="from">Bulan mulai kerja</label><input id="from" type="month" value="2023-05"></div>
@@ -60,19 +63,19 @@
   </table>
 </div>
 <div class="ad-slot"></div>
-<h2>Siapa yang bisa klaim?</h2>
+<h2 id="siapa-yang-bisa-klaim">Siapa yang bisa klaim?</h2>
 <p>Pemegang visa E-9 (EPS), E-8, dan H-2 bisa menerima pengembalian sekaligus (반환일시금) saat meninggalkan Korea. Uang yang kembali adalah iuran Anda sendiri, iuran majikan, dan bunga sesuai suku bunga deposito 3 tahun. Kalkulator ini memakai perkiraan bunga 3% per tahun, jadi angka resminya bisa berbeda.</p>
-<h2>Cara klaim</h2>
+<h2 id="cara-klaim">Cara klaim</h2>
 <ol>
   <li>Sebelum pulang, datang ke kantor National Pension Service (국민연금공단) terdekat, atau telepon 1355 (ada layanan bahasa asing).</li>
   <li>Bawa paspor, kartu registrasi orang asing (ARC), tiket pesawat, dan buku rekening bank.</li>
   <li>Uang dikirim ke rekening Korea atau Indonesia setelah Anda keluar dari Korea. Ada juga layanan di Bandara Incheon Terminal 1.</li>
 </ol>
-<h2>Batas waktu klaim: 5 tahun</h2>
+<h2 id="batas-waktu-klaim-5-tahun">Batas waktu klaim: 5 tahun</h2>
 <p>Hak atas pengembalian sekaligus hilang jika tidak diklaim dalam <strong>5 tahun</strong> sejak hak itu muncul (biasanya sejak Anda meninggalkan Korea). Uang hanya dibayar setelah keberangkatan Anda dipastikan, tetapi permohonan bisa diajukan sebelum berangkat dengan menunjukkan tiket pesawat untuk keberangkatan dalam 1 bulan. Jangan menunda klaim.</p>
-<h2>Kenapa iuran naik tahun 2026?</h2>
+<h2 id="kenapa-iuran-naik-tahun-2026">Kenapa iuran naik tahun 2026?</h2>
 <p>Reformasi pensiun Korea menaikkan iuran total dari 9% menjadi 9,5% mulai 2026, dan naik 0,5% setiap tahun sampai 13%. Karena iuran majikan ikut dikembalikan, uang pensiun yang bisa diklaim juga makin besar.</p>
-<h2>Contoh perhitungan</h2>
+<h2 id="contoh-perhitungan">Contoh perhitungan</h2>
 <p>Budi bekerja di Korea dari Mei 2023 sampai April 2026 (36 bulan) dengan gaji kotor rata-rata ₩2.800.000 per bulan.</p>
 <table class="card">
   <tr><td>Iuran 2023–2025 (9% × ₩2.800.000 × 32 bulan)</td><td>₩8.064.000</td></tr>
@@ -82,13 +85,13 @@
   <tr><td><strong>Perkiraan pengembalian</strong></td><td><strong>± ₩9.525.110</strong> (≈ Rp109 juta dengan kurs Rp11,5)</td></tr>
 </table>
 <p>Jika Budi bekerja penuh 4 tahun 10 bulan (58 bulan) dengan gaji yang sama, pengembaliannya sekitar ₩15,8 juta. Separuh dari uang ini adalah iuran majikan, jadi pengembalian pensiun sering menjadi salah satu uang terbesar yang dibawa pulang.</p>
-<h2>Kesalahan yang sering terjadi</h2>
+<h2 id="kesalahan-yang-sering-terjadi">Kesalahan yang sering terjadi</h2>
 <ul>
   <li><strong>Lupa mengklaim.</strong> Banyak pekerja pulang tanpa mengklaim, lalu batas 5 tahun lewat dan uangnya hilang.</li>
   <li><strong>Mengira hanya iuran sendiri yang kembali.</strong> Iuran majikan ikut dikembalikan, ditambah bunga.</li>
   <li><strong>Rekening Korea sudah ditutup.</strong> Pastikan rekening tujuan (Korea atau Indonesia) sudah didaftarkan dan masih aktif. Lihat <a href="../rekening-bank/">rekening bank</a>.</li>
 </ul>
-<h2>Pertanyaan umum</h2>
+<h2 id="pertanyaan-umum">Pertanyaan umum</h2>
 <p><strong>Saya pernah pindah majikan, apakah iurannya hilang?</strong><br>Tidak. Iuran dari semua majikan di Korea tercatat atas nama Anda di National Pension Service dan dijumlahkan saat klaim.</p>
 <p><strong>Saya berencana kembali lewat program pekerja setia, sebaiknya klaim sekarang?</strong><br>Tanyakan dulu ke NPS di 1355 sebelum pulang, karena keputusan ini memengaruhi kepesertaan Anda. Lihat <a href="../pekerja-setia/">program pekerja setia</a>.</p>
 <p><strong>Apakah ada panduan resmi dalam bahasa Indonesia?</strong><br>Ya. National Pension Service punya brosur informasi pensiun untuk orang asing dalam bahasa Indonesia. Tautannya ada di bagian sumber di bawah.</p>
@@ -109,9 +112,10 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 
+<div class="share"><p>Bermanfaat? Bagikan ke teman kerja dan keluarga</p><div class="row"><a class="btn btn-wa share-wa" target="_blank" rel="noopener" href="https://wa.me/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>Bagikan ke WhatsApp</a><button type="button" class="btn share-copy">🔗 Salin tautan</button></div></div>
 <div class="sources"><h2>Sumber resmi</h2><ul><li><a href="https://www.nps.or.kr/html/download/guide_for_foreigners_3.pdf" rel="nofollow noopener" target="_blank">National Pension Service: panduan untuk orang asing (PDF)</a></li><li><a href="https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0079M0.do" rel="nofollow noopener" target="_blank">National Pension Service: pengembalian sekaligus (반환일시금)</a></li><li><a href="https://www.nps.or.kr/html/download/nps_2018guide_indonesia.pdf" rel="nofollow noopener" target="_blank">National Pension Service: Informasi Pensiun Nasional untuk Orang Asing (bahasa Indonesia, PDF)</a></li></ul></div>
 <h2>Halaman terkait</h2>
-<div class="tools"><a class="card" href="../kalkulator-tabungan/"><strong>Tabungan</strong><br>Hitung perkiraan tabungan selama kerja di Korea 1 tahun, 3 tahun, atau 4 tahun 10 bulan, termasuk pesangon dan…</a><a class="card" href="../kalkulator-shift/"><strong>Kerja Shift</strong><br>Hitung jam lembur, jam malam (22.00–06.00), dan gaji kotor per bulan untuk kerja shift siang-malam di pabrik K…</a><a class="card" href="../upah-normal/"><strong>Upah Normal & Bonus</strong><br>Sejak putusan Mahkamah Agung Korea Desember 2024, bonus rutin termasuk upah normal sehingga upah lembur naik. …</a><a class="card" href="../uang-libur-mingguan/"><strong>Uang Libur Mingguan</strong><br>Hitung uang libur mingguan (주휴수당) di Korea: syarat 15 jam per minggu, rumus, dan contoh dengan upah minimum 20…</a></div>
+<div class="tools"><a class="card" href="../kalkulator-tabungan/" data-q="kalkulator tabungan kerja di korea: berapa uang yang dibawa pulang?"><span class="ico" aria-hidden="true">🐷</span><span><strong>Tabungan</strong> Hitung perkiraan tabungan selama kerja di Korea 1 tahun, 3 tahun, atau 4 tahun 10 bulan, termasuk pe…</span></a><a class="card" href="../kalkulator-shift/" data-q="kalkulator gaji kerja shift korea (2 shift / 3 shift): lembur dan jam malam"><span class="ico" aria-hidden="true">🌙</span><span><strong>Kerja Shift</strong> Hitung jam lembur, jam malam (22.00–06.00), dan gaji kotor per bulan untuk kerja shift siang-malam d…</span></a><a class="card" href="../upah-normal/" data-q="kalkulator upah normal korea (통상임금): bonus rutin dan upah lembur sejak putusan 2024"><span class="ico" aria-hidden="true">📈</span><span><strong>Upah Normal & Bonus</strong> Sejak putusan Mahkamah Agung Korea Desember 2024, bonus rutin termasuk upah normal sehingga upah lem…</span></a><a class="card" href="../uang-libur-mingguan/" data-q="kalkulator uang libur mingguan korea (주휴수당) 2026"><span class="ico" aria-hidden="true">📅</span><span><strong>Uang Libur Mingguan</strong> Hitung uang libur mingguan (주휴수당) di Korea: syarat 15 jam per minggu, rumus, dan contoh dengan upah …</span></a></div>
 </main>
 <footer>
   <div class="footer-cols">

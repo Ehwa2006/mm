@@ -29,14 +29,16 @@
 </head>
 <body>
 <header>
-  <a class="logo" href="../"><img src="../assets/favicon.svg" alt="" width="24" height="24">Hitung Gaji Korea</a>
-  <nav>
+ <div class="header-inner">
+  <a class="logo" href="../"><img src="../assets/favicon.svg" alt="" width="26" height="26">Hitung Gaji Korea</a>
+  <nav aria-label="Menu utama">
     <a href="../kalkulator-gaji/">Gaji Bersih</a>
     <a href="../pesangon/">Pesangon</a>
     <a href="../pengembalian-pensiun/">Pengembalian Pensiun</a>
     <a href="../kalkulator-tabungan/" aria-current="page">Tabungan</a>
     <a href="../">Semua</a>
   </nav>
+ </div>
 </header>
 <main>
 <nav class="crumb" aria-label="breadcrumb"><a href="../">Beranda</a> › <span>Kalkulator</span> › <span>Tabungan</span></nav>
@@ -63,20 +65,20 @@
   </table>
 </div>
 <div class="ad-slot"></div>
-<h2>Cara menghitung</h2>
+<h2 id="cara-menghitung">Cara menghitung</h2>
 <ul>
   <li><strong>Tabungan dari gaji</strong> = (gaji bersih − biaya hidup) × jumlah bulan. Jika Anda mengirim uang ke keluarga untuk dipakai, masukkan juga ke biaya hidup.</li>
   <li><strong>Pesangon</strong> ≈ gaji 1 bulan untuk setiap tahun kerja (hanya jika minimal 1 tahun). Detail di <a href="../pesangon/">kalkulator pesangon</a>.</li>
   <li><strong>Pengembalian pensiun</strong> ≈ 9,5% gaji kotor setiap bulan (iuran pekerja + majikan), tanpa bunga. Detail di <a href="../pengembalian-pensiun/">kalkulator pensiun</a>.</li>
 </ul>
 <p>Pilihan 9 tahun 8 bulan berlaku jika Anda ikut <a href="../pekerja-setia/">program pekerja setia</a>. Semua angka adalah perkiraan kasar, dan kurs Won–Rupiah bisa naik turun.</p>
-<h2>Tips supaya tabungan lebih banyak</h2>
+<h2 id="tips-supaya-tabungan-lebih-banyak">Tips supaya tabungan lebih banyak</h2>
 <ul>
   <li>Bandingkan biaya dan kurs beberapa layanan kirim uang sebelum transfer. Selisih kurs kecil bisa jadi jutaan Rupiah dalam beberapa tahun.</li>
   <li>Cek slip gaji setiap bulan: lembur, uang libur mingguan, dan <a href="../potongan-asrama/">potongan asrama</a>.</li>
   <li>Jangan lupa klaim semua asuransi saat pulang: <a href="../asuransi-khusus-eps/">4 asuransi khusus EPS</a>.</li>
 </ul>
-<h2>Contoh skenario 4 tahun 10 bulan</h2>
+<h2 id="contoh-skenario-4-tahun-10-bulan">Contoh skenario 4 tahun 10 bulan</h2>
 <p>Gaji kotor ₩2.800.000, gaji bersih ₩2.450.000 per bulan, kurs Rp11,5 per Won:</p>
 <table class="card">
   <tr><td><strong>Biaya hidup per bulan</strong></td><td><strong>Total dibawa pulang</strong></td></tr>
@@ -85,7 +87,7 @@
   <tr><td>₩800.000 (longgar)</td><td>± ₩124,7 juta ≈ Rp1,43 miliar</td></tr>
 </table>
 <p>Selisih biaya hidup ₩500.000 per bulan menjadi sekitar ₩29 juta dalam 58 bulan. Pesangon (± ₩13,5 juta) dan pengembalian pensiun (± ₩15,4 juta) sama di ketiga skenario, karena dihitung dari gaji kotor.</p>
-<h2>Pertanyaan umum</h2>
+<h2 id="pertanyaan-umum">Pertanyaan umum</h2>
 <p><strong>Kenapa total saya jauh lebih kecil dari angka viral di media sosial?</strong><br>Angka viral biasanya dari pekerja dengan lembur sangat banyak atau masa kerja hampir 10 tahun. Masukkan gaji dan biaya hidup Anda sendiri untuk perkiraan yang realistis.</p>
 <p><strong>Apakah kurs Rupiah memengaruhi hasil?</strong><br>Ya. Kurs berubah setiap hari. Kalkulator ini memakai kurs yang Anda masukkan untuk seluruh periode, jadi anggap hasil Rupiah sebagai gambaran kasar.</p>
 <p><strong>Bagaimana cara menabung lebih aman?</strong><br>Pisahkan rekening untuk kiriman keluarga dan untuk tabungan, kirim uang secara rutin setelah gajian, dan jangan meminjamkan rekening atau kartu kepada siapa pun. Lihat <a href="../rekening-bank/">rekening bank</a>.</p>
@@ -105,9 +107,10 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 
+<div class="share"><p>Bermanfaat? Bagikan ke teman kerja dan keluarga</p><div class="row"><a class="btn btn-wa share-wa" target="_blank" rel="noopener" href="https://wa.me/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>Bagikan ke WhatsApp</a><button type="button" class="btn share-copy">🔗 Salin tautan</button></div></div>
 <div class="sources"><h2>Sumber resmi</h2><ul><li><a href="https://www.nps.or.kr/html/download/guide_for_foreigners_3.pdf" rel="nofollow noopener" target="_blank">National Pension Service: panduan untuk orang asing (PDF)</a></li></ul></div>
 <h2>Halaman terkait</h2>
-<div class="tools"><a class="card" href="../kalkulator-shift/"><strong>Kerja Shift</strong><br>Hitung jam lembur, jam malam (22.00–06.00), dan gaji kotor per bulan untuk kerja shift siang-malam di pabrik K…</a><a class="card" href="../upah-normal/"><strong>Upah Normal & Bonus</strong><br>Sejak putusan Mahkamah Agung Korea Desember 2024, bonus rutin termasuk upah normal sehingga upah lembur naik. …</a><a class="card" href="../uang-libur-mingguan/"><strong>Uang Libur Mingguan</strong><br>Hitung uang libur mingguan (주휴수당) di Korea: syarat 15 jam per minggu, rumus, dan contoh dengan upah minimum 20…</a><a class="card" href="../cuti-tahunan/"><strong>Cuti Tahunan</strong><br>Hitung jumlah hari cuti tahunan berbayar di Korea (maksimal 25 hari) dan uang pengganti cuti yang tidak terpak…</a></div>
+<div class="tools"><a class="card" href="../kalkulator-shift/" data-q="kalkulator gaji kerja shift korea (2 shift / 3 shift): lembur dan jam malam"><span class="ico" aria-hidden="true">🌙</span><span><strong>Kerja Shift</strong> Hitung jam lembur, jam malam (22.00–06.00), dan gaji kotor per bulan untuk kerja shift siang-malam d…</span></a><a class="card" href="../upah-normal/" data-q="kalkulator upah normal korea (통상임금): bonus rutin dan upah lembur sejak putusan 2024"><span class="ico" aria-hidden="true">📈</span><span><strong>Upah Normal & Bonus</strong> Sejak putusan Mahkamah Agung Korea Desember 2024, bonus rutin termasuk upah normal sehingga upah lem…</span></a><a class="card" href="../uang-libur-mingguan/" data-q="kalkulator uang libur mingguan korea (주휴수당) 2026"><span class="ico" aria-hidden="true">📅</span><span><strong>Uang Libur Mingguan</strong> Hitung uang libur mingguan (주휴수당) di Korea: syarat 15 jam per minggu, rumus, dan contoh dengan upah …</span></a><a class="card" href="../cuti-tahunan/" data-q="kalkulator cuti tahunan korea (연차) dan uang pengganti cuti"><span class="ico" aria-hidden="true">🏖️</span><span><strong>Cuti Tahunan</strong> Hitung jumlah hari cuti tahunan berbayar di Korea (maksimal 25 hari) dan uang pengganti cuti yang ti…</span></a></div>
 </main>
 <footer>
   <div class="footer-cols">

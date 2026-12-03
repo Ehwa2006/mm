@@ -226,6 +226,18 @@ SOURCES = {
 SRC = os.path.join(ROOT, "src")
 OUT = os.path.join(ROOT, "docs")
 
+# Ikon per halaman untuk kartu di beranda dan "halaman terkait".
+ICONS = {
+    "kalkulator-gaji": "💰", "pesangon": "🎁", "pengembalian-pensiun": "🏦", "kalkulator-tabungan": "🐷",
+    "kalkulator-shift": "🌙", "upah-normal": "📈", "uang-libur-mingguan": "📅", "cuti-tahunan": "🏖️",
+    "libur-nasional": "🎉", "pajak-akhir-tahun": "🧾", "tunjangan-pengangguran": "🤝", "potongan-asrama": "🏠",
+    "slip-gaji": "📄", "batas-jam-kerja": "⏱️", "pajak-berhenti-kerja": "✈️", "kerja-musim-dingin": "❄️",
+    "sakit": "🤒", "hamil-melahirkan": "👶", "upah-minimum": "⚖️", "pindah-kerja": "🔁",
+    "gaji-tidak-dibayar": "🚨", "kecelakaan-kerja": "🩹", "asuransi-kesehatan": "🏥", "asuransi-khusus-eps": "🛡️",
+    "pekerja-setia": "⭐", "perpanjangan-kerja": "⏳", "alur-eps": "🗺️", "kartu-arc": "🪪",
+    "rekening-bank": "💳", "sim-korea": "🚗", "aplikasi-penting": "📱", "nomor-penting": "☎️",
+}
+
 # Halaman yang tampil di menu atas. Halaman lain ditautkan dari beranda dan footer.
 NAV = ("kalkulator-gaji", "pesangon", "pengembalian-pensiun", "kalkulator-tabungan")
 
@@ -283,7 +295,7 @@ def related(slug, group, prefix):
     idx = [p[0] for p in PAGES].index(slug)
     ordered = [p for p in same if [q[0] for q in PAGES].index(p[0]) > idx] + \
               [p for p in same if [q[0] for q in PAGES].index(p[0]) < idx]
-    items = "".join(f'<a class="card" href="{prefix}{p[0]}/"><strong>{p[2]}</strong><br>{html.escape(p[4][:110])}…</a>'
+    items = "".join(f'<a class="card" href="{prefix}{p[0]}/"><strong>{p[2]}</strong><br>{html.escape(p[4][:100])}…</a>'
                     for p in ordered[:4])
     return f'<h2>Halaman terkait</h2>\n<div class="tools">{items}</div>'
 
@@ -297,13 +309,65 @@ def sources_block(slug):
     return f'<div class="sources"><h2>Sumber resmi</h2><ul>{items}</ul></div>'
 
 
+def slugify(text):
+    text = re.sub(r"<[^>]+>", "", text).lower()
+    return re.sub(r"[^a-z0-9]+", "-", text).strip("-")[:60] or "bagian"
+
+
+def add_heading_ids(body):
+    """Beri id pada setiap <h2> supaya bisa ditautkan dari daftar isi."""
+    used = set()
+
+    def repl(m):
+        base = slugify(m.group(1))
+        sid, n = base, 2
+        while sid in used:
+            sid, n = f"{base}-{n}", n + 1
+        used.add(sid)
+        return f'<h2 id="{sid}">{m.group(1)}</h2>'
+    return re.sub(r"<h2>(.*?)</h2>", repl, body)
+
+
+def table_of_contents(body):
+    heads = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body)
+    if len(heads) < 5:
+        return ""
+    items = "".join(f'<li><a href="#{i}">{strip_tags(t)}</a></li>' for i, t in heads)
+    return f'<details class="toc"><summary>Daftar isi ({len(heads)} bagian)</summary><ol>{items}</ol></details>\n'
+
+
+def decorate_cards(body):
+    """Tambahkan ikon dan kata kunci pencarian pada kartu tautan ke halaman lain."""
+    titles = {p[0]: p[3] for p in PAGES}
+
+    def repl(m):
+        href, slug, inner = m.group(1), m.group(2), m.group(3)
+        inner = inner.replace("<br>", " ", 1)
+        icon = ICONS.get(slug, "📌")
+        q = html.escape(strip_tags(titles.get(slug, "")).lower())
+        return (f'<a class="card" href="{href}" data-q="{q}"><span class="ico" aria-hidden="true">{icon}</span>'
+                f'<span>{inner}</span></a>')
+    return re.sub(r'<a class="card" href="((?:\.\./|/)?([a-z0-9-]+)/)">(.*?)</a>', repl, body, flags=re.S)
+
+
+SHARE_ICON = ('<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>')
+
+
+def share_block(slug, group):
+    if not slug or group == "situs":
+        return ""
+    return ('<div class="share"><p>Bermanfaat? Bagikan ke teman kerja dan keluarga</p><div class="row">'
+            f'<a class="btn btn-wa share-wa" target="_blank" rel="noopener" href="https://wa.me/">{SHARE_ICON}Bagikan ke WhatsApp</a>'
+            '<button type="button" class="btn share-copy">🔗 Salin tautan</button></div></div>')
+
+
 def strip_tags(s):
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", s)).strip()
 
 
 def faq_schema(body):
     """Ambil pasangan tanya-jawab dari bagian 'Pertanyaan umum' (<p><strong>Q</strong><br>A</p>)."""
-    m = re.search(r"<h2>Pertanyaan umum</h2>(.*?)(?=<h2>|<script|$)", body, re.S)
+    m = re.search(r"<h2[^>]*>Pertanyaan umum</h2>(.*?)(?=<h2|<script|$)", body, re.S)
     if not m:
         return None
     pairs = re.findall(r"<p><strong>(.*?)</strong><br>(.*?)</p>", m.group(1), re.S)
@@ -356,6 +420,10 @@ def render(slug, group, name, title, desc, body, updated, prefix=None):
     body = body.replace("{{prefix}}", prefix)
     # Tanggal diperbarui diletakkan tepat setelah <h1>.
     body = re.sub(r"(</h1>\n)", r"\1" + meta_line.replace("\\", "\\\\"), body, count=1)
+    body = add_heading_ids(body)
+    toc = table_of_contents(body) if slug else ""
+    if toc:
+        body = re.sub(r'(<p class="lead">.*?</p>\n)', lambda m: m.group(1) + toc, body, count=1, flags=re.S)
     return f"""<!doctype html>
 <html lang="id">
 <head>
@@ -383,15 +451,18 @@ def render(slug, group, name, title, desc, body, updated, prefix=None):
 {head_extra}</head>
 <body>
 <header>
-  <a class="logo" href="{prefix}"><img src="{prefix}assets/favicon.svg" alt="" width="24" height="24">{SITE_NAME}</a>
-  <nav>
+ <div class="header-inner">
+  <a class="logo" href="{prefix}"><img src="{prefix}assets/favicon.svg" alt="" width="26" height="26">{SITE_NAME}</a>
+  <nav aria-label="Menu utama">
     {nav(slug, prefix)}
   </nav>
+ </div>
 </header>
 <main>
-{crumb}{body}
+{decorate_cards(crumb + body)}
+{share_block(slug, group)}
 {sources_block(slug)}
-{related(slug, group, prefix)}
+{decorate_cards(related(slug, group, prefix))}
 </main>
 <footer>
   <div class="footer-cols">

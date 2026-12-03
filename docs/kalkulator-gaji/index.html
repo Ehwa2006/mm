@@ -29,14 +29,16 @@
 </head>
 <body>
 <header>
-  <a class="logo" href="../"><img src="../assets/favicon.svg" alt="" width="24" height="24">Hitung Gaji Korea</a>
-  <nav>
+ <div class="header-inner">
+  <a class="logo" href="../"><img src="../assets/favicon.svg" alt="" width="26" height="26">Hitung Gaji Korea</a>
+  <nav aria-label="Menu utama">
     <a href="../kalkulator-gaji/" aria-current="page">Gaji Bersih</a>
     <a href="../pesangon/">Pesangon</a>
     <a href="../pengembalian-pensiun/">Pengembalian Pensiun</a>
     <a href="../kalkulator-tabungan/">Tabungan</a>
     <a href="../">Semua</a>
   </nav>
+ </div>
 </header>
 <main>
 <nav class="crumb" aria-label="breadcrumb"><a href="../">Beranda</a> › <span>Kalkulator</span> › <span>Gaji Bersih</span></nav>
@@ -76,7 +78,7 @@
   </table>
 </div>
 <div class="ad-slot"></div>
-<h2>Cara menghitung upah lembur di Korea</h2>
+<h2 id="cara-menghitung-upah-lembur-di-korea">Cara menghitung upah lembur di Korea</h2>
 <p>Di tempat kerja dengan 5 pekerja atau lebih, Undang-Undang Standar Ketenagakerjaan Korea (근로기준법) mewajibkan tambahan minimal 50%:</p>
 <ul>
   <li><strong>Lembur</strong> (lebih dari 8 jam sehari atau 40 jam seminggu): upah per jam × 1,5.</li>
@@ -84,7 +86,7 @@
   <li><strong>Hari libur</strong>: sampai 8 jam × 1,5, lebih dari 8 jam × 2.</li>
 </ul>
 <p>Contoh: upah ₩10.320 dan lembur 40 jam sebulan → 40 × ₩10.320 × 1,5 = ₩619.200.</p>
-<h2>Contoh perhitungan lengkap</h2>
+<h2 id="contoh-perhitungan-lengkap">Contoh perhitungan lengkap</h2>
 <p>Upah ₩10.320 per jam, 209 jam dasar, 40 jam lembur, 20 jam kerja malam, potongan asrama ₩200.000:</p>
 <table class="card">
   <tr><td>Gaji pokok</td><td>₩2.156.880</td></tr>
@@ -96,12 +98,12 @@
   <tr><td>Asrama</td><td>₩200.000</td></tr>
   <tr><td><strong>Gaji bersih</strong></td><td><strong>₩2.328.770</strong> (≈ Rp26,8 juta dengan kurs Rp11,5)</td></tr>
 </table>
-<h2>Kesalahan yang sering terjadi</h2>
+<h2 id="kesalahan-yang-sering-terjadi">Kesalahan yang sering terjadi</h2>
 <ul>
   <li><strong>Jam malam tidak dimasukkan</strong> karena dianggap sudah termasuk lembur. Tambahan malam dibayar terpisah.</li>
   <li><strong>Lupa bonus rutin.</strong> Sejak Desember 2024, bonus rutin ikut menaikkan dasar upah lembur. Cek di <a href="../upah-normal/">kalkulator upah normal</a>.</li>
 </ul>
-<h2>Pertanyaan umum</h2>
+<h2 id="pertanyaan-umum">Pertanyaan umum</h2>
 <p><strong>Kenapa gaji bersih saya sedikit berbeda?</strong><br>Perusahaan memotong pajak memakai tabel resmi (간이세액표), dan sebagian upah lembur pekerja produksi bisa bebas pajak. Jadi pajak sebenarnya bisa sedikit lebih kecil. Kelebihan pajak dikembalikan lewat penyesuaian pajak tahunan (연말정산) setiap Februari.</p>
 <p><strong>Apakah pekerja asing wajib bayar pensiun nasional?</strong><br>Ya, pemegang visa E-9 ikut 국민연금. Uangnya bisa diklaim kembali saat pulang. Hitung perkiraannya di <a href="../pengembalian-pensiun/">kalkulator pengembalian pensiun</a>.</p>
 <p><strong>Kenapa slip gaji saya tidak ada potongan 고용보험?</strong><br>Untuk pekerja E-9, bagian tunjangan pengangguran (실업급여) dari asuransi ketenagakerjaan hanya berlaku jika Anda mendaftar. Jika tidak ada potongan 0,9%, Anda belum ikut dan tidak bisa menerima <a href="../tunjangan-pengangguran/">tunjangan pengangguran</a>.</p>
@@ -127,9 +129,10 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 
+<div class="share"><p>Bermanfaat? Bagikan ke teman kerja dan keluarga</p><div class="row"><a class="btn btn-wa share-wa" target="_blank" rel="noopener" href="https://wa.me/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>Bagikan ke WhatsApp</a><button type="button" class="btn share-copy">🔗 Salin tautan</button></div></div>
 <div class="sources"><h2>Sumber resmi</h2><ul><li><a href="https://www.minimumwage.go.kr/" rel="nofollow noopener" target="_blank">Komisi Upah Minimum Korea (최저임금위원회)</a></li><li><a href="https://www.nhis.or.kr/" rel="nofollow noopener" target="_blank">National Health Insurance Service (국민건강보험공단)</a></li><li><a href="https://www.nps.or.kr/pnsgdnc/newgdnc/getOHAE0001M1.do?menuId=MN24000897&amp;pstId=NE202500000000030479" rel="nofollow noopener" target="_blank">National Pension Service: batas dasar iuran 2026</a></li><li><a href="https://www.law.go.kr/법령/근로기준법" rel="nofollow noopener" target="_blank">Undang-Undang Standar Ketenagakerjaan (근로기준법)</a></li></ul></div>
 <h2>Halaman terkait</h2>
-<div class="tools"><a class="card" href="../pesangon/"><strong>Pesangon</strong><br>Hitung perkiraan pesangon (퇴직금) di Korea dan berapa yang dibayar asuransi kepulangan (출국만기보험) serta selisih da…</a><a class="card" href="../pengembalian-pensiun/"><strong>Pengembalian Pensiun</strong><br>Perkirakan uang pensiun nasional Korea (국민연금) yang bisa diklaim kembali saat pulang ke Indonesia, termasuk iur…</a><a class="card" href="../kalkulator-tabungan/"><strong>Tabungan</strong><br>Hitung perkiraan tabungan selama kerja di Korea 1 tahun, 3 tahun, atau 4 tahun 10 bulan, termasuk pesangon dan…</a><a class="card" href="../kalkulator-shift/"><strong>Kerja Shift</strong><br>Hitung jam lembur, jam malam (22.00–06.00), dan gaji kotor per bulan untuk kerja shift siang-malam di pabrik K…</a></div>
+<div class="tools"><a class="card" href="../pesangon/" data-q="kalkulator pesangon korea (퇴직금) &amp; asuransi kepulangan tki"><span class="ico" aria-hidden="true">🎁</span><span><strong>Pesangon</strong> Hitung perkiraan pesangon (퇴직금) di Korea dan berapa yang dibayar asuransi kepulangan (출국만기보험) serta …</span></a><a class="card" href="../pengembalian-pensiun/" data-q="kalkulator pengembalian pensiun korea (반환일시금) untuk tki"><span class="ico" aria-hidden="true">🏦</span><span><strong>Pengembalian Pensiun</strong> Perkirakan uang pensiun nasional Korea (국민연금) yang bisa diklaim kembali saat pulang ke Indonesia, te…</span></a><a class="card" href="../kalkulator-tabungan/" data-q="kalkulator tabungan kerja di korea: berapa uang yang dibawa pulang?"><span class="ico" aria-hidden="true">🐷</span><span><strong>Tabungan</strong> Hitung perkiraan tabungan selama kerja di Korea 1 tahun, 3 tahun, atau 4 tahun 10 bulan, termasuk pe…</span></a><a class="card" href="../kalkulator-shift/" data-q="kalkulator gaji kerja shift korea (2 shift / 3 shift): lembur dan jam malam"><span class="ico" aria-hidden="true">🌙</span><span><strong>Kerja Shift</strong> Hitung jam lembur, jam malam (22.00–06.00), dan gaji kotor per bulan untuk kerja shift siang-malam d…</span></a></div>
 </main>
 <footer>
   <div class="footer-cols">

@@ -29,21 +29,24 @@
 </head>
 <body>
 <header>
-  <a class="logo" href="../"><img src="../assets/favicon.svg" alt="" width="24" height="24">Hitung Gaji Korea</a>
-  <nav>
+ <div class="header-inner">
+  <a class="logo" href="../"><img src="../assets/favicon.svg" alt="" width="26" height="26">Hitung Gaji Korea</a>
+  <nav aria-label="Menu utama">
     <a href="../kalkulator-gaji/">Gaji Bersih</a>
     <a href="../pesangon/">Pesangon</a>
     <a href="../pengembalian-pensiun/">Pengembalian Pensiun</a>
     <a href="../kalkulator-tabungan/">Tabungan</a>
     <a href="../">Semua</a>
   </nav>
+ </div>
 </header>
 <main>
 <nav class="crumb" aria-label="breadcrumb"><a href="../">Beranda</a> › <span>Kalkulator</span> › <span>Pajak Akhir Tahun</span></nav>
 <h1>Penyesuaian Pajak Akhir Tahun di Korea (연말정산): Panduan untuk Pekerja Indonesia</h1>
 <p class="updated">Terakhir diperbarui: <time datetime="2026-12-03">3 Desember 2026</time></p>
 <p class="lead">Setiap Januari–Februari, pajak penghasilan tahun sebelumnya dihitung ulang. Jika Anda memasukkan keluarga di Indonesia sebagai tanggungan, pajak bisa turun dan kelebihannya dikembalikan bersama gaji Februari atau Maret.</p>
-<h2>Kalkulator: berapa hemat pajak dari tanggungan keluarga?</h2>
+<details class="toc"><summary>Daftar isi (7 bagian)</summary><ol><li><a href="#kalkulator-berapa-hemat-pajak-dari-tanggungan-keluarga">Kalkulator: berapa hemat pajak dari tanggungan keluarga?</a></li><li><a href="#jadwal-biasanya">Jadwal biasanya</a></li><li><a href="#potongan-yang-paling-berguna-untuk-pekerja-eps">Potongan yang paling berguna untuk pekerja EPS</a></li><li><a href="#dokumen-untuk-tanggungan-di-indonesia">Dokumen untuk tanggungan di Indonesia</a></li><li><a href="#contoh-hemat-pajak-dengan-1-tanggungan">Contoh: hemat pajak dengan 1 tanggungan</a></li><li><a href="#kesalahan-yang-sering-terjadi">Kesalahan yang sering terjadi</a></li><li><a href="#pertanyaan-umum">Pertanyaan umum</a></li></ol></details>
+<h2 id="kalkulator-berapa-hemat-pajak-dari-tanggungan-keluarga">Kalkulator: berapa hemat pajak dari tanggungan keluarga?</h2>
 <form class="card grid" onsubmit="return false">
   <div><label for="gross">Rata-rata gaji kotor per bulan (₩)</label><input id="gross" inputmode="numeric" data-money value="2.800.000"><div class="hint">Termasuk lembur</div></div>
   <div><label for="deps">Jumlah tanggungan yang ditambahkan</label><input id="deps" type="number" min="0" max="10" value="2"><div class="hint">Misalnya istri dan 1 anak, atau ayah dan ibu</div></div>
@@ -58,25 +61,25 @@
   <p class="hint">Termasuk pajak daerah 10%. Perkiraan dengan gaji yang sama setiap bulan.</p>
 </div>
 <div class="ad-slot"></div>
-<h2>Jadwal biasanya</h2>
+<h2 id="jadwal-biasanya">Jadwal biasanya</h2>
 <table class="card">
   <tr><td>Pertengahan Januari</td><td>Data potongan (biaya berobat, kartu, dll.) tersedia di Hometax</td></tr>
   <tr><td>Januari–Februari</td><td>Serahkan dokumen ke bagian gaji perusahaan</td></tr>
   <tr><td>Februari–Maret</td><td>Hasil masuk ke slip gaji: pengembalian (환급) atau tambahan bayar (추가 납부)</td></tr>
 </table>
-<h2>Potongan yang paling berguna untuk pekerja EPS</h2>
+<h2 id="potongan-yang-paling-berguna-untuk-pekerja-eps">Potongan yang paling berguna untuk pekerja EPS</h2>
 <ul>
   <li><strong>Tanggungan keluarga di Indonesia (부양가족 공제)</strong>: pasangan, anak, atau orang tua dengan penghasilan kecil. Setiap orang mengurangi penghasilan kena pajak ₩1.500.000. Untuk orang tua ada syarat usia (biasanya 60 tahun ke atas), untuk anak biasanya 20 tahun ke bawah.</li>
   <li><strong>Biaya berobat</strong> di Korea yang Anda bayar sendiri, jika jumlahnya besar.</li>
   <li><strong>Penggunaan kartu debit/kredit</strong> di Korea, jika melebihi 25% dari gaji setahun.</li>
 </ul>
-<h2>Dokumen untuk tanggungan di Indonesia</h2>
+<h2 id="dokumen-untuk-tanggungan-di-indonesia">Dokumen untuk tanggungan di Indonesia</h2>
 <ul>
   <li>Bukti hubungan keluarga, misalnya <strong>Kartu Keluarga</strong> atau akta kelahiran/akta nikah.</li>
   <li><strong>Terjemahan bahasa Korea</strong>. Tanyakan ke perusahaan apakah perlu legalisasi atau apostille.</li>
   <li>Siapkan sejak Desember, karena mengurus dokumen dari Indonesia butuh waktu.</li>
 </ul>
-<h2>Contoh: hemat pajak dengan 1 tanggungan</h2>
+<h2 id="contoh-hemat-pajak-dengan-1-tanggungan">Contoh: hemat pajak dengan 1 tanggungan</h2>
 <table class="card">
   <tr><td><strong>Gaji kotor per bulan</strong></td><td><strong>Pajak setahun → setelah 1 tanggungan</strong></td></tr>
   <tr><td>₩2.156.880</td><td>₩235.239 → ₩190.689 (hemat ± ₩44.550)</td></tr>
@@ -84,13 +87,13 @@
   <tr><td>₩3.500.000</td><td>₩1.839.571 → ₩1.592.071 (hemat ± ₩247.500)</td></tr>
 </table>
 <p>Semakin besar gaji dan lembur, semakin besar penghematan per tanggungan, karena tarif pajak naik dari 6% ke 15%.</p>
-<h2>Kesalahan yang sering terjadi</h2>
+<h2 id="kesalahan-yang-sering-terjadi">Kesalahan yang sering terjadi</h2>
 <ul>
   <li><strong>Dokumen dari Indonesia terlambat.</strong> Minta Kartu Keluarga dan terjemahannya sejak Desember.</li>
   <li><strong>Memasukkan keluarga yang penghasilannya besar.</strong> Tanggungan harus berpenghasilan kecil. Jika tidak memenuhi syarat, pajak ditagih kembali dengan denda.</li>
   <li><strong>Tidak mengecek slip gaji Februari/Maret.</strong> Pastikan pengembalian benar-benar dibayar.</li>
 </ul>
-<h2>Pertanyaan umum</h2>
+<h2 id="pertanyaan-umum">Pertanyaan umum</h2>
 <p><strong>Kenapa gaji Februari saya lebih kecil?</strong><br>Jika potongan pajak bulanan selama setahun lebih kecil dari pajak yang seharusnya, selisihnya dipotong saat penyesuaian akhir tahun. Ini sering terjadi jika lembur banyak. Cek baris 연말정산 di <a href="../slip-gaji/">slip gaji</a>.</p>
 <p><strong>Bolehkah orang tua dimasukkan sebagai tanggungan oleh dua saudara sekaligus?</strong><br>Tidak. Satu orang hanya boleh menjadi tanggungan satu pekerja. Jika ketahuan dobel, pajak bisa ditagih kembali dengan denda.</p>
 <p><strong>Saya berhenti kerja di tengah tahun, bagaimana?</strong><br>Penyesuaian dilakukan saat gaji terakhir. Lihat <a href="../pajak-berhenti-kerja/">pajak saat berhenti kerja</a>.</p>
@@ -107,9 +110,10 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 
+<div class="share"><p>Bermanfaat? Bagikan ke teman kerja dan keluarga</p><div class="row"><a class="btn btn-wa share-wa" target="_blank" rel="noopener" href="https://wa.me/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>Bagikan ke WhatsApp</a><button type="button" class="btn share-copy">🔗 Salin tautan</button></div></div>
 <div class="sources"><h2>Sumber resmi</h2><ul><li><a href="https://www.hometax.go.kr/" rel="nofollow noopener" target="_blank">Hometax (국세청 홈택스)</a></li><li><a href="https://www.sejungilbo.com/news/articleView.html?idxno=51407" rel="nofollow noopener" target="_blank">세정일보: FAQ penyesuaian pajak untuk pekerja asing</a></li></ul></div>
 <h2>Halaman terkait</h2>
-<div class="tools"><a class="card" href="../kalkulator-gaji/"><strong>Gaji Bersih</strong><br>Hitung gaji bersih di Korea 2026 dari upah per jam, lembur, jam malam, dan kerja hari libur. Potongan pensiun,…</a><a class="card" href="../pesangon/"><strong>Pesangon</strong><br>Hitung perkiraan pesangon (퇴직금) di Korea dan berapa yang dibayar asuransi kepulangan (출국만기보험) serta selisih da…</a><a class="card" href="../pengembalian-pensiun/"><strong>Pengembalian Pensiun</strong><br>Perkirakan uang pensiun nasional Korea (국민연금) yang bisa diklaim kembali saat pulang ke Indonesia, termasuk iur…</a><a class="card" href="../kalkulator-tabungan/"><strong>Tabungan</strong><br>Hitung perkiraan tabungan selama kerja di Korea 1 tahun, 3 tahun, atau 4 tahun 10 bulan, termasuk pesangon dan…</a></div>
+<div class="tools"><a class="card" href="../kalkulator-gaji/" data-q="kalkulator gaji korea 2026 - gaji bersih + lembur untuk tki eps"><span class="ico" aria-hidden="true">💰</span><span><strong>Gaji Bersih</strong> Hitung gaji bersih di Korea 2026 dari upah per jam, lembur, jam malam, dan kerja hari libur. Potonga…</span></a><a class="card" href="../pesangon/" data-q="kalkulator pesangon korea (퇴직금) &amp; asuransi kepulangan tki"><span class="ico" aria-hidden="true">🎁</span><span><strong>Pesangon</strong> Hitung perkiraan pesangon (퇴직금) di Korea dan berapa yang dibayar asuransi kepulangan (출국만기보험) serta …</span></a><a class="card" href="../pengembalian-pensiun/" data-q="kalkulator pengembalian pensiun korea (반환일시금) untuk tki"><span class="ico" aria-hidden="true">🏦</span><span><strong>Pengembalian Pensiun</strong> Perkirakan uang pensiun nasional Korea (국민연금) yang bisa diklaim kembali saat pulang ke Indonesia, te…</span></a><a class="card" href="../kalkulator-tabungan/" data-q="kalkulator tabungan kerja di korea: berapa uang yang dibawa pulang?"><span class="ico" aria-hidden="true">🐷</span><span><strong>Tabungan</strong> Hitung perkiraan tabungan selama kerja di Korea 1 tahun, 3 tahun, atau 4 tahun 10 bulan, termasuk pe…</span></a></div>
 </main>
 <footer>
   <div class="footer-cols">

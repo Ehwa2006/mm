@@ -27,58 +27,81 @@
 </head>
 <body>
 <header>
-  <a class="logo" href=""><img src="assets/favicon.svg" alt="" width="24" height="24">Hitung Gaji Korea</a>
-  <nav>
+ <div class="header-inner">
+  <a class="logo" href=""><img src="assets/favicon.svg" alt="" width="26" height="26">Hitung Gaji Korea</a>
+  <nav aria-label="Menu utama">
     <a href="kalkulator-gaji/">Gaji Bersih</a>
     <a href="pesangon/">Pesangon</a>
     <a href="pengembalian-pensiun/">Pengembalian Pensiun</a>
     <a href="kalkulator-tabungan/">Tabungan</a>
     <a href="">Semua</a>
   </nav>
+ </div>
 </header>
 <main>
-<h1>Kalkulator Gaji Kerja di Korea 2026</h1>
-<p class="lead">Untuk pekerja Indonesia di Korea Selatan (EPS/E-9) dan yang sedang bersiap berangkat. Gratis, tanpa daftar, dan angka yang Anda masukkan tidak dikirim ke server.</p>
-<h2>Kalkulator</h2>
+<section class="hero">
+<h1>Cek gaji, lembur, dan hak Anda di Korea</h1>
+<p class="lead">Kalkulator dan panduan gratis dalam bahasa Indonesia untuk pekerja EPS/E-9 di Korea Selatan dan yang bersiap berangkat. Tanpa daftar, angka Anda tidak dikirim ke server, dan isian tersimpan di ponsel Anda sendiri.</p>
+<div class="search">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  <input id="cari" type="search" placeholder="Cari: lembur, pesangon, pensiun, 퇴직금…" aria-label="Cari kalkulator atau panduan" autocomplete="off">
+</div>
+<div class="quick">
+  <a class="chip" href="kalkulator-gaji/">💰 Gaji bersih</a>
+  <a class="chip" href="pesangon/">🎁 Pesangon</a>
+  <a class="chip" href="pengembalian-pensiun/">🏦 Pensiun</a>
+  <a class="chip" href="kalkulator-shift/">🌙 Shift malam</a>
+  <a class="chip" href="slip-gaji/">📄 Slip gaji</a>
+</div>
+<div class="recent"></div>
+<div class="stats">
+  <div class="stat"><b>₩10.320</b><span>upah minimum per jam 2026</span></div>
+  <div class="stat"><b>₩2.156.880</b><span>gaji minimum per bulan</span></div>
+  <div class="stat"><b>₩10.700</b><span>upah minimum mulai 2027</span></div>
+  <div class="stat"><b>× 1,5</b><span>upah lembur minimal</span></div>
+</div>
+</section>
+<p class="no-result">Tidak ditemukan. Coba kata lain, misalnya "gaji", "cuti", atau "asuransi".</p>
+<h2 id="kalkulator">Kalkulator</h2>
 <div class="tools">
-  <a class="card" href="kalkulator-gaji/"><strong>Kalkulator Gaji Bersih</strong><br>Gaji pokok + lembur + malam + hari libur, dikurangi pajak dan asuransi. Bisa dikonversi ke Rupiah.</a>
-  <a class="card" href="pesangon/"><strong>Kalkulator Pesangon (퇴직금)</strong><br>Berapa pesangon Anda, berapa dari asuransi kepulangan, dan berapa selisih dari majikan.</a>
-  <a class="card" href="pengembalian-pensiun/"><strong>Pengembalian Pensiun (반환일시금)</strong><br>Uang pensiun Korea yang bisa diklaim saat pulang ke Indonesia.</a>
-  <a class="card" href="kalkulator-tabungan/"><strong>Kalkulator Tabungan</strong><br>Berapa uang yang bisa dibawa pulang setelah 1–10 tahun kerja.</a>
-  <a class="card" href="kalkulator-shift/"><strong>Kalkulator Kerja Shift</strong><br>Shift siang-malam: jam lembur, jam malam, dan gaji per bulan.</a>
-  <a class="card" href="upah-normal/"><strong>Upah Normal &amp; Bonus</strong><br>Bonus rutin ikut dasar lembur sejak Des 2024. Cek selisihnya.</a>
-  <a class="card" href="uang-libur-mingguan/"><strong>Uang Libur Mingguan (주휴수당)</strong><br>Hak libur berbayar untuk kerja 15 jam atau lebih per minggu.</a>
-  <a class="card" href="cuti-tahunan/"><strong>Cuti Tahunan (연차)</strong><br>Jumlah hari cuti dan uang pengganti cuti yang tidak terpakai.</a>
-  <a class="card" href="libur-nasional/"><strong>Kerja di Hari Libur Nasional</strong><br>Upah saat Seollal, Chuseok, dan hari libur lain: sampai 2,5 kali.</a>
-  <a class="card" href="pajak-akhir-tahun/"><strong>Pajak Akhir Tahun (연말정산)</strong><br>Hemat pajak dengan tanggungan keluarga di Indonesia.</a>
-  <a class="card" href="tunjangan-pengangguran/"><strong>Tunjangan Pengangguran (실업급여)</strong><br>Maksimal ₩68.100 per hari. Syarat khusus pekerja E-9.</a>
-  <a class="card" href="potongan-asrama/"><strong>Batas Potongan Asrama</strong><br>Cek apakah potongan asrama dan makan melebihi batas 8–20%.</a>
+  <a class="card" href="kalkulator-gaji/" data-q="kalkulator gaji korea 2026 - gaji bersih + lembur untuk tki eps"><span class="ico" aria-hidden="true">💰</span><span><strong>Kalkulator Gaji Bersih</strong> Gaji pokok + lembur + malam + hari libur, dikurangi pajak dan asuransi. Bisa dikonversi ke Rupiah.</span></a>
+  <a class="card" href="pesangon/" data-q="kalkulator pesangon korea (퇴직금) &amp; asuransi kepulangan tki"><span class="ico" aria-hidden="true">🎁</span><span><strong>Kalkulator Pesangon (퇴직금)</strong> Berapa pesangon Anda, berapa dari asuransi kepulangan, dan berapa selisih dari majikan.</span></a>
+  <a class="card" href="pengembalian-pensiun/" data-q="kalkulator pengembalian pensiun korea (반환일시금) untuk tki"><span class="ico" aria-hidden="true">🏦</span><span><strong>Pengembalian Pensiun (반환일시금)</strong> Uang pensiun Korea yang bisa diklaim saat pulang ke Indonesia.</span></a>
+  <a class="card" href="kalkulator-tabungan/" data-q="kalkulator tabungan kerja di korea: berapa uang yang dibawa pulang?"><span class="ico" aria-hidden="true">🐷</span><span><strong>Kalkulator Tabungan</strong> Berapa uang yang bisa dibawa pulang setelah 1–10 tahun kerja.</span></a>
+  <a class="card" href="kalkulator-shift/" data-q="kalkulator gaji kerja shift korea (2 shift / 3 shift): lembur dan jam malam"><span class="ico" aria-hidden="true">🌙</span><span><strong>Kalkulator Kerja Shift</strong> Shift siang-malam: jam lembur, jam malam, dan gaji per bulan.</span></a>
+  <a class="card" href="upah-normal/" data-q="kalkulator upah normal korea (통상임금): bonus rutin dan upah lembur sejak putusan 2024"><span class="ico" aria-hidden="true">📈</span><span><strong>Upah Normal &amp; Bonus</strong> Bonus rutin ikut dasar lembur sejak Des 2024. Cek selisihnya.</span></a>
+  <a class="card" href="uang-libur-mingguan/" data-q="kalkulator uang libur mingguan korea (주휴수당) 2026"><span class="ico" aria-hidden="true">📅</span><span><strong>Uang Libur Mingguan (주휴수당)</strong> Hak libur berbayar untuk kerja 15 jam atau lebih per minggu.</span></a>
+  <a class="card" href="cuti-tahunan/" data-q="kalkulator cuti tahunan korea (연차) dan uang pengganti cuti"><span class="ico" aria-hidden="true">🏖️</span><span><strong>Cuti Tahunan (연차)</strong> Jumlah hari cuti dan uang pengganti cuti yang tidak terpakai.</span></a>
+  <a class="card" href="libur-nasional/" data-q="kalkulator upah kerja di hari libur nasional korea (seollal, chuseok) 2026"><span class="ico" aria-hidden="true">🎉</span><span><strong>Kerja di Hari Libur Nasional</strong> Upah saat Seollal, Chuseok, dan hari libur lain: sampai 2,5 kali.</span></a>
+  <a class="card" href="pajak-akhir-tahun/" data-q="penyesuaian pajak akhir tahun korea (연말정산) untuk pekerja indonesia: hemat dengan tanggungan keluarga"><span class="ico" aria-hidden="true">🧾</span><span><strong>Pajak Akhir Tahun (연말정산)</strong> Hemat pajak dengan tanggungan keluarga di Indonesia.</span></a>
+  <a class="card" href="tunjangan-pengangguran/" data-q="kalkulator tunjangan pengangguran korea (실업급여) untuk pekerja e-9 2026"><span class="ico" aria-hidden="true">🤝</span><span><strong>Tunjangan Pengangguran (실업급여)</strong> Maksimal ₩68.100 per hari. Syarat khusus pekerja E-9.</span></a>
+  <a class="card" href="potongan-asrama/" data-q="batas potongan asrama dan makan pekerja asing di korea (숙식비 공제) - kalkulator"><span class="ico" aria-hidden="true">🏠</span><span><strong>Batas Potongan Asrama</strong> Cek apakah potongan asrama dan makan melebihi batas 8–20%.</span></a>
 </div>
 <div class="ad-slot"></div>
-<h2>Panduan</h2>
+<h2 id="panduan">Panduan</h2>
 <div class="tools">
-  <a class="card" href="slip-gaji/"><strong>Cara Membaca Slip Gaji</strong><br>Arti setiap baris slip gaji Korea dan daftar cek bulanan.</a>
-  <a class="card" href="batas-jam-kerja/"><strong>Batas Jam Kerja 52 Jam</strong><br>Cek apakah jam kerja dan lembur Anda melebihi batas.</a>
-  <a class="card" href="pajak-berhenti-kerja/"><strong>Pajak Saat Berhenti Kerja</strong><br>Pengembalian pajak bersama gaji terakhir.</a>
-  <a class="card" href="kerja-musim-dingin/"><strong>Bekerja di Musim Dingin</strong><br>Keselamatan saat dingin, bahaya pemanas di asrama, dan hak Anda.</a>
-  <a class="card" href="sakit/"><strong>Sakit &amp; Cuti Sakit</strong><br>Pilihan saat sakit dan tunjangan sakit percontohan ₩49.540/hari.</a>
-  <a class="card" href="hamil-melahirkan/"><strong>Hamil &amp; Melahirkan</strong><br>Cuti 90 hari, cuti suami 20 hari, dan kalkulator tanggal cuti.</a>
-  <a class="card" href="upah-minimum/"><strong>Upah Minimum Korea</strong><br>₩10.320 per jam di 2026, tabel sejak 2020.</a>
-  <a class="card" href="pindah-kerja/"><strong>Aturan Pindah Kerja E-9</strong><br>Batas 3 kali, alasan yang diizinkan, dan batas waktu.</a>
-  <a class="card" href="gaji-tidak-dibayar/"><strong>Gaji Tidak Dibayar</strong><br>Cara melapor dan bantuan pemerintah sampai ₩10 juta.</a>
-  <a class="card" href="kecelakaan-kerja/"><strong>Kecelakaan Kerja (산재)</strong><br>Hak pengobatan dan 70% upah, dan cara klaim sendiri.</a>
-  <a class="card" href="asuransi-kesehatan/"><strong>Asuransi Kesehatan (건강보험)</strong><br>Potongan, manfaat, dan pengembalian premi saat pulang.</a>
-  <a class="card" href="asuransi-khusus-eps/"><strong>4 Asuransi Khusus EPS</strong><br>Asuransi kepulangan, biaya pulang, dan cara klaimnya.</a>
-  <a class="card" href="pekerja-setia/"><strong>Program Pekerja Setia</strong><br>Kembali bekerja di Korea setelah pulang 1 bulan.</a>
-  <a class="card" href="alur-eps/"><strong>Alur EPS ke Korea</strong><br>Dari ujian EPS-TOPIK sampai mulai bekerja.</a>
-  <a class="card" href="perpanjangan-kerja/"><strong>Perpanjangan Masa Kerja</strong><br>Dari 3 tahun menjadi 4 tahun 10 bulan (재고용).</a>
-  <a class="card" href="kartu-arc/"><strong>Kartu ARC</strong><br>Registrasi 90 hari, lapor pindah alamat 15 hari, kartu hilang.</a>
-  <a class="card" href="rekening-bank/"><strong>Rekening Bank</strong><br>Dokumen, batas transfer rekening baru, dan cara menaikkannya.</a>
-  <a class="card" href="sim-korea/"><strong>SIM Korea</strong><br>Menukar SIM Indonesia: dokumen, apostille, biaya, dan tes.</a>
-  <a class="card" href="aplikasi-penting/"><strong>Aplikasi Penting</strong><br>Chat, penerjemah, peta, taksi, dan tips anti-penipuan.</a>
-  <a class="card" href="nomor-penting/"><strong>Nomor Telepon Penting</strong><br>Darurat dan bantuan dalam bahasa Indonesia.</a>
+  <a class="card" href="slip-gaji/" data-q="cara membaca slip gaji korea (임금명세서) untuk pekerja indonesia"><span class="ico" aria-hidden="true">📄</span><span><strong>Cara Membaca Slip Gaji</strong> Arti setiap baris slip gaji Korea dan daftar cek bulanan.</span></a>
+  <a class="card" href="batas-jam-kerja/" data-q="batas jam kerja korea 52 jam per minggu (주 52시간): aturan dan cek jam anda"><span class="ico" aria-hidden="true">⏱️</span><span><strong>Batas Jam Kerja 52 Jam</strong> Cek apakah jam kerja dan lembur Anda melebihi batas.</span></a>
+  <a class="card" href="pajak-berhenti-kerja/" data-q="pajak saat berhenti kerja atau pulang dari korea: pengembalian pajak (중도퇴사 연말정산)"><span class="ico" aria-hidden="true">✈️</span><span><strong>Pajak Saat Berhenti Kerja</strong> Pengembalian pajak bersama gaji terakhir.</span></a>
+  <a class="card" href="kerja-musim-dingin/" data-q="bekerja di musim dingin korea: keselamatan, penyakit akibat dingin, dan hak pekerja (한파)"><span class="ico" aria-hidden="true">❄️</span><span><strong>Bekerja di Musim Dingin</strong> Keselamatan saat dingin, bahaya pemanas di asrama, dan hak Anda.</span></a>
+  <a class="card" href="sakit/" data-q="sakit saat bekerja di korea: cuti sakit dan tunjangan sakit (상병수당) untuk pekerja asing"><span class="ico" aria-hidden="true">🤒</span><span><strong>Sakit &amp; Cuti Sakit</strong> Pilihan saat sakit dan tunjangan sakit percontohan ₩49.540/hari.</span></a>
+  <a class="card" href="hamil-melahirkan/" data-q="cuti melahirkan di korea untuk pekerja asing: 90 hari, cuti suami 20 hari (출산휴가)"><span class="ico" aria-hidden="true">👶</span><span><strong>Hamil &amp; Melahirkan</strong> Cuti 90 hari, cuti suami 20 hari, dan kalkulator tanggal cuti.</span></a>
+  <a class="card" href="upah-minimum/" data-q="upah minimum korea 2026 (₩10.320) dan 2027 (₩10.700): tabel 2020–2027"><span class="ico" aria-hidden="true">⚖️</span><span><strong>Upah Minimum Korea</strong> ₩10.320 per jam di 2026, tabel sejak 2020.</span></a>
+  <a class="card" href="pindah-kerja/" data-q="aturan pindah tempat kerja e-9 di korea (사업장 변경) 2026"><span class="ico" aria-hidden="true">🔁</span><span><strong>Aturan Pindah Kerja E-9</strong> Batas 3 kali, alasan yang diizinkan, dan batas waktu.</span></a>
+  <a class="card" href="gaji-tidak-dibayar/" data-q="gaji tidak dibayar di korea (임금체불): cara melapor untuk pekerja asing"><span class="ico" aria-hidden="true">🚨</span><span><strong>Gaji Tidak Dibayar</strong> Cara melapor dan bantuan pemerintah sampai ₩10 juta.</span></a>
+  <a class="card" href="kecelakaan-kerja/" data-q="kecelakaan kerja di korea (산재): hak pekerja asing dan cara klaim"><span class="ico" aria-hidden="true">🩹</span><span><strong>Kecelakaan Kerja (산재)</strong> Hak pengobatan dan 70% upah, dan cara klaim sendiri.</span></a>
+  <a class="card" href="asuransi-kesehatan/" data-q="asuransi kesehatan korea (건강보험) untuk pekerja e-9 2026"><span class="ico" aria-hidden="true">🏥</span><span><strong>Asuransi Kesehatan (건강보험)</strong> Potongan, manfaat, dan pengembalian premi saat pulang.</span></a>
+  <a class="card" href="asuransi-khusus-eps/" data-q="4 asuransi khusus pekerja eps di korea (외국인 전용보험)"><span class="ico" aria-hidden="true">🛡️</span><span><strong>4 Asuransi Khusus EPS</strong> Asuransi kepulangan, biaya pulang, dan cara klaimnya.</span></a>
+  <a class="card" href="pekerja-setia/" data-q="program pekerja setia e-9: kembali ke korea setelah 1 bulan (성실근로자 재입국)"><span class="ico" aria-hidden="true">⭐</span><span><strong>Program Pekerja Setia</strong> Kembali bekerja di Korea setelah pulang 1 bulan.</span></a>
+  <a class="card" href="alur-eps/" data-q="alur kerja ke korea lewat eps: eps-topik sampai mulai bekerja"><span class="ico" aria-hidden="true">🗺️</span><span><strong>Alur EPS ke Korea</strong> Dari ujian EPS-TOPIK sampai mulai bekerja.</span></a>
+  <a class="card" href="perpanjangan-kerja/" data-q="perpanjangan masa kerja e-9 di korea: 3 tahun menjadi 4 tahun 10 bulan (재고용)"><span class="ico" aria-hidden="true">⏳</span><span><strong>Perpanjangan Masa Kerja</strong> Dari 3 tahun menjadi 4 tahun 10 bulan (재고용).</span></a>
+  <a class="card" href="kartu-arc/" data-q="kartu registrasi orang asing korea (arc): registrasi, pindah alamat, kartu hilang"><span class="ico" aria-hidden="true">🪪</span><span><strong>Kartu ARC</strong> Registrasi 90 hari, lapor pindah alamat 15 hari, kartu hilang.</span></a>
+  <a class="card" href="rekening-bank/" data-q="cara buka rekening bank di korea untuk pekerja asing: dokumen dan batas transfer"><span class="ico" aria-hidden="true">💳</span><span><strong>Rekening Bank</strong> Dokumen, batas transfer rekening baru, dan cara menaikkannya.</span></a>
+  <a class="card" href="sim-korea/" data-q="menukar sim indonesia ke sim korea: dokumen, biaya, dan tes (외국면허 교환)"><span class="ico" aria-hidden="true">🚗</span><span><strong>SIM Korea</strong> Menukar SIM Indonesia: dokumen, apostille, biaya, dan tes.</span></a>
+  <a class="card" href="aplikasi-penting/" data-q="aplikasi penting untuk pekerja indonesia di korea: chat, penerjemah, peta, taksi"><span class="ico" aria-hidden="true">📱</span><span><strong>Aplikasi Penting</strong> Chat, penerjemah, peta, taksi, dan tips anti-penipuan.</span></a>
+  <a class="card" href="nomor-penting/" data-q="nomor telepon penting untuk pekerja indonesia di korea (bahasa indonesia)"><span class="ico" aria-hidden="true">☎️</span><span><strong>Nomor Telepon Penting</strong> Darurat dan bantuan dalam bahasa Indonesia.</span></a>
 </div>
-<h2>Angka penting tahun 2026</h2>
+<h2 id="angka-penting-tahun-2026">Angka penting tahun 2026</h2>
 <ul>
   <li>Upah minimum: <strong>₩10.320 per jam</strong>, atau <strong>₩2.156.880 per bulan</strong> (209 jam). Mulai 1 Januari 2027 naik menjadi ₩10.700.</li>
   <li>Iuran pensiun nasional (국민연금) naik menjadi 9,5%. Bagian pekerja 4,75%.</li>
@@ -86,9 +109,9 @@
   <li>Asuransi ketenagakerjaan (고용보험) bagian pekerja 0,9%.</li>
   <li>Lembur, kerja malam (22.00–06.00), dan kerja hari libur dibayar tambahan minimal 50% di tempat kerja dengan 5 pekerja atau lebih.</li>
 </ul>
-<h2>Untuk siapa situs ini?</h2>
+<h2 id="untuk-siapa-situs-ini">Untuk siapa situs ini?</h2>
 <p>Untuk pekerja Indonesia yang bekerja di Korea lewat program EPS (visa E-9) dan keluarganya, serta calon pekerja yang ingin tahu berapa gaji dan tabungan yang realistis. Semua aturan dijelaskan dalam bahasa Indonesia yang sederhana, dengan istilah Korea asli supaya Anda bisa mencocokkannya dengan slip gaji dan dokumen resmi. Setiap halaman mencantumkan sumber resmi dan tanggal pembaruan terakhir.</p>
-<h2>Kata Korea yang sering muncul di slip gaji</h2>
+<h2 id="kata-korea-yang-sering-muncul-di-slip-gaji">Kata Korea yang sering muncul di slip gaji</h2>
 <table class="card">
   <tr><td>기본급 (gibongeup)</td><td>Gaji pokok</td></tr>
   <tr><td>연장근로수당 (yeonjang)</td><td>Upah lembur</td></tr>
@@ -101,6 +124,7 @@
   <tr><td>퇴직금 (toejikgeum)</td><td>Pesangon</td></tr>
 </table>
 <p>Penjelasan lengkap ada di <a href="slip-gaji/">cara membaca slip gaji</a>.</p>
+
 
 
 

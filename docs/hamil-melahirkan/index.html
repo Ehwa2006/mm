@@ -29,21 +29,23 @@
 </head>
 <body>
 <header>
-  <a class="logo" href="../"><img src="../assets/favicon.svg" alt="" width="24" height="24">Hitung Gaji Korea</a>
-  <nav>
+ <div class="header-inner">
+  <a class="logo" href="../"><img src="../assets/favicon.svg" alt="" width="26" height="26">Hitung Gaji Korea</a>
+  <nav aria-label="Menu utama">
     <a href="../kalkulator-gaji/">Gaji Bersih</a>
     <a href="../pesangon/">Pesangon</a>
     <a href="../pengembalian-pensiun/">Pengembalian Pensiun</a>
     <a href="../kalkulator-tabungan/">Tabungan</a>
     <a href="../">Semua</a>
   </nav>
+ </div>
 </header>
 <main>
 <nav class="crumb" aria-label="breadcrumb"><a href="../">Beranda</a> › <span>Panduan</span> › <span>Hamil &amp; Melahirkan</span></nav>
 <h1>Hamil dan Melahirkan Saat Bekerja di Korea: Hak Pekerja (출산전후휴가·배우자 출산휴가)</h1>
 <p class="updated">Terakhir diperbarui: <time datetime="2026-12-03">3 Desember 2026</time></p>
 <p class="lead">Pekerja asing, termasuk pekerja E-9, punya hak cuti melahirkan yang sama dengan pekerja Korea. Pekerja laki-laki yang istrinya melahirkan, termasuk di Indonesia, juga berhak atas cuti berbayar.</p>
-<h2>Kalkulator tanggal cuti melahirkan</h2>
+<h2 id="kalkulator-tanggal-cuti-melahirkan">Kalkulator tanggal cuti melahirkan</h2>
 <form class="card grid" onsubmit="return false">
   <div><label for="start">Tanggal mulai cuti</label><input id="start" type="date" value="2026-11-01"></div>
   <div><label for="birth">Perkiraan tanggal melahirkan</label><input id="birth" type="date" value="2026-12-01"></div>
@@ -61,7 +63,7 @@
   </table>
 </div>
 <div class="ad-slot"></div>
-<h2>Untuk pekerja perempuan</h2>
+<h2 id="untuk-pekerja-perempuan">Untuk pekerja perempuan</h2>
 <table class="card">
   <tr><td>Cuti melahirkan</td><td>90 hari (120 hari untuk kembar)</td></tr>
   <tr><td>Setelah melahirkan</td><td>minimal 45 hari (60 hari untuk kembar)</td></tr>
@@ -75,14 +77,14 @@
   <li><strong>Pemeriksaan kehamilan</strong>: berhak waktu untuk pemeriksaan kehamilan berkala tanpa potongan gaji.</li>
   <li><strong>Pindah kerja</strong> karena kehamilan atau melahirkan <a href="../pindah-kerja/">tidak dihitung</a> ke dalam batas 3 kali.</li>
 </ul>
-<h2>Untuk pekerja laki-laki: cuti saat istri melahirkan (배우자 출산휴가)</h2>
+<h2 id="untuk-pekerja-laki-laki-cuti-saat-istri-melahirkan">Untuk pekerja laki-laki: cuti saat istri melahirkan (배우자 출산휴가)</h2>
 <ul>
   <li><strong>20 hari kerja berbayar</strong> sejak 23 Februari 2025 (sebelumnya 10 hari).</li>
   <li>Harus dipakai dalam <strong>120 hari</strong> setelah istri melahirkan, dan boleh dibagi sampai 3 kali.</li>
   <li>Berlaku juga jika istri melahirkan di Indonesia. Siapkan bukti kelahiran (akta kelahiran) dan bukti hubungan suami-istri, terjemahkan ke bahasa Korea, lalu ajukan ke majikan.</li>
   <li>Cuti ini bisa digabung dengan <a href="../cuti-tahunan/">cuti tahunan</a> supaya waktu pulang ke Indonesia lebih panjang.</li>
 </ul>
-<h2>Pertanyaan umum</h2>
+<h2 id="pertanyaan-umum">Pertanyaan umum</h2>
 <p><strong>Apakah visa E-9 saya hilang jika hamil?</strong><br>Tidak. Kehamilan bukan alasan pembatalan visa atau PHK. Majikan yang memecat karena hamil melanggar hukum. Hubungi Pusat Konsultasi Pekerja Asing di 1577-0071 (bahasa Indonesia) jika ditekan untuk berhenti.</p>
 <p><strong>Bagaimana cara mengecek apakah saya bisa dapat tunjangan dari asuransi?</strong><br>Tunjangan dari asuransi butuh kepesertaan asuransi ketenagakerjaan minimal 180 hari. Untuk pekerja E-9, bagian ini harus didaftarkan, sama seperti <a href="../tunjangan-pengangguran/">tunjangan pengangguran</a>. Tanyakan ke Pusat Ketenagakerjaan (고용센터) atau lewat Work24.</p>
 <p><strong>Apakah biaya melahirkan ditanggung?</strong><br>Ya, sebagian. Biaya pemeriksaan dan persalinan di Korea ditanggung <a href="../asuransi-kesehatan/">asuransi kesehatan</a>, dan ada voucher biaya kehamilan untuk peserta. Tanyakan ke NHIS di 1577-1000.</p>
@@ -104,9 +106,10 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 
+<div class="share"><p>Bermanfaat? Bagikan ke teman kerja dan keluarga</p><div class="row"><a class="btn btn-wa share-wa" target="_blank" rel="noopener" href="https://wa.me/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>Bagikan ke WhatsApp</a><button type="button" class="btn share-copy">🔗 Salin tautan</button></div></div>
 <div class="sources"><h2>Sumber resmi</h2><ul><li><a href="https://www.law.go.kr/법령/근로기준법" rel="nofollow noopener" target="_blank">Undang-Undang Standar Ketenagakerjaan (근로기준법) Pasal 23, 70, 74</a></li><li><a href="https://www.law.go.kr/법령/남녀고용평등과일ㆍ가정양립지원에관한법률" rel="nofollow noopener" target="_blank">Undang-Undang Kesetaraan Gender dalam Pekerjaan (남녀고용평등법) Pasal 18-2</a></li><li><a href="https://www.work24.go.kr/" rel="nofollow noopener" target="_blank">Work24 (고용24): permohonan tunjangan</a></li></ul></div>
 <h2>Halaman terkait</h2>
-<div class="tools"><a class="card" href="../upah-minimum/"><strong>Upah Minimum</strong><br>Upah minimum Korea 2026 adalah ₩10.320 per jam (₩2.156.880 per bulan) dan naik menjadi ₩10.700 mulai 2027. Tab…</a><a class="card" href="../pindah-kerja/"><strong>Pindah Kerja</strong><br>Batas 3 kali pindah kerja, alasan yang diizinkan, batas wilayah, dan batas waktu 1 dan 3 bulan untuk pekerja E…</a><a class="card" href="../gaji-tidak-dibayar/"><strong>Gaji Tidak Dibayar</strong><br>Langkah melapor gaji, lembur, atau pesangon yang tidak dibayar di Korea, bunga 20%, dan bantuan pemerintah sam…</a><a class="card" href="../kecelakaan-kerja/"><strong>Kecelakaan Kerja</strong><br>Semua pekerja asing di Korea dilindungi asuransi kecelakaan kerja (산재보험): biaya pengobatan, 70% upah selama ti…</a></div>
+<div class="tools"><a class="card" href="../upah-minimum/" data-q="upah minimum korea 2026 (₩10.320) dan 2027 (₩10.700): tabel 2020–2027"><span class="ico" aria-hidden="true">⚖️</span><span><strong>Upah Minimum</strong> Upah minimum Korea 2026 adalah ₩10.320 per jam (₩2.156.880 per bulan) dan naik menjadi ₩10.700 mulai…</span></a><a class="card" href="../pindah-kerja/" data-q="aturan pindah tempat kerja e-9 di korea (사업장 변경) 2026"><span class="ico" aria-hidden="true">🔁</span><span><strong>Pindah Kerja</strong> Batas 3 kali pindah kerja, alasan yang diizinkan, batas wilayah, dan batas waktu 1 dan 3 bulan untuk…</span></a><a class="card" href="../gaji-tidak-dibayar/" data-q="gaji tidak dibayar di korea (임금체불): cara melapor untuk pekerja asing"><span class="ico" aria-hidden="true">🚨</span><span><strong>Gaji Tidak Dibayar</strong> Langkah melapor gaji, lembur, atau pesangon yang tidak dibayar di Korea, bunga 20%, dan bantuan peme…</span></a><a class="card" href="../kecelakaan-kerja/" data-q="kecelakaan kerja di korea (산재): hak pekerja asing dan cara klaim"><span class="ico" aria-hidden="true">🩹</span><span><strong>Kecelakaan Kerja</strong> Semua pekerja asing di Korea dilindungi asuransi kecelakaan kerja (산재보험): biaya pengobatan, 70% upah…</span></a></div>
 </main>
 <footer>
   <div class="footer-cols">

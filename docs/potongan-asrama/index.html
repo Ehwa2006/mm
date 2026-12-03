@@ -29,20 +29,23 @@
 </head>
 <body>
 <header>
-  <a class="logo" href="../"><img src="../assets/favicon.svg" alt="" width="24" height="24">Hitung Gaji Korea</a>
-  <nav>
+ <div class="header-inner">
+  <a class="logo" href="../"><img src="../assets/favicon.svg" alt="" width="26" height="26">Hitung Gaji Korea</a>
+  <nav aria-label="Menu utama">
     <a href="../kalkulator-gaji/">Gaji Bersih</a>
     <a href="../pesangon/">Pesangon</a>
     <a href="../pengembalian-pensiun/">Pengembalian Pensiun</a>
     <a href="../kalkulator-tabungan/">Tabungan</a>
     <a href="../">Semua</a>
   </nav>
+ </div>
 </header>
 <main>
 <nav class="crumb" aria-label="breadcrumb"><a href="../">Beranda</a> › <span>Kalkulator</span> › <span>Potongan Asrama</span></nav>
 <h1>Kalkulator Batas Potongan Asrama dan Makan (숙식비 공제)</h1>
 <p class="updated">Terakhir diperbarui: <time datetime="2026-12-03">3 Desember 2026</time></p>
 <p class="lead">Majikan boleh memotong biaya asrama dan makan dari gaji, tetapi ada batas maksimalnya. Cek apakah potongan di slip gaji Anda melebihi batas.</p>
+<details class="toc"><summary>Daftar isi (6 bagian)</summary><ol><li><a href="#tabel-batas-potongan">Tabel batas potongan</a></li><li><a href="#syarat-agar-potongan-sah">Syarat agar potongan sah</a></li><li><a href="#jika-potongan-melebihi-batas">Jika potongan melebihi batas</a></li><li><a href="#contoh-dengan-upah-minimum-2026">Contoh dengan upah minimum 2026</a></li><li><a href="#kesalahan-yang-sering-terjadi">Kesalahan yang sering terjadi</a></li><li><a href="#pertanyaan-umum">Pertanyaan umum</a></li></ol></details>
 <form class="card grid" onsubmit="return false">
   <div><label for="wage">Upah normal per bulan (통상임금, ₩)</label><input id="wage" inputmode="numeric" data-money value="2.156.880"><div class="hint">Gaji pokok tanpa lembur. Upah minimum: ₩2.156.880</div></div>
   <div><label for="housing">Jenis tempat tinggal</label>
@@ -58,23 +61,23 @@
   <p id="msg"></p>
 </div>
 <div class="ad-slot"></div>
-<h2>Tabel batas potongan</h2>
+<h2 id="tabel-batas-potongan">Tabel batas potongan</h2>
 <table class="card">
   <tr><td><strong>Jenis tempat tinggal</strong></td><td><strong>Asrama + makan / Asrama saja</strong></td></tr>
   <tr><td>Apartemen, rumah, vila, atau sejenisnya</td><td>20% / 15%</td></tr>
   <tr><td>Tempat tinggal sementara (kontainer, panel, rumah kaca, dll.)</td><td>13% / 8%</td></tr>
 </table>
 <p>Persentase dihitung dari upah normal bulanan (통상임금), bukan dari gaji total dengan lembur. Jika hanya makan yang disediakan, potongannya harus sesuai biaya makan yang sebenarnya.</p>
-<h2>Syarat agar potongan sah</h2>
+<h2 id="syarat-agar-potongan-sah">Syarat agar potongan sah</h2>
 <ul>
   <li>Majikan harus menjelaskan kondisi tempat tinggal dan biayanya sebelum kontrak.</li>
   <li>Pekerja harus menandatangani <strong>persetujuan tertulis</strong> (숙식비 공제 동의서) dalam bahasa yang dimengerti.</li>
   <li>Jumlah potongan harus tertulis jelas. Potongan yang tidak pernah disetujui tidak sah.</li>
   <li>Tempat tinggal harus memenuhi standar minimum, misalnya ada kamar mandi, pemanas, alat pemadam kebakaran, dan pintu yang bisa dikunci.</li>
 </ul>
-<h2>Jika potongan melebihi batas</h2>
+<h2 id="jika-potongan-melebihi-batas">Jika potongan melebihi batas</h2>
 <p>Kelebihan potongan termasuk upah yang tidak dibayar. Minta penjelasan ke majikan terlebih dahulu. Jika tidak ada penyelesaian, lihat <a href="../gaji-tidak-dibayar/">cara melaporkan gaji yang tidak dibayar</a>, atau konsultasi dalam bahasa Indonesia di Pusat Konsultasi Pekerja Asing 1577-0071.</p>
-<h2>Contoh dengan upah minimum 2026</h2>
+<h2 id="contoh-dengan-upah-minimum-2026">Contoh dengan upah minimum 2026</h2>
 <p>Upah normal bulanan ₩2.156.880 (upah minimum, 209 jam):</p>
 <table class="card">
   <tr><td>Apartemen/rumah, asrama + makan (20%)</td><td>maks ₩431.376</td></tr>
@@ -83,12 +86,12 @@
   <tr><td>Kontainer/panel, asrama saja (8%)</td><td>maks ₩172.550</td></tr>
 </table>
 <p>Jika Anda tinggal di kontainer tanpa disediakan makan, tetapi dipotong ₩300.000 per bulan, kelebihannya ₩127.450 per bulan, atau lebih dari ₩1,5 juta per tahun.</p>
-<h2>Kesalahan yang sering terjadi</h2>
+<h2 id="kesalahan-yang-sering-terjadi">Kesalahan yang sering terjadi</h2>
 <ul>
   <li><strong>Menghitung persentase dari gaji total dengan lembur.</strong> Batas dihitung dari upah normal bulanan, bukan gaji kotor yang sudah termasuk lembur.</li>
   <li><strong>Menandatangani persetujuan tanpa tahu jumlahnya.</strong> Persetujuan harus menyebut jumlah atau cara menghitung potongan dengan jelas.</li>
 </ul>
-<h2>Pertanyaan umum</h2>
+<h2 id="pertanyaan-umum">Pertanyaan umum</h2>
 <p><strong>Saya tidak pernah menandatangani persetujuan potongan, tetapi gaji dipotong. Bagaimana?</strong><br>Potongan asrama/makan tanpa persetujuan tertulis tidak sesuai pedoman. Simpan slip gaji dan minta penjelasan tertulis. Jika tidak diperbaiki, konsultasi ke 1577-0071 (bahasa Indonesia).</p>
 <p><strong>Listrik, air, dan gas dihitung terpisah?</strong><br>Biaya utilitas yang dipakai pekerja boleh ditagih sesuai pemakaian jika disepakati, tetapi tidak boleh menjadi cara untuk melewati batas potongan. Minta rinciannya.</p>
 <p><strong>Asrama saya sangat dingin dan tidak aman, apakah potongan tetap sah?</strong><br>Asrama harus memenuhi standar minimum seperti pemanas dan keamanan kebakaran. Lihat juga <a href="../kerja-musim-dingin/">keselamatan musim dingin</a>.</p>
@@ -106,9 +109,10 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 
+<div class="share"><p>Bermanfaat? Bagikan ke teman kerja dan keluarga</p><div class="row"><a class="btn btn-wa share-wa" target="_blank" rel="noopener" href="https://wa.me/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>Bagikan ke WhatsApp</a><button type="button" class="btn share-copy">🔗 Salin tautan</button></div></div>
 <div class="sources"><h2>Sumber resmi</h2><ul><li><a href="https://www.moel.go.kr/info/etc/dataroom/view.do?bbs_seq=20200200797" rel="nofollow noopener" target="_blank">Kementerian Ketenagakerjaan: pedoman potongan asrama dan makan</a></li><li><a href="https://hrdc.hrdkorea.or.kr/hrdc/185230" rel="nofollow noopener" target="_blank">HRD Korea: panduan potongan biaya asrama</a></li></ul></div>
 <h2>Halaman terkait</h2>
-<div class="tools"><a class="card" href="../pajak-akhir-tahun/"><strong>Pajak Akhir Tahun</strong><br>Jadwal 연말정산, dokumen tanggungan keluarga di Indonesia (Kartu Keluarga), dan kalkulator berapa pajak yang dihem…</a><a class="card" href="../kalkulator-gaji/"><strong>Gaji Bersih</strong><br>Hitung gaji bersih di Korea 2026 dari upah per jam, lembur, jam malam, dan kerja hari libur. Potongan pensiun,…</a><a class="card" href="../pesangon/"><strong>Pesangon</strong><br>Hitung perkiraan pesangon (퇴직금) di Korea dan berapa yang dibayar asuransi kepulangan (출국만기보험) serta selisih da…</a><a class="card" href="../pengembalian-pensiun/"><strong>Pengembalian Pensiun</strong><br>Perkirakan uang pensiun nasional Korea (국민연금) yang bisa diklaim kembali saat pulang ke Indonesia, termasuk iur…</a></div>
+<div class="tools"><a class="card" href="../pajak-akhir-tahun/" data-q="penyesuaian pajak akhir tahun korea (연말정산) untuk pekerja indonesia: hemat dengan tanggungan keluarga"><span class="ico" aria-hidden="true">🧾</span><span><strong>Pajak Akhir Tahun</strong> Jadwal 연말정산, dokumen tanggungan keluarga di Indonesia (Kartu Keluarga), dan kalkulator berapa pajak …</span></a><a class="card" href="../kalkulator-gaji/" data-q="kalkulator gaji korea 2026 - gaji bersih + lembur untuk tki eps"><span class="ico" aria-hidden="true">💰</span><span><strong>Gaji Bersih</strong> Hitung gaji bersih di Korea 2026 dari upah per jam, lembur, jam malam, dan kerja hari libur. Potonga…</span></a><a class="card" href="../pesangon/" data-q="kalkulator pesangon korea (퇴직금) &amp; asuransi kepulangan tki"><span class="ico" aria-hidden="true">🎁</span><span><strong>Pesangon</strong> Hitung perkiraan pesangon (퇴직금) di Korea dan berapa yang dibayar asuransi kepulangan (출국만기보험) serta …</span></a><a class="card" href="../pengembalian-pensiun/" data-q="kalkulator pengembalian pensiun korea (반환일시금) untuk tki"><span class="ico" aria-hidden="true">🏦</span><span><strong>Pengembalian Pensiun</strong> Perkirakan uang pensiun nasional Korea (국민연금) yang bisa diklaim kembali saat pulang ke Indonesia, te…</span></a></div>
 </main>
 <footer>
   <div class="footer-cols">

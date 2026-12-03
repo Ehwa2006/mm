@@ -29,20 +29,23 @@
 </head>
 <body>
 <header>
-  <a class="logo" href="../"><img src="../assets/favicon.svg" alt="" width="24" height="24">Hitung Gaji Korea</a>
-  <nav>
+ <div class="header-inner">
+  <a class="logo" href="../"><img src="../assets/favicon.svg" alt="" width="26" height="26">Hitung Gaji Korea</a>
+  <nav aria-label="Menu utama">
     <a href="../kalkulator-gaji/">Gaji Bersih</a>
     <a href="../pesangon/" aria-current="page">Pesangon</a>
     <a href="../pengembalian-pensiun/">Pengembalian Pensiun</a>
     <a href="../kalkulator-tabungan/">Tabungan</a>
     <a href="../">Semua</a>
   </nav>
+ </div>
 </header>
 <main>
 <nav class="crumb" aria-label="breadcrumb"><a href="../">Beranda</a> › <span>Kalkulator</span> › <span>Pesangon</span></nav>
 <h1>Kalkulator Pesangon Korea (퇴직금)</h1>
 <p class="updated">Terakhir diperbarui: <time datetime="2026-12-03">3 Desember 2026</time></p>
 <p class="lead">Pekerja yang bekerja 1 tahun atau lebih berhak atas pesangon. Untuk pekerja EPS, sebagian dibayar lewat asuransi kepulangan (출국만기보험) dan sisanya oleh majikan.</p>
+<details class="toc"><summary>Daftar isi (6 bagian)</summary><ol><li><a href="#rumus-pesangon">Rumus pesangon</a></li><li><a href="#asuransi-kepulangan-dan-selisihnya">Asuransi kepulangan (출국만기보험) dan selisihnya</a></li><li><a href="#contoh-perhitungan">Contoh perhitungan</a></li><li><a href="#kesalahan-yang-sering-terjadi">Kesalahan yang sering terjadi</a></li><li><a href="#apakah-pesangon-kena-pajak">Apakah pesangon kena pajak?</a></li><li><a href="#pertanyaan-umum">Pertanyaan umum</a></li></ol></details>
 <form class="card grid" onsubmit="return false">
   <div><label for="start">Tanggal mulai kerja</label><input id="start" type="date" value="2023-05-01"></div>
   <div><label for="last">Hari kerja terakhir</label><input id="last" type="date" value="2026-04-30"></div>
@@ -61,11 +64,11 @@
   </table>
 </div>
 <div class="ad-slot"></div>
-<h2>Rumus pesangon</h2>
+<h2 id="rumus-pesangon">Rumus pesangon</h2>
 <p>Pesangon = upah rata-rata harian × 30 hari × (jumlah hari kerja ÷ 365). Upah rata-rata harian = total gaji 3 bulan terakhir (ditambah 3/12 bonus tahunan) ÷ jumlah hari dalam 3 bulan itu.</p>
-<h2>Asuransi kepulangan (출국만기보험) dan selisihnya</h2>
+<h2 id="asuransi-kepulangan-dan-selisihnya">Asuransi kepulangan (출국만기보험) dan selisihnya</h2>
 <p>Majikan pekerja E-9 wajib menyetor sekitar 8,3% gaji bulanan ke asuransi kepulangan. Uang ini dibayar ke Anda setelah keluar dari Korea (atau saat pindah majikan setelah 1 tahun). Jika pesangon menurut rumus lebih besar dari uang asuransi, majikan wajib membayar selisihnya dalam 14 hari setelah berhenti kerja. Banyak pekerja tidak tahu hak atas selisih ini karena lembur membuat pesangon jauh lebih besar.</p>
-<h2>Contoh perhitungan</h2>
+<h2 id="contoh-perhitungan">Contoh perhitungan</h2>
 <p>Rina mulai bekerja 1 Mei 2023 dan hari kerja terakhirnya 30 April 2026 (3 tahun). Total gaji kotor 3 bulan terakhir, termasuk lembur, adalah ₩9.000.000.</p>
 <table class="card">
   <tr><td>Hari dalam 3 bulan terakhir (Feb–Apr 2026)</td><td>89 hari</td></tr>
@@ -76,17 +79,17 @@
   <tr><td>Selisih yang dibayar majikan</td><td>± ₩137.249</td></tr>
 </table>
 <p>Jika Rina lupa memasukkan upah lembur dan hanya menghitung gaji pokok ₩7.500.000, pesangonnya turun menjadi sekitar ₩7.591.196. Selisih lebih dari ₩1,5 juta ini sering hilang karena pekerja tidak tahu lembur ikut dihitung.</p>
-<h2>Kesalahan yang sering terjadi</h2>
+<h2 id="kesalahan-yang-sering-terjadi">Kesalahan yang sering terjadi</h2>
 <ul>
   <li><strong>Hanya menghitung gaji pokok.</strong> Upah rata-rata memakai semua upah 3 bulan terakhir: gaji pokok, lembur, kerja malam, kerja hari libur, dan tunjangan.</li>
   <li><strong>Menganggap uang asuransi kepulangan = seluruh pesangon.</strong> Asuransi hanya sekitar 8,3% gaji pokok per bulan. Jika banyak lembur, pesangon menurut hukum lebih besar, dan majikan wajib membayar selisihnya.</li>
   <li><strong>Tidak mengecek bulan terakhir.</strong> Jika 3 bulan terakhir gajinya turun karena cuti tanpa gaji atau sakit, ada aturan khusus. Tanyakan ke Pusat Konsultasi Pekerja Asing (1577-0071).</li>
   <li><strong>Menunggu terlalu lama.</strong> Pesangon wajib dibayar dalam 14 hari setelah berhenti. Lewat dari itu, Anda bisa melapor dan menuntut bunga keterlambatan. Lihat <a href="../gaji-tidak-dibayar/">gaji tidak dibayar</a>.</li>
 </ul>
-<h2>Apakah pesangon kena pajak?</h2>
+<h2 id="apakah-pesangon-kena-pajak">Apakah pesangon kena pajak?</h2>
 <p>Pesangon dikenai pajak pesangon (퇴직소득세) yang dihitung terpisah dari pajak gaji, dengan potongan besar berdasarkan lama kerja. Untuk pesangon pekerja EPS biasanya pajaknya kecil. Majikan memotongnya saat membayar dan memberikan bukti potong.</p>
 
-<h2>Pertanyaan umum</h2>
+<h2 id="pertanyaan-umum">Pertanyaan umum</h2>
 <p><strong>Bagaimana cara klaim asuransi kepulangan?</strong><br>Hubungi Samsung Fire (삼성화재) sebagai pengelola asuransi pekerja EPS, atau tanyakan di bandara saat pulang. Siapkan paspor, tiket pesawat, dan rekening.</p>
 <p><strong>Kerja kurang dari 1 tahun, dapat pesangon?</strong><br>Tidak. Pesangon baru muncul setelah bekerja minimal 1 tahun di majikan yang sama dengan rata-rata 15 jam per minggu atau lebih.</p>
 <script>
@@ -106,9 +109,10 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 
+<div class="share"><p>Bermanfaat? Bagikan ke teman kerja dan keluarga</p><div class="row"><a class="btn btn-wa share-wa" target="_blank" rel="noopener" href="https://wa.me/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>Bagikan ke WhatsApp</a><button type="button" class="btn share-copy">🔗 Salin tautan</button></div></div>
 <div class="sources"><h2>Sumber resmi</h2><ul><li><a href="https://www.law.go.kr/법령/근로자퇴직급여보장법" rel="nofollow noopener" target="_blank">Undang-Undang Jaminan Pesangon (근로자퇴직급여 보장법)</a></li><li><a href="https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&amp;csmSeq=2042&amp;ccfNo=3&amp;cciNo=1&amp;cnpClsNo=3" rel="nofollow noopener" target="_blank">Asuransi khusus pekerja asing (찾기쉬운 생활법령정보)</a></li></ul></div>
 <h2>Halaman terkait</h2>
-<div class="tools"><a class="card" href="../pengembalian-pensiun/"><strong>Pengembalian Pensiun</strong><br>Perkirakan uang pensiun nasional Korea (국민연금) yang bisa diklaim kembali saat pulang ke Indonesia, termasuk iur…</a><a class="card" href="../kalkulator-tabungan/"><strong>Tabungan</strong><br>Hitung perkiraan tabungan selama kerja di Korea 1 tahun, 3 tahun, atau 4 tahun 10 bulan, termasuk pesangon dan…</a><a class="card" href="../kalkulator-shift/"><strong>Kerja Shift</strong><br>Hitung jam lembur, jam malam (22.00–06.00), dan gaji kotor per bulan untuk kerja shift siang-malam di pabrik K…</a><a class="card" href="../upah-normal/"><strong>Upah Normal & Bonus</strong><br>Sejak putusan Mahkamah Agung Korea Desember 2024, bonus rutin termasuk upah normal sehingga upah lembur naik. …</a></div>
+<div class="tools"><a class="card" href="../pengembalian-pensiun/" data-q="kalkulator pengembalian pensiun korea (반환일시금) untuk tki"><span class="ico" aria-hidden="true">🏦</span><span><strong>Pengembalian Pensiun</strong> Perkirakan uang pensiun nasional Korea (국민연금) yang bisa diklaim kembali saat pulang ke Indonesia, te…</span></a><a class="card" href="../kalkulator-tabungan/" data-q="kalkulator tabungan kerja di korea: berapa uang yang dibawa pulang?"><span class="ico" aria-hidden="true">🐷</span><span><strong>Tabungan</strong> Hitung perkiraan tabungan selama kerja di Korea 1 tahun, 3 tahun, atau 4 tahun 10 bulan, termasuk pe…</span></a><a class="card" href="../kalkulator-shift/" data-q="kalkulator gaji kerja shift korea (2 shift / 3 shift): lembur dan jam malam"><span class="ico" aria-hidden="true">🌙</span><span><strong>Kerja Shift</strong> Hitung jam lembur, jam malam (22.00–06.00), dan gaji kotor per bulan untuk kerja shift siang-malam d…</span></a><a class="card" href="../upah-normal/" data-q="kalkulator upah normal korea (통상임금): bonus rutin dan upah lembur sejak putusan 2024"><span class="ico" aria-hidden="true">📈</span><span><strong>Upah Normal & Bonus</strong> Sejak putusan Mahkamah Agung Korea Desember 2024, bonus rutin termasuk upah normal sehingga upah lem…</span></a></div>
 </main>
 <footer>
   <div class="footer-cols">

@@ -29,20 +29,23 @@
 </head>
 <body>
 <header>
-  <a class="logo" href="../"><img src="../assets/favicon.svg" alt="" width="24" height="24">Hitung Gaji Korea</a>
-  <nav>
+ <div class="header-inner">
+  <a class="logo" href="../"><img src="../assets/favicon.svg" alt="" width="26" height="26">Hitung Gaji Korea</a>
+  <nav aria-label="Menu utama">
     <a href="../kalkulator-gaji/">Gaji Bersih</a>
     <a href="../pesangon/">Pesangon</a>
     <a href="../pengembalian-pensiun/">Pengembalian Pensiun</a>
     <a href="../kalkulator-tabungan/">Tabungan</a>
     <a href="../">Semua</a>
   </nav>
+ </div>
 </header>
 <main>
 <nav class="crumb" aria-label="breadcrumb"><a href="../">Beranda</a> › <span>Kalkulator</span> › <span>Uang Libur Mingguan</span></nav>
 <h1>Kalkulator Uang Libur Mingguan Korea (주휴수당) 2026</h1>
 <p class="updated">Terakhir diperbarui: <time datetime="2026-12-03">3 Desember 2026</time></p>
 <p class="lead">Pekerja yang bekerja 15 jam atau lebih per minggu berhak atas satu hari libur berbayar setiap minggu. Hitung berapa uangnya.</p>
+<details class="toc"><summary>Daftar isi (6 bagian)</summary><ol><li><a href="#syarat-mendapat">Syarat mendapat 주휴수당</a></li><li><a href="#rumus">Rumus</a></li><li><a href="#tabel-cepat-dengan-upah-minimum-2026-10-320">Tabel cepat dengan upah minimum 2026 (₩10.320)</a></li><li><a href="#contoh-pekerja-paruh-waktu">Contoh: pekerja paruh waktu</a></li><li><a href="#kesalahan-yang-sering-terjadi">Kesalahan yang sering terjadi</a></li><li><a href="#pertanyaan-umum">Pertanyaan umum</a></li></ol></details>
 <form class="card grid" onsubmit="return false">
   <div><label for="hourly">Upah per jam (₩)</label><input id="hourly" inputmode="numeric" data-money value="10.320"><div class="hint">Upah minimum 2026: ₩10.320</div></div>
   <div><label for="hours">Jam kerja per minggu (menurut kontrak)</label><input id="hours" type="number" min="0" step="0.5" value="40"></div>
@@ -57,16 +60,16 @@
   </table>
 </div>
 <div class="ad-slot"></div>
-<h2>Syarat mendapat 주휴수당</h2>
+<h2 id="syarat-mendapat">Syarat mendapat 주휴수당</h2>
 <ul>
   <li>Jam kerja menurut kontrak minimal 15 jam per minggu.</li>
   <li>Masuk kerja penuh pada semua hari kerja minggu itu (tidak bolos).</li>
   <li>Berlaku untuk semua pekerja, termasuk pekerja asing E-9 dan pekerja paruh waktu.</li>
 </ul>
-<h2>Rumus</h2>
+<h2 id="rumus">Rumus</h2>
 <p>Uang libur mingguan = (jam kerja per minggu ÷ 40) × 8 jam × upah per jam. Jika bekerja 40 jam atau lebih, dihitung 8 jam.</p>
 <p>Contoh: kerja 20 jam per minggu dengan upah ₩10.320 → (20 ÷ 40) × 8 × ₩10.320 = ₩41.280 per minggu.</p>
-<h2>Tabel cepat dengan upah minimum 2026 (₩10.320)</h2>
+<h2 id="tabel-cepat-dengan-upah-minimum-2026-10-320">Tabel cepat dengan upah minimum 2026 (₩10.320)</h2>
 <table class="card">
   <tr><td><strong>Jam kerja per minggu</strong></td><td><strong>Per minggu / rata-rata per bulan</strong></td></tr>
   <tr><td>14 jam atau kurang</td><td>₩0</td></tr>
@@ -75,16 +78,16 @@
   <tr><td>30 jam</td><td>₩61.920 / ± ₩269.057</td></tr>
   <tr><td>40 jam atau lebih</td><td>₩82.560 / ± ₩358.743</td></tr>
 </table>
-<h2>Contoh: pekerja paruh waktu</h2>
+<h2 id="contoh-pekerja-paruh-waktu">Contoh: pekerja paruh waktu</h2>
 <p>Nur bekerja di restoran 4 jam sehari, 5 hari seminggu (20 jam), dengan upah ₩10.320. Selain upah kerja ₩206.400 per minggu, Nur berhak atas uang libur mingguan (20 ÷ 40) × 8 = 4 jam × ₩10.320 = <strong>₩41.280</strong>. Dalam sebulan, uang libur mingguan saja sekitar ₩179.371.</p>
-<h2>Kesalahan yang sering terjadi</h2>
+<h2 id="kesalahan-yang-sering-terjadi">Kesalahan yang sering terjadi</h2>
 <ul>
   <li><strong>Jam lembur ikut dihitung.</strong> Yang dihitung adalah jam kerja menurut kontrak (소정근로시간), bukan jam lembur.</li>
   <li><strong>Absen satu hari karena sakit dengan izin.</strong> Uang libur mingguan bisa tidak dibayar minggu itu jika Anda tidak masuk penuh, kecuali ketidakhadiran itu diakui sebagai hadir menurut aturan (misalnya cuti tahunan). Simpan bukti izin.</li>
   <li><strong>Kontrak ditulis 14 jam untuk menghindari kewajiban.</strong> Yang dilihat adalah jam kerja sebenarnya yang disepakati. Jika Anda biasanya bekerja 15 jam atau lebih, tanyakan ke 1577-0071.</li>
 </ul>
 
-<h2>Pertanyaan umum</h2>
+<h2 id="pertanyaan-umum">Pertanyaan umum</h2>
 <p><strong>Apakah 주휴수당 sudah termasuk di gaji bulanan saya?</strong><br>Untuk pekerja penuh waktu dengan gaji bulanan, ya. Angka 209 jam per bulan sudah termasuk jam libur berbayar. Karena itu gaji minimum per bulan adalah ₩10.320 × 209 = ₩2.156.880. Untuk pekerja per jam atau paruh waktu, periksa apakah tertulis terpisah di slip gaji.</p>
 <p><strong>Majikan tidak membayar 주휴수당, apa yang harus dilakukan?</strong><br>Ini termasuk upah yang tidak dibayar (임금체불). Anda bisa melapor ke kantor ketenagakerjaan (고용노동부) di nomor 1350, atau minta bantuan dalam bahasa Indonesia di Pusat Konsultasi Pekerja Asing (외국인력상담센터) 1577-0071.</p>
 <script>
@@ -102,9 +105,10 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 
+<div class="share"><p>Bermanfaat? Bagikan ke teman kerja dan keluarga</p><div class="row"><a class="btn btn-wa share-wa" target="_blank" rel="noopener" href="https://wa.me/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>Bagikan ke WhatsApp</a><button type="button" class="btn share-copy">🔗 Salin tautan</button></div></div>
 <div class="sources"><h2>Sumber resmi</h2><ul><li><a href="https://www.law.go.kr/법령/근로기준법" rel="nofollow noopener" target="_blank">Undang-Undang Standar Ketenagakerjaan (근로기준법) Pasal 55</a></li></ul></div>
 <h2>Halaman terkait</h2>
-<div class="tools"><a class="card" href="../cuti-tahunan/"><strong>Cuti Tahunan</strong><br>Hitung jumlah hari cuti tahunan berbayar di Korea (maksimal 25 hari) dan uang pengganti cuti yang tidak terpak…</a><a class="card" href="../libur-nasional/"><strong>Libur Nasional</strong><br>Hitung upah jika bekerja saat Seollal, Chuseok, atau hari libur nasional Korea: upah libur berbayar ditambah 1…</a><a class="card" href="../tunjangan-pengangguran/"><strong>Tunjangan Pengangguran</strong><br>Hitung tunjangan pengangguran (구직급여) di Korea: maksimal ₩68.100 per hari, 120–270 hari. Syarat khusus pekerja …</a><a class="card" href="../potongan-asrama/"><strong>Potongan Asrama</strong><br>Majikan hanya boleh memotong biaya asrama dan makan 8–20% dari upah normal. Cek apakah potongan di slip gaji A…</a></div>
+<div class="tools"><a class="card" href="../cuti-tahunan/" data-q="kalkulator cuti tahunan korea (연차) dan uang pengganti cuti"><span class="ico" aria-hidden="true">🏖️</span><span><strong>Cuti Tahunan</strong> Hitung jumlah hari cuti tahunan berbayar di Korea (maksimal 25 hari) dan uang pengganti cuti yang ti…</span></a><a class="card" href="../libur-nasional/" data-q="kalkulator upah kerja di hari libur nasional korea (seollal, chuseok) 2026"><span class="ico" aria-hidden="true">🎉</span><span><strong>Libur Nasional</strong> Hitung upah jika bekerja saat Seollal, Chuseok, atau hari libur nasional Korea: upah libur berbayar …</span></a><a class="card" href="../tunjangan-pengangguran/" data-q="kalkulator tunjangan pengangguran korea (실업급여) untuk pekerja e-9 2026"><span class="ico" aria-hidden="true">🤝</span><span><strong>Tunjangan Pengangguran</strong> Hitung tunjangan pengangguran (구직급여) di Korea: maksimal ₩68.100 per hari, 120–270 hari. Syarat khusu…</span></a><a class="card" href="../potongan-asrama/" data-q="batas potongan asrama dan makan pekerja asing di korea (숙식비 공제) - kalkulator"><span class="ico" aria-hidden="true">🏠</span><span><strong>Potongan Asrama</strong> Majikan hanya boleh memotong biaya asrama dan makan 8–20% dari upah normal. Cek apakah potongan di s…</span></a></div>
 </main>
 <footer>
   <div class="footer-cols">

@@ -29,14 +29,16 @@
 </head>
 <body>
 <header>
-  <a class="logo" href="../"><img src="../assets/favicon.svg" alt="" width="24" height="24">Hitung Gaji Korea</a>
-  <nav>
+ <div class="header-inner">
+  <a class="logo" href="../"><img src="../assets/favicon.svg" alt="" width="26" height="26">Hitung Gaji Korea</a>
+  <nav aria-label="Menu utama">
     <a href="../kalkulator-gaji/">Gaji Bersih</a>
     <a href="../pesangon/">Pesangon</a>
     <a href="../pengembalian-pensiun/">Pengembalian Pensiun</a>
     <a href="../kalkulator-tabungan/">Tabungan</a>
     <a href="../">Semua</a>
   </nav>
+ </div>
 </header>
 <main>
 <nav class="crumb" aria-label="breadcrumb"><a href="../">Beranda</a> › <span>Kalkulator</span> › <span>Kerja Shift</span></nav>
@@ -68,7 +70,7 @@
   <p class="hint">Untuk gaji bersih setelah pajak dan asuransi, masukkan jam lembur dan jam malam per bulan ke <a href="../kalkulator-gaji/">kalkulator gaji bersih</a>.</p>
 </div>
 <div class="ad-slot"></div>
-<h2>Cara menghitung</h2>
+<h2 id="cara-menghitung">Cara menghitung</h2>
 <ul>
   <li><strong>Jam kerja</strong> = lama shift dikurangi istirahat. Istirahat tidak dibayar.</li>
   <li><strong>Lembur</strong> = jam di atas 8 jam per hari, ditambah jam di atas 40 jam per minggu yang belum terhitung. Dibayar minimal 1,5 kali.</li>
@@ -76,15 +78,15 @@
   <li>Per bulan dihitung dengan rata-rata 4,345 minggu. Gaji pokok dihitung 209 jam (40 jam kerja biasa per minggu ditambah uang libur mingguan).</li>
   <li>Aturan tambahan ini berlaku di tempat kerja dengan 5 pekerja atau lebih.</li>
 </ul>
-<h2>Contoh: shift malam 20.00–08.00</h2>
+<h2 id="contoh-shift-malam-20-00-08-00">Contoh: shift malam 20.00–08.00</h2>
 <p>Istirahat 1 jam, 5 hari seminggu, upah ₩10.320. Jam kerja 11 jam per shift, jadi 3 jam lembur per hari (15 jam per minggu, sekitar 65 jam per bulan). Jam malam 7 jam per shift (sekitar 152 jam per bulan). Gaji kotor per bulan sekitar ₩3,95 juta sebelum potongan: gaji pokok ₩2.156.880, lembur ± ₩1.009.000, dan tambahan malam ± ₩785.000.</p>
-<h2>Kesalahan yang sering terjadi</h2>
+<h2 id="kesalahan-yang-sering-terjadi">Kesalahan yang sering terjadi</h2>
 <ul>
   <li><strong>Shift siang 08.00–20.00 dianggap tanpa lembur.</strong> Dengan istirahat 1 jam, itu 11 jam kerja per hari, jadi 3 jam lembur setiap hari. Untuk 5 hari seminggu, gaji kotor sekitar ₩3,17 juta.</li>
   <li><strong>Tambahan malam tidak dihitung saat lembur jatuh di malam hari.</strong> Jam lembur di antara 22.00–06.00 mendapat 1,5 kali ditambah 0,5 kali, total 2 kali.</li>
   <li><strong>Pergantian shift tidak dicatat.</strong> Catat jadwal shift setiap minggu, karena jam malam sering berubah dan mudah salah hitung.</li>
 </ul>
-<h2>Pertanyaan umum</h2>
+<h2 id="pertanyaan-umum">Pertanyaan umum</h2>
 <p><strong>Apakah ada batas jam kerja per minggu?</strong><br>Secara umum, batasnya 40 jam kerja biasa ditambah maksimal 12 jam lembur, yaitu 52 jam per minggu, untuk tempat kerja 5 pekerja atau lebih. Ada beberapa pengecualian untuk sektor tertentu. Kalkulator ini memberi tanda jika lembur Anda melebihi 12 jam per minggu.</p>
 <p><strong>Istirahat saya sering dipotong, apa yang harus dilakukan?</strong><br>Jika Anda tetap bekerja saat jam istirahat, waktu itu adalah jam kerja dan harus dibayar. Catat jam kerja Anda setiap hari sebagai bukti. Lihat <a href="../gaji-tidak-dibayar/">cara melapor gaji yang tidak dibayar</a>.</p>
 <script>
@@ -104,9 +106,10 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 
+<div class="share"><p>Bermanfaat? Bagikan ke teman kerja dan keluarga</p><div class="row"><a class="btn btn-wa share-wa" target="_blank" rel="noopener" href="https://wa.me/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>Bagikan ke WhatsApp</a><button type="button" class="btn share-copy">🔗 Salin tautan</button></div></div>
 <div class="sources"><h2>Sumber resmi</h2><ul><li><a href="https://www.law.go.kr/법령/근로기준법" rel="nofollow noopener" target="_blank">Undang-Undang Standar Ketenagakerjaan (근로기준법) Pasal 50, 53, 56</a></li></ul></div>
 <h2>Halaman terkait</h2>
-<div class="tools"><a class="card" href="../upah-normal/"><strong>Upah Normal & Bonus</strong><br>Sejak putusan Mahkamah Agung Korea Desember 2024, bonus rutin termasuk upah normal sehingga upah lembur naik. …</a><a class="card" href="../uang-libur-mingguan/"><strong>Uang Libur Mingguan</strong><br>Hitung uang libur mingguan (주휴수당) di Korea: syarat 15 jam per minggu, rumus, dan contoh dengan upah minimum 20…</a><a class="card" href="../cuti-tahunan/"><strong>Cuti Tahunan</strong><br>Hitung jumlah hari cuti tahunan berbayar di Korea (maksimal 25 hari) dan uang pengganti cuti yang tidak terpak…</a><a class="card" href="../libur-nasional/"><strong>Libur Nasional</strong><br>Hitung upah jika bekerja saat Seollal, Chuseok, atau hari libur nasional Korea: upah libur berbayar ditambah 1…</a></div>
+<div class="tools"><a class="card" href="../upah-normal/" data-q="kalkulator upah normal korea (통상임금): bonus rutin dan upah lembur sejak putusan 2024"><span class="ico" aria-hidden="true">📈</span><span><strong>Upah Normal & Bonus</strong> Sejak putusan Mahkamah Agung Korea Desember 2024, bonus rutin termasuk upah normal sehingga upah lem…</span></a><a class="card" href="../uang-libur-mingguan/" data-q="kalkulator uang libur mingguan korea (주휴수당) 2026"><span class="ico" aria-hidden="true">📅</span><span><strong>Uang Libur Mingguan</strong> Hitung uang libur mingguan (주휴수당) di Korea: syarat 15 jam per minggu, rumus, dan contoh dengan upah …</span></a><a class="card" href="../cuti-tahunan/" data-q="kalkulator cuti tahunan korea (연차) dan uang pengganti cuti"><span class="ico" aria-hidden="true">🏖️</span><span><strong>Cuti Tahunan</strong> Hitung jumlah hari cuti tahunan berbayar di Korea (maksimal 25 hari) dan uang pengganti cuti yang ti…</span></a><a class="card" href="../libur-nasional/" data-q="kalkulator upah kerja di hari libur nasional korea (seollal, chuseok) 2026"><span class="ico" aria-hidden="true">🎉</span><span><strong>Libur Nasional</strong> Hitung upah jika bekerja saat Seollal, Chuseok, atau hari libur nasional Korea: upah libur berbayar …</span></a></div>
 </main>
 <footer>
   <div class="footer-cols">

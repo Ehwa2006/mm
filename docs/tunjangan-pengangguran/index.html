@@ -29,20 +29,23 @@
 </head>
 <body>
 <header>
-  <a class="logo" href="../"><img src="../assets/favicon.svg" alt="" width="24" height="24">Hitung Gaji Korea</a>
-  <nav>
+ <div class="header-inner">
+  <a class="logo" href="../"><img src="../assets/favicon.svg" alt="" width="26" height="26">Hitung Gaji Korea</a>
+  <nav aria-label="Menu utama">
     <a href="../kalkulator-gaji/">Gaji Bersih</a>
     <a href="../pesangon/">Pesangon</a>
     <a href="../pengembalian-pensiun/">Pengembalian Pensiun</a>
     <a href="../kalkulator-tabungan/">Tabungan</a>
     <a href="../">Semua</a>
   </nav>
+ </div>
 </header>
 <main>
 <nav class="crumb" aria-label="breadcrumb"><a href="../">Beranda</a> › <span>Kalkulator</span> › <span>Tunjangan Pengangguran</span></nav>
 <h1>Kalkulator Tunjangan Pengangguran Korea (실업급여) untuk Pekerja E-9</h1>
 <p class="updated">Terakhir diperbarui: <time datetime="2026-12-03">3 Desember 2026</time></p>
 <p class="lead">Pekerja asing juga bisa menerima tunjangan pengangguran (구직급여) jika memenuhi syarat. Hitung berapa per hari dan berapa lama. Batas atas 2026: ₩68.100 per hari.</p>
+<details class="toc"><summary>Daftar isi (6 bagian)</summary><ol><li><a href="#syarat-untuk-pekerja-e-9">Syarat untuk pekerja E-9</a></li><li><a href="#cara-menghitung">Cara menghitung</a></li><li><a href="#cara-mendaftar-ikut-asuransi">Cara mendaftar ikut asuransi</a></li><li><a href="#contoh-perhitungan">Contoh perhitungan</a></li><li><a href="#kesalahan-yang-sering-terjadi">Kesalahan yang sering terjadi</a></li><li><a href="#pertanyaan-umum">Pertanyaan umum</a></li></ol></details>
 <form class="card grid" onsubmit="return false">
   <div><label for="w3">Total gaji kotor 3 bulan terakhir (₩)</label><input id="w3" inputmode="numeric" data-money value="8.400.000"></div>
   <div><label for="pd">Jumlah hari dalam 3 bulan itu</label><input id="pd" type="number" min="89" max="92" value="92"></div>
@@ -63,14 +66,14 @@
   </table>
 </div>
 <div class="ad-slot"></div>
-<h2>Syarat untuk pekerja E-9</h2>
+<h2 id="syarat-untuk-pekerja-e-9">Syarat untuk pekerja E-9</h2>
 <ul>
   <li><strong>Harus sudah mendaftar bagian tunjangan pengangguran.</strong> Untuk pekerja E-9, bagian ini tidak otomatis. Cara cek paling mudah: jika slip gaji Anda ada potongan 고용보험 sekitar 0,9%, berarti Anda sudah ikut.</li>
   <li>Sudah membayar asuransi minimal 180 hari dalam 18 bulan sebelum berhenti kerja.</li>
   <li>Berhenti bukan karena keinginan sendiri: kontrak diakhiri majikan, perusahaan tutup, PHK, atau alasan sah seperti gaji tidak dibayar.</li>
   <li>Aktif mencari kerja dan melapor ke Pusat Ketenagakerjaan (고용센터) sesuai jadwal.</li>
 </ul>
-<h2>Cara menghitung</h2>
+<h2 id="cara-menghitung">Cara menghitung</h2>
 <p>Tunjangan per hari = 60% dari upah rata-rata harian. Tahun 2026 batas atasnya ₩68.100 dan batas bawahnya 80% upah minimum × jam kerja per hari (₩66.048 untuk 8 jam). Lama menerima 120–270 hari tergantung lama ikut asuransi dan usia.</p>
 <table class="card">
   <tr><td><strong>Lama ikut asuransi</strong></td><td><strong>&lt;50 tahun / ≥50 tahun</strong></td></tr>
@@ -80,22 +83,22 @@
   <tr><td>5–10 tahun</td><td>210 / 240 hari</td></tr>
   <tr><td>10 tahun atau lebih</td><td>240 / 270 hari</td></tr>
 </table>
-<h2>Cara mendaftar ikut asuransi</h2>
+<h2 id="cara-mendaftar-ikut-asuransi">Cara mendaftar ikut asuransi</h2>
 <p>Pekerja dan majikan mengajukan formulir pendaftaran asuransi ketenagakerjaan untuk pekerja asing (외국인 고용보험 가입신청서) ke Pusat Ketenagakerjaan. Tanyakan ke majikan atau ke Pusat Konsultasi Pekerja Asing di 1577-0071 (bahasa Indonesia).</p>
 <p>Ingat juga batas waktu <a href="../pindah-kerja/">pindah tempat kerja</a>: daftar cari kerja dalam 1 bulan dan dapat tempat kerja baru dalam 3 bulan.</p>
-<h2>Contoh perhitungan</h2>
+<h2 id="contoh-perhitungan">Contoh perhitungan</h2>
 <table class="card">
   <tr><td><strong>Kasus</strong></td><td><strong>Hasil</strong></td></tr>
   <tr><td>Gaji 3 bulan ₩8.400.000 (92 hari), ikut asuransi 2 tahun, di bawah 50 tahun</td><td>Upah harian ₩91.304 × 60% = ₩54.783, naik ke batas bawah <strong>₩66.048</strong> × 150 hari = <strong>₩9.907.200</strong></td></tr>
   <tr><td>Gaji 3 bulan ₩12.000.000 (92 hari), ikut asuransi 4 tahun</td><td>Upah harian ₩130.435 × 60% = ₩78.261, dibatasi <strong>₩68.100</strong> × 180 hari = <strong>₩12.258.000</strong></td></tr>
 </table>
-<h2>Kesalahan yang sering terjadi</h2>
+<h2 id="kesalahan-yang-sering-terjadi">Kesalahan yang sering terjadi</h2>
 <ul>
   <li><strong>Mengira semua pekerja E-9 otomatis berhak.</strong> Cek dulu potongan 고용보험 0,9% di slip gaji.</li>
   <li><strong>Berhenti sendiri tanpa alasan sah.</strong> Tunjangan umumnya tidak dibayar jika berhenti atas keinginan sendiri tanpa alasan yang diakui.</li>
   <li><strong>Tidak melapor sesuai jadwal</strong> ke Pusat Ketenagakerjaan sehingga pembayaran dihentikan.</li>
 </ul>
-<h2>Pertanyaan umum</h2>
+<h2 id="pertanyaan-umum">Pertanyaan umum</h2>
 <p><strong>Apakah tunjangan dibayar sekaligus?</strong><br>Tidak. Tunjangan dibayar bertahap setelah setiap laporan aktivitas mencari kerja.</p>
 <p><strong>Jika saya cepat dapat kerja baru, apakah sisa tunjangan hilang?</strong><br>Pembayaran berhenti saat mulai bekerja. Dalam kondisi tertentu ada tunjangan untuk cepat bekerja kembali. Tanyakan ke Pusat Ketenagakerjaan.</p>
 <script>
@@ -114,9 +117,10 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 
+<div class="share"><p>Bermanfaat? Bagikan ke teman kerja dan keluarga</p><div class="row"><a class="btn btn-wa share-wa" target="_blank" rel="noopener" href="https://wa.me/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>Bagikan ke WhatsApp</a><button type="button" class="btn share-copy">🔗 Salin tautan</button></div></div>
 <div class="sources"><h2>Sumber resmi</h2><ul><li><a href="https://www.moel.go.kr/local/tongyeong/news/notice/noticeView.do?bbs_seq=20201200983" rel="nofollow noopener" target="_blank">Kementerian Ketenagakerjaan: asuransi ketenagakerjaan untuk pekerja E-9/H-2</a></li><li><a href="https://www.work24.go.kr/" rel="nofollow noopener" target="_blank">Work24 (고용24)</a></li></ul></div>
 <h2>Halaman terkait</h2>
-<div class="tools"><a class="card" href="../potongan-asrama/"><strong>Potongan Asrama</strong><br>Majikan hanya boleh memotong biaya asrama dan makan 8–20% dari upah normal. Cek apakah potongan di slip gaji A…</a><a class="card" href="../pajak-akhir-tahun/"><strong>Pajak Akhir Tahun</strong><br>Jadwal 연말정산, dokumen tanggungan keluarga di Indonesia (Kartu Keluarga), dan kalkulator berapa pajak yang dihem…</a><a class="card" href="../kalkulator-gaji/"><strong>Gaji Bersih</strong><br>Hitung gaji bersih di Korea 2026 dari upah per jam, lembur, jam malam, dan kerja hari libur. Potongan pensiun,…</a><a class="card" href="../pesangon/"><strong>Pesangon</strong><br>Hitung perkiraan pesangon (퇴직금) di Korea dan berapa yang dibayar asuransi kepulangan (출국만기보험) serta selisih da…</a></div>
+<div class="tools"><a class="card" href="../potongan-asrama/" data-q="batas potongan asrama dan makan pekerja asing di korea (숙식비 공제) - kalkulator"><span class="ico" aria-hidden="true">🏠</span><span><strong>Potongan Asrama</strong> Majikan hanya boleh memotong biaya asrama dan makan 8–20% dari upah normal. Cek apakah potongan di s…</span></a><a class="card" href="../pajak-akhir-tahun/" data-q="penyesuaian pajak akhir tahun korea (연말정산) untuk pekerja indonesia: hemat dengan tanggungan keluarga"><span class="ico" aria-hidden="true">🧾</span><span><strong>Pajak Akhir Tahun</strong> Jadwal 연말정산, dokumen tanggungan keluarga di Indonesia (Kartu Keluarga), dan kalkulator berapa pajak …</span></a><a class="card" href="../kalkulator-gaji/" data-q="kalkulator gaji korea 2026 - gaji bersih + lembur untuk tki eps"><span class="ico" aria-hidden="true">💰</span><span><strong>Gaji Bersih</strong> Hitung gaji bersih di Korea 2026 dari upah per jam, lembur, jam malam, dan kerja hari libur. Potonga…</span></a><a class="card" href="../pesangon/" data-q="kalkulator pesangon korea (퇴직금) &amp; asuransi kepulangan tki"><span class="ico" aria-hidden="true">🎁</span><span><strong>Pesangon</strong> Hitung perkiraan pesangon (퇴직금) di Korea dan berapa yang dibayar asuransi kepulangan (출국만기보험) serta …</span></a></div>
 </main>
 <footer>
   <div class="footer-cols">
