@@ -81,6 +81,8 @@ PAGES = [
      "Potongan asuransi kesehatan Korea 2026 (3,595%), manfaat, dan pengembalian premi saat pindah kerja atau pulang ke Indonesia."),
     ("asuransi-khusus-eps", "panduan", "4 Asuransi EPS", "4 Asuransi Khusus Pekerja EPS di Korea (외국인 전용보험)",
      "Asuransi kepulangan, jaminan upah, biaya pulang, dan kecelakaan untuk pekerja E-9: siapa yang bayar, batas waktu daftar, dan cara klaim saat pulang."),
+    ("persiapan-pulang", "panduan", "Checklist Pulang", "Checklist Sebelum Pulang dari Korea: Pesangon, Pensiun, Asuransi, Pajak, ARC",
+     "Checklist interaktif untuk pekerja EPS sebelum pulang ke Indonesia: pesangon, pengembalian pensiun, asuransi kepulangan, pajak, rekening, ponsel, dan ARC."),
     ("pekerja-setia", "panduan", "Pekerja Setia", "Program Pekerja Setia E-9: Kembali ke Korea Setelah 1 Bulan (성실근로자 재입국)",
      "Syarat dan langkah program pekerja setia (성실근로자) untuk kembali bekerja di Korea tanpa EPS-TOPIK, total sampai 9 tahun 8 bulan."),
     ("alur-eps", "panduan", "Alur EPS", "Alur Kerja ke Korea Lewat EPS: EPS-TOPIK Sampai Mulai Bekerja",
@@ -213,6 +215,11 @@ SOURCES = {
         ("찾기쉬운 생활법령정보: asuransi khusus pekerja asing", "https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=2042&ccfNo=3&cciNo=1&cnpClsNo=3"),
         ("EPS: asuransi dan manfaat", "https://www.eps.go.kr/eo/EmployPerSystem.eo?tabGb=06"),
     ],
+    "persiapan-pulang": [
+        ("Undang-Undang Imigrasi (출입국관리법) Pasal 37: penyerahan ARC", "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=245973"),
+        ("National Pension Service: pengembalian sekaligus", "https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0079M0.do"),
+        ("찾기쉬운 생활법령정보: asuransi khusus pekerja asing", "https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=2042&ccfNo=3&cciNo=1&cnpClsNo=3"),
+    ],
     "pekerja-setia": [
         ("Kementerian Ketenagakerjaan: pemendekan masa tunggu masuk kembali", "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=12802"),
     ],
@@ -248,7 +255,7 @@ ICONS = {
     "slip-gaji": "📄", "batas-jam-kerja": "⏱️", "pajak-berhenti-kerja": "✈️", "kerja-musim-dingin": "❄️",
     "sakit": "🤒", "hamil-melahirkan": "👶", "upah-minimum": "⚖️", "pindah-kerja": "🔁",
     "gaji-tidak-dibayar": "🚨", "kecelakaan-kerja": "🩹", "asuransi-kesehatan": "🏥", "asuransi-khusus-eps": "🛡️",
-    "pekerja-setia": "⭐", "perpanjangan-kerja": "⏳", "alur-eps": "🗺️", "kartu-arc": "🪪",
+    "pekerja-setia": "⭐", "persiapan-pulang": "🧳", "perpanjangan-kerja": "⏳", "alur-eps": "🗺️", "kartu-arc": "🪪",
     "rekening-bank": "💳", "sim-korea": "🚗", "aplikasi-penting": "📱", "nomor-penting": "☎️",
 }
 

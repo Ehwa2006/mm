@@ -64,7 +64,8 @@ document.querySelectorAll('input[data-money]').forEach(function (el) {
     form.addEventListener('change', save);
     var tools = document.createElement('div');
     tools.className = 'form-tools';
-    tools.innerHTML = '<button type="button" class="btn btn-ghost">↺ Kembalikan ke contoh</button>';
+    var onlyChecks = Array.prototype.every.call(fields, function (el) { return el.type === 'checkbox'; });
+    tools.innerHTML = '<button type="button" class="btn btn-ghost">' + (onlyChecks ? '↺ Hapus semua centang' : '↺ Kembalikan ke contoh') + '</button>';
     tools.querySelector('button').addEventListener('click', function () { store.del(key); location.reload(); });
     form.appendChild(tools);
   }
