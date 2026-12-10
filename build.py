@@ -73,6 +73,8 @@ PAGES = [
      "Upah minimum Korea 2026 adalah ₩10.320 per jam (₩2.156.880 per bulan) dan naik menjadi ₩10.700 mulai 2027. Tabel 2020–2027 dan konversi ke Rupiah."),
     ("pindah-kerja", "panduan", "Pindah Kerja", "Aturan Pindah Tempat Kerja E-9 di Korea (사업장 변경) 2026",
      "Batas 3 kali pindah kerja, alasan yang diizinkan, batas wilayah, dan batas waktu 1 dan 3 bulan untuk pekerja EPS/E-9 di Korea."),
+    ("kekerasan-pelecehan", "panduan", "Kekerasan & Pelecehan", "Kekerasan dan Pelecehan di Tempat Kerja Korea: Cara Melapor dan Pindah Kerja Tanpa Persetujuan",
+     "Pekerja E-9 yang mengalami kekerasan, kata kasar berulang, atau pelecehan seksual boleh pindah kerja tanpa persetujuan majikan. Cara melapor dan nomor bantuan bahasa Indonesia."),
     ("gaji-tidak-dibayar", "panduan", "Gaji Tidak Dibayar", "Gaji Tidak Dibayar di Korea (임금체불): Cara Melapor untuk Pekerja Asing",
      "Langkah melapor gaji, lembur, atau pesangon yang tidak dibayar di Korea, bunga 20%, dan bantuan pemerintah sampai ₩10 juta (간이대지급금)."),
     ("kecelakaan-kerja", "panduan", "Kecelakaan Kerja", "Kecelakaan Kerja di Korea (산재): Hak Pekerja Asing dan Cara Klaim",
@@ -201,6 +203,11 @@ SOURCES = {
         ("Korea.kr: pembatasan wilayah dan sektor untuk pindah kerja", "https://www.korea.kr/news/policyNewsView.do?newsId=148917291"),
         ("찾기쉬운 생활법령정보: perubahan tempat kerja", "https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=2042&ccfNo=3&cciNo=2&cnpClsNo=1"),
     ],
+    "kekerasan-pelecehan": [
+        ("Korea.kr: pekerja asing boleh pindah kerja tanpa persetujuan jika diperlakukan tidak adil", "https://www.korea.kr/news/policyNewsView.do?newsId=148891980"),
+        ("Korea.kr: pindah kerja tanpa batas jumlah untuk perlakuan tidak adil", "https://www.korea.kr/news/policyNewsView.do?newsId=148893266"),
+        ("Danuri Call Center 1577-1366", "https://www.liveinkorea.kr/web/lay1/S1T40C44/contents.do"),
+    ],
     "gaji-tidak-dibayar": [
         ("Kementerian Ketenagakerjaan: cara menyelesaikan gaji tertunggak", "https://labor.moel.go.kr/minwonSysInfo/wagesolway.do"),
         ("찾기쉬운 생활법령정보: 대지급금", "https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=1694&ccfNo=3&cciNo=3&cnpClsNo=1"),
@@ -254,7 +261,7 @@ ICONS = {
     "libur-nasional": "🎉", "pajak-akhir-tahun": "🧾", "tunjangan-pengangguran": "🤝", "potongan-asrama": "🏠",
     "slip-gaji": "📄", "batas-jam-kerja": "⏱️", "pajak-berhenti-kerja": "✈️", "kerja-musim-dingin": "❄️",
     "sakit": "🤒", "hamil-melahirkan": "👶", "upah-minimum": "⚖️", "pindah-kerja": "🔁",
-    "gaji-tidak-dibayar": "🚨", "kecelakaan-kerja": "🩹", "asuransi-kesehatan": "🏥", "asuransi-khusus-eps": "🛡️",
+    "gaji-tidak-dibayar": "🚨", "kekerasan-pelecehan": "🆘", "kecelakaan-kerja": "🩹", "asuransi-kesehatan": "🏥", "asuransi-khusus-eps": "🛡️",
     "pekerja-setia": "⭐", "persiapan-pulang": "🧳", "perpanjangan-kerja": "⏳", "alur-eps": "🗺️", "kartu-arc": "🪪",
     "rekening-bank": "💳", "sim-korea": "🚗", "aplikasi-penting": "📱", "nomor-penting": "☎️",
 }
