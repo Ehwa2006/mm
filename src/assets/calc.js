@@ -400,7 +400,54 @@
     return { taxBefore: before, taxAfter: after, saving: before - after };
   }
 
-  var api = { RATES: RATES, unemployment: unemployment, sicknessBenefit: sicknessBenefit, yearEndDependents: yearEndDependents, publicHolidayPay: publicHolidayPay, shiftPay: shiftPay, weeklyLimit: weeklyLimit, maternityLeave: maternityLeave, ordinaryHourly: ordinaryHourly, dormDeductionLimit: dormDeductionLimit, savings: savings, deductions: deductions, monthlyPay: monthlyPay,
+  /* Tambah bulan dengan aturan kalender: 31 Jan + 1 bulan = 28/29 Feb (bukan 3 Mar). */
+  function addMonths(d, n) {
+    var x = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + n, 1));
+    var last = new Date(Date.UTC(x.getUTCFullYear(), x.getUTCMonth() + 1, 0)).getUTCDate();
+    x.setUTCDate(Math.min(d.getUTCDate(), last));
+    return x;
+  }
+
+  /* Tanggal-tanggal penting pekerja EPS (E-9). Batas waktu dihitung konservatif:
+     "dalam N hari sejak X" = X + N - 1 hari, supaya tidak terlambat karena beda cara menghitung. */
+  function epsKeyDates(opts) {
+    var out = [];
+    function push(key, d, label, who) { out.push({ key: key, date: isoDate(d), label: label, who: who }); }
+    if (opts.arrivalDate) {
+      var a = parseDate(opts.arrivalDate);
+      push('asuransi-pulang', addDays(a, 79), 'Batas bayar asuransi biaya pulang (귀국비용보험), 80 hari sejak tiba', 'pekerja');
+      push('arc', addDays(a, 89), 'Batas registrasi kartu ARC (외국인등록), 90 hari sejak tiba', 'pekerja');
+      var end3 = addDays(addMonths(a, 36), -1);
+      push('perpanjangan-mulai', addDays(end3, -60), 'Majikan bisa mulai mengajukan perpanjangan (재고용), 60 hari sebelum 3 tahun habis', 'majikan');
+      push('perpanjangan-akhir', addDays(end3, -7), 'Batas akhir majikan mengajukan perpanjangan, 7 hari sebelum 3 tahun habis', 'majikan');
+      push('habis-3-tahun', end3, 'Masa kerja 3 tahun pertama berakhir', 'info');
+      push('habis-4-10', addDays(addMonths(a, 58), -1), 'Masa kerja maksimal 4 tahun 10 bulan berakhir (jika diperpanjang)', 'info');
+    }
+    if (opts.contractStart) {
+      var c = parseDate(opts.contractStart);
+      push('asuransi-kecelakaan', addDays(c, 14), 'Batas daftar asuransi kecelakaan (상해보험), 15 hari sejak kontrak berlaku', 'pekerja');
+      push('asuransi-majikan', addDays(c, 14), 'Batas majikan mendaftarkan asuransi kepulangan dan jaminan upah, 15 hari sejak kontrak berlaku', 'majikan');
+      push('satu-tahun', addMonths(c, 12), 'Genap 1 tahun di majikan ini: berhak pesangon dan cuti tahunan 15 hari', 'info');
+    }
+    if (opts.jobEndDate) {
+      var j = parseDate(opts.jobEndDate);
+      push('daftar-cari-kerja', addDays(addMonths(j, 1), -1), 'Batas daftar cari kerja di Pusat Ketenagakerjaan (1 bulan sejak berhenti)', 'pekerja');
+      push('pesangon-dibayar', addDays(j, 14), 'Batas majikan membayar gaji terakhir dan pesangon (14 hari sejak berhenti)', 'majikan');
+    }
+    if (opts.departureDate) {
+      var dep = parseDate(opts.departureDate);
+      push('kembali-paling-cepat', addMonths(dep, 1), 'Paling cepat masuk kembali lewat program pekerja setia (1 bulan setelah keluar)', 'info');
+      push('klaim-pensiun', addDays(addMonths(dep, 60), -1), 'Batas klaim pengembalian pensiun (반환일시금), 5 tahun sejak keluar Korea', 'pekerja');
+    }
+    out.sort(function (x, y) { return x.date < y.date ? -1 : x.date > y.date ? 1 : 0; });
+    if (opts.today) {
+      var t = parseDate(opts.today);
+      out.forEach(function (e) { e.daysLeft = daysBetween(t, parseDate(e.date)); });
+    }
+    return out;
+  }
+
+  var api = { RATES: RATES, epsKeyDates: epsKeyDates, addMonths: addMonths, unemployment: unemployment, sicknessBenefit: sicknessBenefit, yearEndDependents: yearEndDependents, publicHolidayPay: publicHolidayPay, shiftPay: shiftPay, weeklyLimit: weeklyLimit, maternityLeave: maternityLeave, ordinaryHourly: ordinaryHourly, dormDeductionLimit: dormDeductionLimit, savings: savings, deductions: deductions, monthlyPay: monthlyPay,
     severance: severance, pensionRefund: pensionRefund,
     weeklyHolidayPay: weeklyHolidayPay, annualLeave: annualLeave };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

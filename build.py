@@ -35,6 +35,8 @@ PAGES = [
      "Hitung perkiraan pesangon (퇴직금) di Korea dan berapa yang dibayar asuransi kepulangan (출국만기보험) serta selisih dari majikan."),
     ("pengembalian-pensiun", "kalkulator", "Pengembalian Pensiun", "Kalkulator Pengembalian Pensiun Korea (반환일시금) untuk TKI",
      "Perkirakan uang pensiun nasional Korea (국민연금) yang bisa diklaim kembali saat pulang ke Indonesia, termasuk iuran majikan dan bunga."),
+    ("tanggal-penting", "kalkulator", "Tanggal Penting", "Kalkulator Tanggal Penting Pekerja EPS: ARC, Asuransi, Perpanjangan, Pensiun",
+     "Hitung semua batas waktu pekerja E-9 dari tanggal tiba dan kontrak: ARC 90 hari, asuransi, perpanjangan kerja, 4 tahun 10 bulan, klaim pensiun. Simpan ke kalender."),
     ("kalkulator-tabungan", "kalkulator", "Tabungan", "Kalkulator Tabungan Kerja di Korea: Berapa Uang yang Dibawa Pulang?",
      "Hitung perkiraan tabungan selama kerja di Korea 1 tahun, 3 tahun, atau 4 tahun 10 bulan, termasuk pesangon dan pengembalian pensiun, dalam Won dan Rupiah."),
     ("kalkulator-shift", "kalkulator", "Kerja Shift", "Kalkulator Gaji Kerja Shift Korea (2 Shift / 3 Shift): Lembur dan Jam Malam",
@@ -129,6 +131,11 @@ SOURCES = {
         ("National Pension Service: panduan untuk orang asing (PDF)", "https://www.nps.or.kr/html/download/guide_for_foreigners_3.pdf"),
         ("National Pension Service: pengembalian sekaligus (반환일시금)", "https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0079M0.do"),
         ("National Pension Service: Informasi Pensiun Nasional untuk Orang Asing (bahasa Indonesia, PDF)", "https://www.nps.or.kr/html/download/nps_2018guide_indonesia.pdf"),
+    ],
+    "tanggal-penting": [
+        ("찾기쉬운 생활법령정보: asuransi khusus pekerja asing", "https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=2042&ccfNo=3&cciNo=1&cnpClsNo=3"),
+        ("찾기쉬운 생활법령정보: perpanjangan masa kerja (재고용)", "https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=2042&ccfNo=3&cciNo=2&cnpClsNo=2"),
+        ("찾기쉬운 생활법령정보: registrasi orang asing", "https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=2042&ccfNo=4&cciNo=1&cnpClsNo=1"),
     ],
     "kalkulator-tabungan": [
         ("National Pension Service: panduan untuk orang asing (PDF)", "https://www.nps.or.kr/html/download/guide_for_foreigners_3.pdf"),
@@ -256,7 +263,7 @@ OUT = os.path.join(ROOT, "docs")
 
 # Ikon per halaman untuk kartu di beranda dan "halaman terkait".
 ICONS = {
-    "kalkulator-gaji": "💰", "pesangon": "🎁", "pengembalian-pensiun": "🏦", "kalkulator-tabungan": "🐷",
+    "kalkulator-gaji": "💰", "tanggal-penting": "🗓️", "pesangon": "🎁", "pengembalian-pensiun": "🏦", "kalkulator-tabungan": "🐷",
     "kalkulator-shift": "🌙", "upah-normal": "📈", "uang-libur-mingguan": "📅", "cuti-tahunan": "🏖️",
     "libur-nasional": "🎉", "pajak-akhir-tahun": "🧾", "tunjangan-pengangguran": "🤝", "potongan-asrama": "🏠",
     "slip-gaji": "📄", "batas-jam-kerja": "⏱️", "pajak-berhenti-kerja": "✈️", "kerja-musim-dingin": "❄️",

@@ -1,0 +1,115 @@
+<h1>Kalkulator Tanggal Penting Pekerja EPS: Semua Batas Waktu dalam Satu Kalender</h1>
+<p class="lead">Masukkan tanggal tiba di Korea dan tanggal mulai kontrak. Kalkulator ini menyusun semua batas waktu penting pekerja E-9: registrasi ARC, asuransi wajib, perpanjangan kerja, sampai klaim pensiun. Anda bisa menyimpannya ke kalender ponsel sebagai pengingat.</p>
+<form class="card grid" onsubmit="return false">
+  <div><label for="arrival">Tanggal tiba di Korea</label><input id="arrival" type="date"></div>
+  <div><label for="contract">Tanggal kontrak mulai berlaku</label><input id="contract" type="date"><div class="hint">Biasanya hari pertama bekerja di majikan sekarang</div></div>
+  <div><label for="jobend">Tanggal berhenti kerja (opsional)</label><input id="jobend" type="date" value=""><div class="hint">Isi jika Anda akan pindah kerja atau kontrak berakhir</div></div>
+  <div><label for="departure">Tanggal keluar dari Korea (opsional)</label><input id="departure" type="date" value=""><div class="hint">Untuk batas klaim pensiun dan program pekerja setia</div></div>
+</form>
+<div class="card result">
+  <p>Batas waktu berikutnya</p>
+  <p class="big" id="nextDate">-</p>
+  <p id="nextLabel"></p>
+  <table class="timeline" id="timeline"></table>
+  <p><button type="button" class="btn" id="ics">📅 Simpan ke kalender ponsel (.ics)</button></p>
+  <p class="hint">File kalender berisi semua tanggal yang belum lewat, dengan pengingat 7 hari sebelumnya. Buka file itu di ponsel untuk menambahkannya ke Google Calendar atau Kalender.</p>
+</div>
+<div class="ad-slot"></div>
+<h2>Kenapa tanggal-tanggal ini penting?</h2>
+<p>Banyak masalah pekerja EPS bukan karena tidak punya hak, tetapi karena terlambat mengurus. Terlambat registrasi ARC bisa kena denda, terlambat membayar asuransi biaya pulang melanggar aturan, dan majikan yang lupa mengajukan perpanjangan membuat Anda harus pulang saat 3 tahun habis. Semua batas waktu di sini dihitung sedikit lebih awal (hari pertama dihitung), jadi jika Anda mengurus sebelum tanggal yang tertera, Anda aman.</p>
+<table class="card">
+  <tr><td><strong>Batas waktu</strong></td><td><strong>Dasar perhitungan</strong></td></tr>
+  <tr><td>Registrasi ARC</td><td>90 hari sejak tiba (<a href="{{prefix}}kartu-arc/">panduan ARC</a>)</td></tr>
+  <tr><td>Asuransi biaya pulang (pekerja)</td><td>80 hari sejak tiba</td></tr>
+  <tr><td>Asuransi kecelakaan (pekerja)</td><td>15 hari sejak kontrak berlaku</td></tr>
+  <tr><td>Asuransi kepulangan & jaminan upah (majikan)</td><td>15 hari sejak kontrak berlaku (<a href="{{prefix}}asuransi-khusus-eps/">4 asuransi EPS</a>)</td></tr>
+  <tr><td>Masa kerja pertama</td><td>3 tahun sejak tiba</td></tr>
+  <tr><td>Pengajuan perpanjangan oleh majikan</td><td>60 sampai 7 hari sebelum 3 tahun habis (<a href="{{prefix}}perpanjangan-kerja/">perpanjangan</a>)</td></tr>
+  <tr><td>Masa kerja maksimal</td><td>4 tahun 10 bulan sejak tiba</td></tr>
+  <tr><td>Daftar cari kerja setelah berhenti</td><td>1 bulan (<a href="{{prefix}}pindah-kerja/">pindah kerja</a>)</td></tr>
+  <tr><td>Pembayaran gaji terakhir dan pesangon</td><td>14 hari sejak berhenti (<a href="{{prefix}}pesangon/">pesangon</a>)</td></tr>
+  <tr><td>Klaim pengembalian pensiun</td><td>5 tahun sejak keluar Korea (<a href="{{prefix}}pengembalian-pensiun/">pensiun</a>)</td></tr>
+</table>
+<h2>Contoh</h2>
+<p>Budi tiba di Korea 5 Maret 2024 dan mulai bekerja 8 Maret 2024. Kalkulator menghasilkan:</p>
+<table class="card">
+  <tr><td>22 Maret 2024</td><td>Batas daftar asuransi kecelakaan</td></tr>
+  <tr><td>23 Mei 2024</td><td>Batas bayar asuransi biaya pulang</td></tr>
+  <tr><td>2 Juni 2024</td><td>Batas registrasi ARC</td></tr>
+  <tr><td>8 Maret 2025</td><td>Genap 1 tahun: berhak pesangon dan cuti 15 hari</td></tr>
+  <tr><td>3 Januari – 25 Februari 2027</td><td>Jendela majikan mengajukan perpanjangan</td></tr>
+  <tr><td>4 Maret 2027</td><td>Masa kerja 3 tahun pertama berakhir</td></tr>
+  <tr><td>4 Januari 2029</td><td>Masa kerja maksimal 4 tahun 10 bulan berakhir</td></tr>
+</table>
+<h2>Kesalahan yang sering terjadi</h2>
+<ul>
+  <li><strong>Menghitung 3 tahun dari tanggal mulai kerja.</strong> Masa kerja EPS dihitung sejak tanggal masuk Korea, bukan sejak hari pertama bekerja.</li>
+  <li><strong>Menunggu majikan mengingatkan perpanjangan.</strong> Simpan tanggal di kalender dan tanyakan ke majikan sebelum jendela pengajuan dibuka.</li>
+  <li><strong>Lupa batas klaim pensiun setelah pulang.</strong> Lima tahun terasa lama, tetapi banyak yang baru ingat setelah batasnya lewat.</li>
+</ul>
+<h2>Pertanyaan umum</h2>
+<p><strong>Apakah tanggal di kalkulator ini resmi?</strong><br>Tidak. Ini perkiraan berdasarkan aturan umum. Tanggal resmi ada di dokumen Anda (kontrak, ARC, surat dari Pusat Ketenagakerjaan). Jika berbeda, ikuti dokumen resmi dan tanyakan ke 1577-0071 (bahasa Indonesia).</p>
+<p><strong>Apakah data saya dikirim ke server?</strong><br>Tidak. Tanggal yang Anda masukkan hanya disimpan di ponsel Anda sendiri, dan file kalender dibuat langsung di ponsel.</p>
+<p><strong>Saya pindah majikan, tanggal mana yang berubah?</strong><br>Masa kerja 3 tahun dan 4 tahun 10 bulan tetap dihitung sejak tiba. Yang berubah adalah tanggal kontrak (asuransi baru dan hitungan 1 tahun untuk pesangon). Masukkan tanggal kontrak di majikan baru.</p>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var MONTHS = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+  var WHO = { pekerja: 'Anda', majikan: 'Majikan', info: 'Info' };
+  function fmt(iso) { var p = iso.split('-'); return (+p[2]) + ' ' + MONTHS[+p[1] - 1] + ' ' + p[0]; }
+  function today() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  var current = [];
+  // Contoh awal: tiba hari ini, kontrak mulai 3 hari kemudian (isian yang tersimpan tetap dipakai).
+  if (!arrival.value) arrival.value = today();
+  if (!contract.value) {
+    var c = new Date(); c.setDate(c.getDate() + 3);
+    contract.value = c.getFullYear() + '-' + String(c.getMonth() + 1).padStart(2, '0') + '-' + String(c.getDate()).padStart(2, '0');
+  }
+  function run() {
+    current = Calc.epsKeyDates({ arrivalDate: arrival.value, contractStart: contract.value, jobEndDate: jobend.value, departureDate: departure.value, today: today() });
+    timeline.innerHTML = '';
+    current.forEach(function (e) {
+      var tr = document.createElement('tr');
+      if (e.daysLeft < 0) tr.className = 'past';
+      var status = e.daysLeft < 0 ? 'sudah lewat' : e.daysLeft === 0 ? 'hari ini' : e.daysLeft + ' hari lagi';
+      tr.innerHTML = '<td><b></b><br><small></small></td><td></td>';
+      tr.querySelector('b').textContent = fmt(e.date);
+      tr.querySelector('small').textContent = status + ' · ' + WHO[e.who];
+      tr.cells[1].textContent = e.label;
+      timeline.appendChild(tr);
+    });
+    var next = current.filter(function (e) { return e.daysLeft >= 0; })[0];
+    nextDate.textContent = next ? fmt(next.date) : (current.length ? 'Semua sudah lewat' : '-');
+    nextLabel.textContent = next ? next.label + ' (' + (next.daysLeft === 0 ? 'hari ini' : next.daysLeft + ' hari lagi') + ')' : '';
+  }
+  function icsText(s) { return s.replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\n/g, '\\n'); }
+  function fold(line) {
+    var enc = new TextEncoder(), out = '', cur = '', bytes = 0;
+    Array.from(line).forEach(function (ch) {
+      var b = enc.encode(ch).length;
+      if (bytes + b > 74) { out += cur + '\r\n '; cur = ''; bytes = 1; }
+      cur += ch; bytes += b;
+    });
+    return out + cur;
+  }
+  ics.addEventListener('click', function () {
+    var stamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
+    var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Hitung Gaji Korea//Tanggal Penting//ID', 'CALSCALE:GREGORIAN'];
+    current.filter(function (e) { return e.daysLeft >= 0; }).forEach(function (e) {
+      var d = e.date.replace(/-/g, '');
+      var end = new Date(e.date + 'T00:00:00Z'); end.setUTCDate(end.getUTCDate() + 1);
+      lines.push('BEGIN:VEVENT', 'UID:' + e.key + '-' + d + '@hitunggajikorea.com', 'DTSTAMP:' + stamp,
+        'DTSTART;VALUE=DATE:' + d, 'DTEND;VALUE=DATE:' + end.toISOString().slice(0, 10).replace(/-/g, ''),
+        fold('SUMMARY:' + icsText(e.label)), fold('DESCRIPTION:' + icsText('Dari Hitung Gaji Korea: ' + location.href)),
+        'BEGIN:VALARM', 'TRIGGER:-P7D', 'ACTION:DISPLAY', fold('DESCRIPTION:' + icsText(e.label)), 'END:VALARM', 'END:VEVENT');
+    });
+    lines.push('END:VCALENDAR');
+    var blob = new Blob([lines.join('\r\n') + '\r\n'], { type: 'text/calendar' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'tanggal-penting-eps.ics';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  });
+  [arrival, contract, jobend, departure].forEach(function (el) { el.addEventListener('input', run); });
+  run();
+});
+</script>

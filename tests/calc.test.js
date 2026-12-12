@@ -200,3 +200,37 @@ test('pertanian (pasal 63): lembur & hari libur tanpa tambahan, malam tetap +0,5
   assert.strictEqual(r.nightPay, 50000);
   assert.strictEqual(r.holidayPay, 100000);
 });
+
+test('addMonths: akhir bulan tidak meloncat ke bulan berikutnya', () => {
+  const d = (s) => new Date(s + 'T00:00:00Z');
+  assert.strictEqual(C.addMonths(d('2027-01-31'), 1).toISOString().slice(0, 10), '2027-02-28');
+  assert.strictEqual(C.addMonths(d('2028-01-31'), 1).toISOString().slice(0, 10), '2028-02-29');
+  assert.strictEqual(C.addMonths(d('2024-03-05'), 36).toISOString().slice(0, 10), '2027-03-05');
+});
+
+test('tanggal penting EPS: dari tanggal tiba dan kontrak', () => {
+  const list = C.epsKeyDates({ arrivalDate: '2024-03-05', contractStart: '2024-03-08', today: '2024-03-10' });
+  const by = Object.fromEntries(list.map(e => [e.key, e]));
+  assert.strictEqual(by['arc'].date, '2024-06-02');             // 5 Mar + 89 hari
+  assert.strictEqual(by['asuransi-pulang'].date, '2024-05-23');  // 5 Mar + 79 hari
+  assert.strictEqual(by['asuransi-kecelakaan'].date, '2024-03-22');
+  assert.strictEqual(by['habis-3-tahun'].date, '2027-03-04');
+  assert.strictEqual(by['perpanjangan-mulai'].date, '2027-01-03');
+  assert.strictEqual(by['perpanjangan-akhir'].date, '2027-02-25');
+  assert.strictEqual(by['habis-4-10'].date, '2029-01-04');
+  assert.strictEqual(by['satu-tahun'].date, '2025-03-08');
+  assert.strictEqual(by['arc'].daysLeft, 84);
+  // urut berdasarkan tanggal
+  const dates = list.map(e => e.date);
+  assert.deepStrictEqual(dates, [...dates].sort());
+});
+
+test('tanggal penting EPS: berhenti kerja dan keluar Korea', () => {
+  const list = C.epsKeyDates({ jobEndDate: '2027-03-01', departureDate: '2029-01-10' });
+  const by = Object.fromEntries(list.map(e => [e.key, e]));
+  assert.strictEqual(by['daftar-cari-kerja'].date, '2027-03-31');
+  assert.strictEqual(by['pesangon-dibayar'].date, '2027-03-15');
+  assert.strictEqual(by['kembali-paling-cepat'].date, '2029-02-10');
+  assert.strictEqual(by['klaim-pensiun'].date, '2034-01-09');
+  assert.strictEqual(list[0].daysLeft, undefined);
+});
