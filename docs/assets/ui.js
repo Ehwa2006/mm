@@ -191,4 +191,28 @@ document.querySelectorAll('input[data-money]').forEach(function (el) {
   top.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
   document.body.appendChild(top);
   window.addEventListener('scroll', function () { top.classList.toggle('show', window.scrollY > 600); }, { passive: true });
+
+  /* 8. Aplikasi: service worker (bisa dibuka offline) dan tombol pasang ke layar utama */
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || /[?&]sw=1\b/.test(location.search))) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () { /* abaikan */ }); });
+  }
+  var installEvent = null;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    installEvent = e;
+    if (document.querySelector('.install-app')) return;
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'btn install-app';
+    btn.textContent = '📲 Pasang di layar utama';
+    btn.addEventListener('click', function () {
+      if (!installEvent) return;
+      installEvent.prompt();
+      installEvent.userChoice.then(function () { installEvent = null; btn.remove(); });
+    });
+    var box = document.querySelector('.share .row') || document.querySelector('footer');
+    if (box) box.appendChild(btn);
+  });
+  window.addEventListener('appinstalled', function () {
+    var b = document.querySelector('.install-app'); if (b) b.remove();
+  });
 })();

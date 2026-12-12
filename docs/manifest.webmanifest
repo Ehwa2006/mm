@@ -1,0 +1,43 @@
+{
+ "name": "Hitung Gaji Korea",
+ "short_name": "Hitung Gaji",
+ "description": "Kalkulator gaji, lembur, pesangon, dan panduan kerja di Korea dalam bahasa Indonesia.",
+ "lang": "id",
+ "start_url": "/?utm_source=pwa",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#f5f7f6",
+ "theme_color": "#0b7a5b",
+ "icons": [
+  {
+   "src": "/assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/assets/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Kalkulator gaji",
+   "url": "/kalkulator-gaji/"
+  },
+  {
+   "name": "Catatan jam kerja",
+   "url": "/catatan-jam-kerja/"
+  },
+  {
+   "name": "Kirim uang",
+   "url": "/kirim-uang/"
+  }
+ ]
+}

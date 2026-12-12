@@ -53,7 +53,8 @@
 - 페이지별 "최종 수정일" (소스 파일의 마지막 커밋 날짜) 과 공식 출처 목록(`SOURCES`)
 - 경로 표시(breadcrumb), 같은 분류의 관련 페이지 4개, 전체 페이지 링크가 있는 푸터
 - 구조화 데이터: WebSite / BreadcrumbList / WebPage, "Pertanyaan umum" 섹션이 있으면 FAQPage
-- 파비콘, 공유 미리보기 이미지(og.png), 404 페이지(noindex)
+- 파비콘, 페이지별 공유 미리보기 이미지(`assets/og/<slug>.jpg`, 없으면 og.png), 404 페이지(noindex)
+- 앱 설치(PWA): `manifest.webmanifest`, `sw.js`(페이지는 네트워크 우선·오프라인 시 캐시, 자산은 `?v=해시` 로 캐시 무효화), `offline.html`, 설치 버튼(`beforeinstallprompt`)
 - 사이트 소개·연락처 (`/tentang/`)
 
 서버 없이 동작하는 정적 사이트라서 호스팅 비용이 없어요. 계산은 모두 브라우저에서 이루어져요.
@@ -88,7 +89,8 @@ tests/               계산 로직 테스트
 npm run build   # docs/ 재생성
 npm test        # 계산 로직 테스트
 npm run lint    # 콘텐츠 점검: 400단어·FAQ 2개 이상·홈 링크·아이콘·내부 링크 대상 존재 (scripts/lint-content.py)
-npm run check   # lint → build → test → Chromium 390px 전체 크롤 (scripts/check-site.js: 깨진 링크, JS 오류, 가로 넘침, JSON-LD)
+npm run check   # lint → build → test → Chromium 390px 전체 크롤 (scripts/check-site.js: 깨진 링크, JS 오류, 가로 넘침, JSON-LD, og 이미지, PWA 오프라인 동작)
+npm run images  # 페이지별 공유 미리보기(src/assets/og/*.jpg)와 앱 아이콘 생성 — 페이지 추가·제목 변경 후 실행
 ```
 
 새 페이지는 `src/pages/<slug>.html` + `build.py` 의 `PAGES`·`ICONS`·`SOURCES` + 홈(`src/pages/index.html`) 카드까지 넣어야 `npm run lint` 를 통과해요.

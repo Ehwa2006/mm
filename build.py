@@ -8,6 +8,7 @@ import html
 import json
 import os
 import re
+import hashlib
 import shutil
 import subprocess
 from datetime import date
@@ -483,6 +484,19 @@ def json_ld(slug, group, name, title, desc, body, updated):
                      for b in blocks)
 
 
+def asset_version(name):
+    """Hash pendek isi file aset, dipakai sebagai ?v= agar browser & service worker mengambil versi baru."""
+    with open(os.path.join(SRC, "assets", name), "rb") as f:
+        return hashlib.md5(f.read()).hexdigest()[:8]
+
+
+def og_image(slug):
+    name = (slug or "index") + ".jpg"
+    if os.path.exists(os.path.join(SRC, "assets", "og", name)):
+        return f"{SITE_URL}assets/og/{name}"
+    return f"{SITE_URL}assets/og.png"
+
+
 def render(slug, group, name, title, desc, body, updated, prefix=None):
     if prefix is None:
         prefix = "../" if slug else ""
@@ -518,6 +532,7 @@ def render(slug, group, name, title, desc, body, updated, prefix=None):
 <link rel="canonical" href="{url}">
 <link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{prefix}assets/apple-touch-icon.png">
+<link rel="manifest" href="{prefix}manifest.webmanifest">
 <meta name="theme-color" content="#0b7a5b">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{html.escape(title)}">
@@ -525,11 +540,11 @@ def render(slug, group, name, title, desc, body, updated, prefix=None):
 <meta property="og:url" content="{url}">
 <meta property="og:site_name" content="{SITE_NAME}">
 <meta property="og:locale" content="id_ID">
-<meta property="og:image" content="{SITE_URL}assets/og.png">
+<meta property="og:image" content="{og_image(slug)}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="{prefix}assets/style.css">
+<link rel="stylesheet" href="{prefix}assets/style.css?v={asset_version('style.css')}">
 {json_ld(slug, group, name, title, desc, body, updated)}
 {head_extra}</head>
 <body>
@@ -554,8 +569,8 @@ def render(slug, group, name, title, desc, body, updated, prefix=None):
   <p>Hasil perhitungan adalah perkiraan dan bisa berbeda dari slip gaji atau pembayaran resmi. Situs ini bukan situs resmi pemerintah Korea atau Indonesia. Berdasarkan aturan Korea tahun 2026.</p>
   <p>&copy; {date.today().year} {SITE_NAME}</p>
 </footer>
-<script src="{prefix}assets/calc.js"></script>
-<script src="{prefix}assets/ui.js"></script>
+<script src="{prefix}assets/calc.js?v={asset_version('calc.js')}"></script>
+<script src="{prefix}assets/ui.js?v={asset_version('ui.js')}"></script>
 </body>
 </html>
 """
@@ -572,6 +587,89 @@ def render_404():
     page = re.sub(r'<script type="application/ld\+json">.*?</script>\n?', "", page)
     page = re.sub(r'<link rel="canonical"[^>]*>\n', "", page)
     return page
+
+
+def render_offline():
+    body = """<h1>Anda sedang offline</h1>
+<p class="lead">Tidak ada koneksi internet. Halaman yang pernah Anda buka di perangkat ini tetap bisa dipakai, termasuk kalkulator dan catatan jam kerja.</p>
+<ul>
+  <li><a href="/">Beranda</a></li>
+  <li><a href="/kalkulator-gaji/">Kalkulator gaji bersih</a></li>
+  <li><a href="/catatan-jam-kerja/">Catatan jam kerja harian</a></li>
+</ul>
+<p>Coba muat ulang halaman setelah koneksi kembali.</p>"""
+    page = render("", "situs", "Offline", f"Offline - {SITE_NAME}", "Anda sedang offline.", body, date.today(), prefix="/")
+    page = page.replace('content="index, follow, max-image-preview:large"', 'content="noindex"')
+    page = re.sub(r'<script type="application/ld\+json">.*?</script>\n?', "", page)
+    page = re.sub(r'<link rel="canonical"[^>]*>\n', "", page)
+    return page
+
+
+def manifest():
+    return json.dumps({
+        "name": SITE_NAME,
+        "short_name": "Hitung Gaji",
+        "description": "Kalkulator gaji, lembur, pesangon, dan panduan kerja di Korea dalam bahasa Indonesia.",
+        "lang": "id",
+        "start_url": "/?utm_source=pwa",
+        "scope": "/",
+        "display": "standalone",
+        "background_color": "#f5f7f6",
+        "theme_color": "#0b7a5b",
+        "icons": [
+            {"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png"},
+            {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png"},
+            {"src": "/assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+        ],
+        "shortcuts": [
+            {"name": "Kalkulator gaji", "url": "/kalkulator-gaji/"},
+            {"name": "Catatan jam kerja", "url": "/catatan-jam-kerja/"},
+            {"name": "Kirim uang", "url": "/kirim-uang/"},
+        ],
+    }, ensure_ascii=False, indent=1)
+
+
+def service_worker():
+    v = {n: asset_version(n) for n in ("style.css", "calc.js", "ui.js")}
+    version = hashlib.md5("|".join(f"{k}={v[k]}" for k in sorted(v)).encode()).hexdigest()[:10]
+    core = ["/", "/offline.html", f"/assets/style.css?v={v['style.css']}", f"/assets/calc.js?v={v['calc.js']}",
+            f"/assets/ui.js?v={v['ui.js']}", "/assets/favicon.svg", "/kalkulator-gaji/", "/catatan-jam-kerja/"]
+    return f"""/* Service worker Hitung Gaji Korea (dibuat oleh build.py).
+   Halaman: jaringan dulu, salinan tersimpan saat offline. Aset: dari cache, diperbarui di belakang layar. */
+const CACHE = 'hgk-{version}';
+const CORE = {json.dumps(core)};
+self.addEventListener('install', e => {{
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
+}});
+self.addEventListener('activate', e => {{
+  e.waitUntil(caches.keys()
+    .then(keys => Promise.all(keys.filter(k => k.startsWith('hgk-') && k !== CACHE).map(k => caches.delete(k))))
+    .then(() => self.clients.claim()));
+}});
+self.addEventListener('fetch', e => {{
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+  if (req.mode === 'navigate') {{
+    const key = url.origin + url.pathname;
+    e.respondWith(fetch(req).then(res => {{
+      if (res.ok) {{ const copy = res.clone(); caches.open(CACHE).then(c => c.put(key, copy)); }}
+      return res;
+    }}).catch(() => caches.match(key).then(r => r || caches.match('/offline.html'))));
+    return;
+  }}
+  if (/\.(css|js|svg|png|jpg|webmanifest)$/.test(url.pathname)) {{
+    e.respondWith(caches.match(req).then(cached => {{
+      const net = fetch(req).then(res => {{
+        if (res.ok) {{ const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }}
+        return res;
+      }}).catch(() => cached);
+      return cached || net;
+    }}));
+  }}
+}});
+"""
 
 
 def main():
@@ -591,6 +689,12 @@ def main():
             f.write(render(slug, group, name, title, desc, body, updated))
     with open(os.path.join(OUT, "404.html"), "w", encoding="utf-8") as f:
         f.write(render_404())
+    with open(os.path.join(OUT, "offline.html"), "w", encoding="utf-8") as f:
+        f.write(render_offline())
+    with open(os.path.join(OUT, "manifest.webmanifest"), "w", encoding="utf-8") as f:
+        f.write(manifest())
+    with open(os.path.join(OUT, "sw.js"), "w", encoding="utf-8") as f:
+        f.write(service_worker())
 
     urls = "\n".join(
         f"  <url><loc>{page_url(slug)}</loc><lastmod>{lastmods[slug].isoformat()}</lastmod></url>"

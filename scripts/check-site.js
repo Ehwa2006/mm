@@ -20,7 +20,7 @@ function loadPlaywright() {
 const DOCS = path.join(__dirname, '..', 'docs');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript',
   '.svg': 'image/svg+xml', '.png': 'image/png', '.xml': 'application/xml', '.txt': 'text/plain',
-  '.json': 'application/json', '.webmanifest': 'application/manifest+json' };
+  '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.jpg': 'image/jpeg' };
 
 function serve() {
   const server = http.createServer((req, res) => {
@@ -53,6 +53,7 @@ function serve() {
   const jsErrors = [];
   page.on('pageerror', e => jsErrors.push(`${page.url()} → ${e.message}`));
   const links = new Set();
+  const resources = new Set();
   let faqPages = 0;
 
   for (const p of pages) {
@@ -65,6 +66,8 @@ function serve() {
       updated: !!document.querySelector('.updated'),
       ld: [...document.querySelectorAll('script[type="application/ld+json"]')].map(s => s.textContent),
       links: [...document.querySelectorAll('a[href]')].map(a => a.href),
+      og: (document.querySelector('meta[property="og:image"]') || {}).content || '',
+      res: [...document.querySelectorAll('link[rel=stylesheet][href], link[rel=manifest][href], script[src]')].map(e => e.href || e.src),
       dupIds: (() => { const seen = {}; const d = []; document.querySelectorAll('[id]').forEach(e => { if (seen[e.id]) d.push(e.id); seen[e.id] = 1; }); return d; })()
     }));
     if (info.width > 390) problems.push(`/${p}: lebar ${info.width}px (melebar ke samping)`);
@@ -77,7 +80,38 @@ function serve() {
       catch (e) { problems.push(`/${p}: JSON-LD tidak valid`); }
     }
     info.links.filter(h => h.startsWith(base)).forEach(h => links.add(h.split('#')[0]));
+    info.res.filter(h => h.startsWith(base)).forEach(h => resources.add(h));
+    const ogPath = info.og ? path.join(DOCS, decodeURIComponent(new URL(info.og).pathname)) : '';
+    if (!ogPath || !fs.existsSync(ogPath)) problems.push(`/${p}: gambar og:image tidak ada (${info.og || '-'}); jalankan npm run images`);
   }
+  for (const href of resources) {
+    const r = await page.request.get(href);
+    if (r.status() !== 200) problems.push(`aset tidak ditemukan: ${href.replace(base, '/')} (${r.status()})`);
+  }
+
+  // Aplikasi (PWA): manifest, ikon, dan service worker yang benar-benar bekerja saat offline.
+  try {
+    const man = JSON.parse(fs.readFileSync(path.join(DOCS, 'manifest.webmanifest'), 'utf8'));
+    for (const ic of man.icons || []) if (!fs.existsSync(path.join(DOCS, ic.src))) problems.push(`ikon manifest tidak ada: ${ic.src}`);
+    if (!(man.icons || []).some(i => i.sizes === '512x512')) problems.push('manifest tanpa ikon 512x512');
+  } catch (e) { problems.push('manifest.webmanifest tidak valid: ' + e.message); }
+  const swCtx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  await swCtx.route(/^(?!http:\/\/127\.0\.0\.1)/, r => r.abort());
+  const sw = await swCtx.newPage();
+  sw.on('pageerror', e => jsErrors.push(`[sw] ${sw.url()} → ${e.message}`));
+  await sw.goto(base + '?sw=1');
+  const ready = await sw.evaluate(() => Promise.race([
+    navigator.serviceWorker.ready.then(() => true), new Promise(r => setTimeout(() => r(false), 8000))]));
+  if (!ready) problems.push('service worker tidak aktif');
+  else {
+    await swCtx.setOffline(true);
+    const offTool = await sw.goto(base + 'catatan-jam-kerja/').catch(() => null);
+    if (!offTool || !(await sw.locator('h1').textContent()).includes('Catatan Jam Kerja')) problems.push('offline: catatan jam kerja tidak terbuka dari cache');
+    await sw.goto(base + 'pesangon/').catch(() => null);
+    if (!(await sw.content()).includes('Anda sedang offline')) problems.push('offline: halaman offline.html tidak tampil');
+    await swCtx.setOffline(false);
+  }
+  await swCtx.close();
 
   for (const href of links) {
     const r = await page.request.get(href);
