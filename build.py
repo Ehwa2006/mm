@@ -203,6 +203,8 @@ SOURCES = {
     "pajak-akhir-tahun": [
         ("Hometax (국세청 홈택스)", "https://www.hometax.go.kr/"),
         ("세정일보: FAQ penyesuaian pajak untuk pekerja asing", "https://www.sejungilbo.com/news/articleView.html?idxno=51407"),
+        ("UU Pembatasan Keringanan Pajak (조세특례제한법) Pasal 18-2: tarif tunggal pekerja asing", "https://www.law.go.kr/법령/조세특례제한법"),
+        ("UU Dasar Perpajakan (국세기본법) Pasal 45-2: permohonan koreksi (경정청구) 5 tahun", "https://www.law.go.kr/법령/국세기본법"),
     ],
     "pajak-berhenti-kerja": [
         ("Korea Tax: perhitungan pajak untuk pekerja yang berhenti", "https://www.koreatax.org/tax/taxpayers/work/retiree_info_1.html"),
