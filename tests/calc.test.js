@@ -313,3 +313,32 @@ test('monthsToTarget: bulan untuk mencapai target Rupiah', () => {
   assert.strictEqual(C.monthsToTarget({ monthlyNet: 400000, monthlyLiving: 400000, exchangeRate: 11.5, targetRupiah: 1 }), null);
   assert.strictEqual(C.monthsToTarget({ monthlyNet: 2450000, monthlyLiving: 0, exchangeRate: 0, targetRupiah: 1 }), null);
 });
+
+test('payslipCheck: lembur dibayar tanpa tambahan 50% terdeteksi', () => {
+  const r = C.payslipCheck({ basePay: 2156880, baseHours: 209, otHours: 40, otPay: 412800 });
+  assert.strictEqual(r.hourly, 10320);
+  const ot = r.items.find(i => i.key === 'ot');
+  assert.strictEqual(ot.expected, 619200);
+  assert.strictEqual(ot.shortfall, 206400);
+  assert.strictEqual(r.items.find(i => i.key === 'base').ok, true);
+  assert.strictEqual(r.shortfall, 206400);
+  // Tunjangan tetap menaikkan upah normal per jam dan upah lembur
+  const r2 = C.payslipCheck({ basePay: 2156880, fixedAllowance: 209000, baseHours: 209, otHours: 10, otPay: 154800 });
+  assert.strictEqual(r2.hourly, 11320);
+  assert.strictEqual(r2.items.find(i => i.key === 'ot').expected, 169800);
+  assert.strictEqual(r2.shortfall, 15000);
+});
+
+test('payslipCheck: upah minimum, pembulatan kecil, usaha kecil, potongan', () => {
+  const low = C.payslipCheck({ basePay: 2100000, baseHours: 209 });
+  assert.strictEqual(low.belowMinimum, true);
+  assert.strictEqual(low.items[0].shortfall, 2156880 - 2100000);
+  const round = C.payslipCheck({ basePay: 2156880, otHours: 40, otPay: 619150 });   // selisih ₩50: diabaikan
+  assert.strictEqual(round.shortfall, 0);
+  const small = C.payslipCheck({ basePay: 2156880, otHours: 40, otPay: 412800, nightHours: 10, nightPay: 0, smallWorkplace: true });
+  assert.strictEqual(small.shortfall, 0);
+  const ded = C.payslipCheck({ basePay: 2156880, deductionsTotal: 600000 });
+  assert.strictEqual(ded.expectedDeductions, C.deductions(2156880).total);
+  assert.strictEqual(ded.deductionsHigh, true);
+  assert.strictEqual(C.payslipCheck({ basePay: 2156880 }).actualDeductions, null);
+});

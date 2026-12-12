@@ -1,0 +1,102 @@
+<h1>Cek Slip Gaji Korea: Apakah Lembur, Kerja Malam, dan Hari Libur Sudah Dibayar Benar?</h1>
+<p class="lead">Salin angka dari slip gaji (임금명세서) Anda ke kolom di bawah. Alat ini menghitung berapa seharusnya upah lembur, tambahan kerja malam, dan upah hari libur menurut jam yang tertulis, lalu menunjukkan jika ada yang kurang dibayar. Contoh awal menunjukkan kesalahan yang sering terjadi: lembur dibayar tanpa tambahan 50% dan kerja malam tidak dibayar tambahannya.</p>
+<form class="card grid" onsubmit="return false">
+  <div><label for="sBase">Gaji pokok (기본급) (₩)</label><input id="sBase" inputmode="numeric" data-money value="2.156.880"></div>
+  <div><label for="sHours">Jam dasar per bulan</label><input id="sHours" type="number" min="0" value="209"><div class="hint">Biasanya 209 jam untuk 40 jam per minggu</div></div>
+  <div><label for="sFixed">Tunjangan tetap bulanan (₩)</label><input id="sFixed" inputmode="numeric" data-money value="0"><div class="hint">Misalnya 직책수당, 근속수당, bonus bulanan tetap</div></div>
+  <div><label for="sOtH">Jam lembur di slip (연장)</label><input id="sOtH" type="number" min="0" step="0.5" value="40"></div>
+  <div><label for="sOtP">Upah lembur di slip (₩)</label><input id="sOtP" inputmode="numeric" data-money value="412.800"></div>
+  <div><label for="sNiH">Jam malam di slip (야간)</label><input id="sNiH" type="number" min="0" step="0.5" value="20"></div>
+  <div><label for="sNiP">Tambahan malam di slip (₩)</label><input id="sNiP" inputmode="numeric" data-money value="0"></div>
+  <div><label for="sHoH">Jam hari libur ≤8 jam (휴일)</label><input id="sHoH" type="number" min="0" step="0.5" value="0"></div>
+  <div><label for="sHo8">Jam hari libur &gt;8 jam</label><input id="sHo8" type="number" min="0" step="0.5" value="0"></div>
+  <div><label for="sHoP">Upah hari libur di slip (₩)</label><input id="sHoP" inputmode="numeric" data-money value="0"></div>
+  <div><label for="sDed">Total potongan di slip, tanpa asrama (₩)</label><input id="sDed" inputmode="numeric" data-money value=""><div class="hint">Opsional. Pajak dan asuransi (공제 합계)</div></div>
+  <div class="check"><input id="sSmall" type="checkbox"><label for="sSmall">Tempat kerja kurang dari 5 pekerja</label></div>
+  <div class="check"><input id="sAgri" type="checkbox"><label for="sAgri">Pertanian, peternakan, atau perikanan</label></div>
+</form>
+<div class="card result">
+  <p>Kemungkinan kurang dibayar bulan ini</p>
+  <p class="big" id="short">-</p>
+  <p id="shortMsg"></p>
+  <table id="checks"></table>
+  <p id="dedMsg" class="hint"></p>
+  <p class="hint">Hasil ini perkiraan berdasarkan angka yang Anda masukkan. Upah normal per jam dihitung dari gaji pokok dan tunjangan tetap dibagi jam dasar.</p>
+</div>
+<div class="ad-slot"></div>
+<h2>Cara memakai</h2>
+<ol>
+  <li>Ambil slip gaji bulan ini. Sejak 19 November 2021 majikan wajib memberikan slip gaji yang mencantumkan jumlah jam lembur, jam kerja malam, dan jam kerja hari libur.</li>
+  <li>Isi gaji pokok (기본급), jam dasar, dan tunjangan yang dibayar tetap setiap bulan.</li>
+  <li>Isi jam dan jumlah uang untuk lembur (연장근로수당), kerja malam (야간근로수당), dan kerja hari libur (휴일근로수당) persis seperti di slip.</li>
+  <li>Lihat baris yang bertanda ⚠️. Jika jam di slip lebih sedikit dari jam kerja sebenarnya, bandingkan juga dengan <a href="{{prefix}}catatan-jam-kerja/">catatan jam kerja</a> Anda.</li>
+</ol>
+<p>Arti setiap baris slip dijelaskan di <a href="{{prefix}}slip-gaji/">cara membaca slip gaji</a>.</p>
+<h2>Apa itu upah normal per jam (통상시급)?</h2>
+<p>Upah lembur, kerja malam, dan kerja hari libur dihitung dari upah normal per jam, bukan hanya dari upah minimum. Upah normal mencakup gaji pokok dan tunjangan yang dibayar tetap kepada semua pekerja, misalnya tunjangan jabatan atau masa kerja. Sejak putusan Mahkamah Agung Desember 2024, bonus rutin juga bisa termasuk. Jika gaji pokok ₩2.156.880 ditambah tunjangan tetap ₩209.000 dengan 209 jam dasar, upah normal per jam menjadi ₩11.320, sehingga 10 jam lembur bernilai ₩169.800, bukan ₩154.800. Hitung lebih rinci di <a href="{{prefix}}upah-normal/">kalkulator upah normal</a>.</p>
+<h2>Contoh: kesalahan yang sering terjadi</h2>
+<p>Contoh awal di atas memakai slip dengan gaji pokok ₩2.156.880 (209 jam), 40 jam lembur yang dibayar ₩412.800, dan 20 jam kerja malam tanpa tambahan apa pun:</p>
+<table class="card">
+  <tr><td><strong>Baris</strong></td><td><strong>Di slip → seharusnya</strong></td></tr>
+  <tr><td>Upah lembur 40 jam</td><td>₩412.800 → ₩619.200 (kurang ₩206.400)</td></tr>
+  <tr><td>Tambahan malam 20 jam</td><td>₩0 → ₩103.200 (kurang ₩103.200)</td></tr>
+  <tr><td><strong>Total kurang per bulan</strong></td><td><strong>₩309.600</strong>, atau ₩3.715.200 dalam 12 bulan</td></tr>
+</table>
+<p>Lembur di tempat kerja dengan 5 pekerja atau lebih dibayar 1,5 kali upah normal per jam, dan setiap jam antara 22.00 dan 06.00 mendapat tambahan 0,5 kali. Di tempat kerja dengan kurang dari 5 pekerja, tambahan 50% tidak wajib, tetapi jam lembur tetap harus dibayar penuh.</p>
+<h2>Jika ada kekurangan</h2>
+<ol>
+  <li>Tanyakan cara hitungnya kepada majikan atau bagian gaji dengan sopan, sambil menunjukkan slip dan catatan jam kerja Anda.</li>
+  <li>Simpan semua slip gaji, kontrak, dan bukti jam kerja (foto kartu absen, jadwal shift, pesan dari atasan).</li>
+  <li>Minta bantuan dalam bahasa Indonesia di Pusat Konsultasi Pekerja Asing 1577-0071.</li>
+  <li>Jika tidak diselesaikan, laporkan ke kantor Kementerian Ketenagakerjaan (1350). Hak menagih upah berlaku 3 tahun, jadi kekurangan bulan-bulan sebelumnya juga bisa ditagih. Langkahnya ada di <a href="{{prefix}}gaji-tidak-dibayar/">panduan gaji tidak dibayar</a>.</li>
+</ol>
+<h2>Kesalahan yang sering terjadi</h2>
+<ul>
+  <li><strong>Hanya melihat total gaji.</strong> Total bisa terlihat besar karena banyak lembur, padahal tarif lemburnya kurang. Periksa per baris.</li>
+  <li><strong>Lupa tunjangan tetap.</strong> Jika tunjangan tetap tidak dimasukkan ke upah normal, semua upah lembur ikut terlalu kecil.</li>
+  <li><strong>Menganggap Sabtu sebagai hari libur.</strong> Kerja Sabtu biasanya masuk lembur, bukan upah hari libur. Lihat <a href="{{prefix}}catatan-jam-kerja/">catatan jam kerja</a>.</li>
+  <li><strong>Mengira potongan pensiun dan asuransi harus persis sama setiap bulan.</strong> Iuran dihitung dari penghasilan yang dilaporkan, jadi bisa sedikit berbeda dari gaji bulan itu.</li>
+</ul>
+<h2>Pertanyaan umum</h2>
+<p><strong>Slip gaji saya tidak mencantumkan jam lembur. Apakah boleh?</strong><br>Tidak. Sejak 19 November 2021 slip gaji wajib mencantumkan cara hitung, termasuk jumlah jam lembur, kerja malam, dan kerja hari libur. Majikan yang tidak memberikan slip dengan benar bisa dikenai denda administratif.</p>
+<p><strong>Kenapa potongan di slip berbeda dengan perkiraan alat ini?</strong><br>Pensiun dan asuransi kesehatan dihitung dari penghasilan yang dilaporkan majikan, bukan persis gaji bulan itu, dan pajak bisa berubah saat penyesuaian akhir tahun. Alat ini hanya memberi tanda jika total potongan jauh lebih besar dari perkiraan.</p>
+<p><strong>Kontrak saya menulis gaji tetap yang sudah termasuk lembur. Bagaimana?</strong><br>Sistem gaji tetap seperti itu (포괄임금) tetap tidak boleh membuat Anda menerima kurang dari hitungan menurut jam kerja sebenarnya jika jam kerjanya bisa dihitung. Tanyakan ke 1577-0071 dengan membawa kontrak dan catatan jam kerja.</p>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function run() {
+    var ded = $('sDed').value.trim();
+    var r = Calc.payslipCheck({
+      basePay: num($('sBase')), baseHours: num($('sHours')), fixedAllowance: num($('sFixed')),
+      otHours: num($('sOtH')), otPay: num($('sOtP')), nightHours: num($('sNiH')), nightPay: num($('sNiP')),
+      holHours: num($('sHoH')), holOver8Hours: num($('sHo8')), holPay: num($('sHoP')),
+      deductionsTotal: ded === '' ? null : num($('sDed')),
+      smallWorkplace: $('sSmall').checked, agriculture: $('sAgri').checked });
+    $('short').textContent = r.shortfall ? won(r.shortfall) : '✅ ₩0';
+    $('shortMsg').textContent = r.shortfall
+      ? 'Ada baris yang lebih kecil dari seharusnya. Dalam 12 bulan, selisih seperti ini menjadi ' + won(r.shortfall * 12) + '.'
+      : 'Tidak ditemukan kekurangan untuk baris yang diisi. Upah normal per jam: ' + won(r.hourly) + '.';
+    var t = $('checks');
+    t.innerHTML = '';
+    r.items.forEach(function (it) {
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td><strong></strong><br><small></small></td><td></td>';
+      tr.querySelector('strong').textContent = (it.ok ? '✅ ' : '⚠️ ') + it.label;
+      tr.querySelector('small').textContent = (it.key === 'base' ? 'upah normal ' + won(r.hourly) + '/jam' : it.hours + ' jam') +
+        ' · seharusnya minimal ' + won(it.expected);
+      tr.cells[1].textContent = won(it.actual);
+      if (!it.ok) {
+        var d = document.createElement('small'); d.className = 'warn';
+        d.textContent = 'kurang ' + won(it.shortfall);
+        tr.cells[1].appendChild(document.createElement('br')); tr.cells[1].appendChild(d);
+      }
+      t.appendChild(tr);
+    });
+    $('dedMsg').textContent = r.actualDeductions === null ? '' : r.deductionsHigh
+      ? '⚠️ Total potongan ' + won(r.actualDeductions) + ' jauh lebih besar dari perkiraan pajak dan asuransi (± ' + won(r.expectedDeductions) + '). Tanyakan rincian potongannya.'
+      : 'Total potongan ' + won(r.actualDeductions) + ' masih wajar dibanding perkiraan pajak dan asuransi (± ' + won(r.expectedDeductions) + ').';
+  }
+  document.querySelectorAll('main form input').forEach(function (el) { el.addEventListener('input', run); el.addEventListener('change', run); });
+  run();
+});
+</script>

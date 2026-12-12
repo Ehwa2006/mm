@@ -36,6 +36,8 @@ PAGES = [
      "Hitung perkiraan pesangon (퇴직금) di Korea dan berapa yang dibayar asuransi kepulangan (출국만기보험) serta selisih dari majikan."),
     ("pengembalian-pensiun", "kalkulator", "Pengembalian Pensiun", "Kalkulator Pengembalian Pensiun Korea (반환일시금) untuk TKI",
      "Perkirakan uang pensiun nasional Korea (국민연금) yang bisa diklaim kembali saat pulang ke Indonesia, termasuk iuran majikan dan bunga."),
+    ("cek-slip-gaji", "kalkulator", "Cek Slip Gaji", "Cek Slip Gaji Korea: Apakah Lembur, Kerja Malam, dan Hari Libur Sudah Dibayar Benar?",
+     "Masukkan angka dari slip gaji (임금명세서). Alat ini menghitung upah lembur, malam, dan hari libur yang seharusnya, lalu menunjukkan kekurangannya."),
     ("catatan-jam-kerja", "kalkulator", "Catatan Jam Kerja", "Catatan Jam Kerja Harian: Hitung Lembur, Kerja Malam, Hari Libur",
      "Catat jam masuk dan pulang setiap hari. Lembur, kerja malam, dan kerja hari libur dihitung otomatis per bulan untuk dicocokkan dengan slip gaji."),
     ("kirim-uang", "kalkulator", "Kirim Uang", "Kalkulator Kirim Uang dari Korea ke Indonesia: Bandingkan Kurs dan Biaya",
@@ -298,6 +300,10 @@ SOURCES = {
         ("Undang-Undang Keselamatan dan Kesehatan Kerja (산업안전보건법) Pasal 130", "https://www.law.go.kr/법령/산업안전보건법"),
         ("Pemerintah Kota Seoul: bantuan biaya berobat pekerja asing (외국인근로자 등 의료지원사업)", "https://news.seoul.go.kr/welfare/archives/255894"),
     ],
+    "cek-slip-gaji": [
+        ("Undang-Undang Standar Ketenagakerjaan (근로기준법) Pasal 48, 49, 56", "https://www.law.go.kr/법령/근로기준법"),
+        ("Peraturan Pelaksanaan 근로기준법 Pasal 27-2: isi wajib slip gaji", "https://www.law.go.kr/법령/근로기준법시행령"),
+    ],
     "kontrak-kerja": [
         ("Undang-Undang Standar Ketenagakerjaan (근로기준법) Pasal 17, 19, 54", "https://www.law.go.kr/법령/근로기준법"),
         ("Undang-Undang Upah Minimum (최저임금법) Pasal 5", "https://www.law.go.kr/법령/최저임금법"),
@@ -336,7 +342,7 @@ OUT = os.path.join(ROOT, "docs")
 
 # Ikon per halaman untuk kartu di beranda dan "halaman terkait".
 ICONS = {
-    "kalkulator-gaji": "💰", "catatan-jam-kerja": "⏱️", "gaji-kerja-korea": "💵", "visa-e-7-4": "🎓", "paspor-ditahan": "🛂", "kirim-uang": "💸", "kontrak-kerja": "📝", "kesehatan-gratis": "🩺", "bahasa-korea-kerja": "🗣️", "tanggal-penting": "🗓️", "pesangon": "🎁", "pengembalian-pensiun": "🏦", "kalkulator-tabungan": "🐷",
+    "kalkulator-gaji": "💰", "catatan-jam-kerja": "⏱️", "gaji-kerja-korea": "💵", "visa-e-7-4": "🎓", "paspor-ditahan": "🛂", "kirim-uang": "💸", "kontrak-kerja": "📝", "cek-slip-gaji": "🔍", "kesehatan-gratis": "🩺", "bahasa-korea-kerja": "🗣️", "tanggal-penting": "🗓️", "pesangon": "🎁", "pengembalian-pensiun": "🏦", "kalkulator-tabungan": "🐷",
     "kalkulator-shift": "🌙", "upah-normal": "📈", "uang-libur-mingguan": "📅", "cuti-tahunan": "🏖️",
     "libur-nasional": "🎉", "pajak-akhir-tahun": "🧾", "tunjangan-pengangguran": "🤝", "potongan-asrama": "🏠",
     "slip-gaji": "📄", "batas-jam-kerja": "⏱️", "pajak-berhenti-kerja": "✈️", "kerja-musim-dingin": "❄️",

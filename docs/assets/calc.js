@@ -563,7 +563,41 @@
     return Math.ceil(target / (monthly * rate));
   }
 
-  var api = { RATES: RATES, workDay: workDay, monthsToTarget: monthsToTarget, annualContractSalary: annualContractSalary, remittance: remittance, remittanceNeeded: remittanceNeeded, monthLog: monthLog, epsKeyDates: epsKeyDates, addMonths: addMonths, unemployment: unemployment, sicknessBenefit: sicknessBenefit, yearEndDependents: yearEndDependents, publicHolidayPay: publicHolidayPay, shiftPay: shiftPay, weeklyLimit: weeklyLimit, maternityLeave: maternityLeave, ordinaryHourly: ordinaryHourly, dormDeductionLimit: dormDeductionLimit, savings: savings, deductions: deductions, monthlyPay: monthlyPay,
+  /* Pemeriksa slip gaji: bandingkan jumlah di slip dengan jumlah minimal menurut jam dan upah normal per jam
+     (gaji pokok + tunjangan tetap) ÷ jam dasar. Selisih kecil karena pembulatan diabaikan. */
+  function payslipCheck(opts) {
+    var n = function (v) { return Math.max(0, +v || 0); };
+    var baseHours = opts.baseHours == null ? RATES.monthlyHours : n(opts.baseHours);
+    var basePay = n(opts.basePay), fixed = n(opts.fixedAllowance);
+    var hourly = baseHours ? (basePay + fixed) / baseHours : 0;
+    var exp = monthlyPay({ hourly: hourly, baseHours: 0, overtimeHours: opts.otHours, nightHours: opts.nightHours,
+      holidayHours: opts.holHours, holidayOver8Hours: opts.holOver8Hours,
+      smallWorkplace: opts.smallWorkplace, agriculture: opts.agriculture });
+    var items = [];
+    function add(key, label, expected, actual, hours) {
+      expected = Math.round(expected); actual = Math.round(actual);
+      var tol = Math.max(100, expected * 0.005);
+      var short = expected - actual > tol ? expected - actual : 0;
+      items.push({ key: key, label: label, expected: expected, actual: actual, shortfall: short, ok: !short, hours: hours });
+    }
+    add('base', 'Gaji pokok + tunjangan tetap (minimal upah minimum)', RATES.minimumWage * baseHours, basePay + fixed, baseHours);
+    if (n(opts.otHours) || n(opts.otPay)) add('ot', 'Upah lembur (연장근로수당)', exp.overtimePay, n(opts.otPay), n(opts.otHours));
+    if (n(opts.nightHours) || n(opts.nightPay)) add('night', 'Tambahan kerja malam (야간근로수당)', exp.nightPay, n(opts.nightPay), n(opts.nightHours));
+    if (n(opts.holHours) || n(opts.holOver8Hours) || n(opts.holPay))
+      add('hol', 'Upah kerja hari libur (휴일근로수당)', exp.holidayPay, n(opts.holPay), n(opts.holHours) + n(opts.holOver8Hours));
+    var shortfall = items.reduce(function (a, it) { return a + it.shortfall; }, 0);
+    var gross = basePay + fixed + n(opts.otPay) + n(opts.nightPay) + n(opts.holPay);
+    var expectedDeductions = gross ? deductions(gross).total : 0;
+    var actualDeductions = opts.deductionsTotal == null || opts.deductionsTotal === '' ? null : n(opts.deductionsTotal);
+    return {
+      hourly: Math.round(hourly), belowMinimum: hourly > 0 && hourly < RATES.minimumWage,
+      items: items, shortfall: shortfall, gross: gross,
+      expectedDeductions: expectedDeductions, actualDeductions: actualDeductions,
+      deductionsHigh: actualDeductions !== null && actualDeductions > expectedDeductions * 1.25 + 10000
+    };
+  }
+
+  var api = { RATES: RATES, workDay: workDay, payslipCheck: payslipCheck, monthsToTarget: monthsToTarget, annualContractSalary: annualContractSalary, remittance: remittance, remittanceNeeded: remittanceNeeded, monthLog: monthLog, epsKeyDates: epsKeyDates, addMonths: addMonths, unemployment: unemployment, sicknessBenefit: sicknessBenefit, yearEndDependents: yearEndDependents, publicHolidayPay: publicHolidayPay, shiftPay: shiftPay, weeklyLimit: weeklyLimit, maternityLeave: maternityLeave, ordinaryHourly: ordinaryHourly, dormDeductionLimit: dormDeductionLimit, savings: savings, deductions: deductions, monthlyPay: monthlyPay,
     severance: severance, pensionRefund: pensionRefund,
     weeklyHolidayPay: weeklyHolidayPay, annualLeave: annualLeave };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
