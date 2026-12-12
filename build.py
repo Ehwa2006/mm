@@ -93,6 +93,8 @@ PAGES = [
      "Semua pekerja asing di Korea dilindungi asuransi kecelakaan kerja (산재보험): biaya pengobatan, 70% upah selama tidak bisa kerja, dan cara klaim sendiri."),
     ("asuransi-kesehatan", "panduan", "Asuransi Kesehatan", "Asuransi Kesehatan Korea (건강보험) untuk Pekerja E-9 2026",
      "Potongan asuransi kesehatan Korea 2026 (3,595%), manfaat, dan pengembalian premi saat pindah kerja atau pulang ke Indonesia."),
+    ("kesehatan-gratis", "panduan", "Kesehatan Gratis", "Pemeriksaan Kesehatan Gratis dan Bantuan Biaya Berobat untuk Pekerja EPS di Korea",
+     "Pemeriksaan kesehatan tahunan gratis dari NHIS, pemeriksaan khusus kerja malam, bantuan biaya rawat inap bagi yang tanpa asuransi, dan klinik gratis."),
     ("asuransi-khusus-eps", "panduan", "4 Asuransi EPS", "4 Asuransi Khusus Pekerja EPS di Korea (외국인 전용보험)",
      "Asuransi kepulangan, jaminan upah, biaya pulang, dan kecelakaan untuk pekerja E-9: siapa yang bayar, batas waktu daftar, dan cara klaim saat pulang."),
     ("persiapan-pulang", "panduan", "Checklist Pulang", "Checklist Sebelum Pulang dari Korea: Pesangon, Pensiun, Asuransi, Pajak, ARC",
@@ -265,6 +267,11 @@ SOURCES = {
         ("찾기쉬운 생활법령정보: registrasi dan laporan perubahan pekerja asing", "https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=2042&ccfNo=4&cciNo=1&cnpClsNo=1"),
         ("Gov24: laporan pindah alamat orang asing", "https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=12700000026"),
     ],
+    "kesehatan-gratis": [
+        ("National Health Insurance Service (국민건강보험공단): pemeriksaan kesehatan", "https://www.nhis.or.kr/"),
+        ("Undang-Undang Keselamatan dan Kesehatan Kerja (산업안전보건법) Pasal 130", "https://www.law.go.kr/법령/산업안전보건법"),
+        ("Pemerintah Kota Seoul: bantuan biaya berobat pekerja asing (외국인근로자 등 의료지원사업)", "https://news.seoul.go.kr/welfare/archives/255894"),
+    ],
     "kontrak-kerja": [
         ("Undang-Undang Standar Ketenagakerjaan (근로기준법) Pasal 17, 19, 54", "https://www.law.go.kr/법령/근로기준법"),
         ("Undang-Undang Upah Minimum (최저임금법) Pasal 5", "https://www.law.go.kr/법령/최저임금법"),
@@ -303,7 +310,7 @@ OUT = os.path.join(ROOT, "docs")
 
 # Ikon per halaman untuk kartu di beranda dan "halaman terkait".
 ICONS = {
-    "kalkulator-gaji": "💰", "catatan-jam-kerja": "⏱️", "gaji-kerja-korea": "💵", "visa-e-7-4": "🎓", "paspor-ditahan": "🛂", "kirim-uang": "💸", "kontrak-kerja": "📝", "tanggal-penting": "🗓️", "pesangon": "🎁", "pengembalian-pensiun": "🏦", "kalkulator-tabungan": "🐷",
+    "kalkulator-gaji": "💰", "catatan-jam-kerja": "⏱️", "gaji-kerja-korea": "💵", "visa-e-7-4": "🎓", "paspor-ditahan": "🛂", "kirim-uang": "💸", "kontrak-kerja": "📝", "kesehatan-gratis": "🩺", "tanggal-penting": "🗓️", "pesangon": "🎁", "pengembalian-pensiun": "🏦", "kalkulator-tabungan": "🐷",
     "kalkulator-shift": "🌙", "upah-normal": "📈", "uang-libur-mingguan": "📅", "cuti-tahunan": "🏖️",
     "libur-nasional": "🎉", "pajak-akhir-tahun": "🧾", "tunjangan-pengangguran": "🤝", "potongan-asrama": "🏠",
     "slip-gaji": "📄", "batas-jam-kerja": "⏱️", "pajak-berhenti-kerja": "✈️", "kerja-musim-dingin": "❄️",
