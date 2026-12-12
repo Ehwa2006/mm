@@ -81,6 +81,8 @@ PAGES = [
      "Batas 3 kali pindah kerja, alasan yang diizinkan, batas wilayah, dan batas waktu 1 dan 3 bulan untuk pekerja EPS/E-9 di Korea."),
     ("kekerasan-pelecehan", "panduan", "Kekerasan & Pelecehan", "Kekerasan dan Pelecehan di Tempat Kerja Korea: Cara Melapor dan Pindah Kerja Tanpa Persetujuan",
      "Pekerja E-9 yang mengalami kekerasan, kata kasar berulang, atau pelecehan seksual boleh pindah kerja tanpa izin majikan. Cara melapor dan nomor bantuan bahasa Indonesia."),
+    ("paspor-ditahan", "panduan", "Paspor Ditahan", "Paspor, ARC, atau Buku Tabungan Ditahan Majikan? Hak dan Langkah Pekerja EPS",
+     "Majikan menahan paspor, ARC, atau kartu ATM Anda? Aturan Korea melarangnya sebagai jaminan. Cara meminta kembali, bukti, dan nomor bantuan."),
     ("gaji-tidak-dibayar", "panduan", "Gaji Tidak Dibayar", "Gaji Tidak Dibayar di Korea (임금체불): Cara Melapor untuk Pekerja Asing",
      "Langkah melapor gaji, lembur, atau pesangon yang tidak dibayar di Korea, bunga 20%, dan bantuan pemerintah sampai ₩10 juta (간이대지급금)."),
     ("kecelakaan-kerja", "panduan", "Kecelakaan Kerja", "Kecelakaan Kerja di Korea (산재): Hak Pekerja Asing dan Cara Klaim",
@@ -259,6 +261,11 @@ SOURCES = {
         ("찾기쉬운 생활법령정보: registrasi dan laporan perubahan pekerja asing", "https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=2042&ccfNo=4&cciNo=1&cnpClsNo=1"),
         ("Gov24: laporan pindah alamat orang asing", "https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=12700000026"),
     ],
+    "paspor-ditahan": [
+        ("Undang-Undang Imigrasi Korea (출입국관리법) Pasal 33-3", "https://www.law.go.kr/법령/출입국관리법"),
+        ("Immigration Act, terjemahan bahasa Inggris (Korea Legislation Research Institute)", "https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=73502"),
+        ("Undang-Undang Standar Ketenagakerjaan (근로기준법) Pasal 7 dan 43", "https://www.law.go.kr/법령/근로기준법"),
+    ],
     "visa-e-7-4": [
         ("HiKorea (하이코리아): pendaftaran dan pengumuman E-7-4", "https://www.hikorea.go.kr/"),
         ("Kementerian Kehakiman: siaran pers undangan keluarga pekerja E-7-4 (30 Okt 2026)", "https://www.immigration.go.kr/bbs/immigration/215/501241/download.do"),
@@ -283,7 +290,7 @@ OUT = os.path.join(ROOT, "docs")
 
 # Ikon per halaman untuk kartu di beranda dan "halaman terkait".
 ICONS = {
-    "kalkulator-gaji": "💰", "catatan-jam-kerja": "⏱️", "gaji-kerja-korea": "💵", "visa-e-7-4": "🎓", "tanggal-penting": "🗓️", "pesangon": "🎁", "pengembalian-pensiun": "🏦", "kalkulator-tabungan": "🐷",
+    "kalkulator-gaji": "💰", "catatan-jam-kerja": "⏱️", "gaji-kerja-korea": "💵", "visa-e-7-4": "🎓", "paspor-ditahan": "🛂", "tanggal-penting": "🗓️", "pesangon": "🎁", "pengembalian-pensiun": "🏦", "kalkulator-tabungan": "🐷",
     "kalkulator-shift": "🌙", "upah-normal": "📈", "uang-libur-mingguan": "📅", "cuti-tahunan": "🏖️",
     "libur-nasional": "🎉", "pajak-akhir-tahun": "🧾", "tunjangan-pengangguran": "🤝", "potongan-asrama": "🏠",
     "slip-gaji": "📄", "batas-jam-kerja": "⏱️", "pajak-berhenti-kerja": "✈️", "kerja-musim-dingin": "❄️",
