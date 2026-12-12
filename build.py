@@ -275,6 +275,19 @@ SOURCES = {
         ("Program Integrasi Sosial KIIP (사회통합정보망)", "https://www.socinet.go.kr/"),
         ("Aturan romanisasi bahasa Korea (국립국어원)", "https://www.korean.go.kr/"),
     ],
+    "rekening-bank": [
+        ("Financial Supervisory Service (금융감독원): informasi konsumen keuangan", "https://www.fss.or.kr/"),
+        ("Undang-Undang Transaksi Keuangan Elektronik (전자금융거래법): larangan meminjamkan atau menjual sarana akses rekening", "https://www.law.go.kr/법령/전자금융거래법"),
+    ],
+    "ponsel-korea": [
+        ("Undang-Undang Bisnis Telekomunikasi (전기통신사업법): larangan meminjamkan nama untuk ponsel", "https://www.law.go.kr/법령/전기통신사업법"),
+        ("Kementerian Sains dan TIK (과학기술정보통신부)", "https://www.msit.go.kr/"),
+    ],
+    "aplikasi-penting": [
+        ("HiKorea (하이코리아)", "https://www.hikorea.go.kr/"),
+        ("EPS (고용허가제)", "https://www.eps.go.kr/"),
+        ("Korea Internet & Security Agency (KISA): laporan pesan penipuan 118", "https://www.kisa.or.kr/"),
+    ],
     "kesehatan-gratis": [
         ("National Health Insurance Service (국민건강보험공단): pemeriksaan kesehatan", "https://www.nhis.or.kr/"),
         ("Undang-Undang Keselamatan dan Kesehatan Kerja (산업안전보건법) Pasal 130", "https://www.law.go.kr/법령/산업안전보건법"),
