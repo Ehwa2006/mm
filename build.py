@@ -57,6 +57,8 @@ PAGES = [
      "Hitung tunjangan pengangguran (구직급여) di Korea: maksimal ₩68.100 per hari, 120–270 hari. Syarat khusus pekerja E-9 dan cara mendaftar."),
     ("potongan-asrama", "kalkulator", "Potongan Asrama", "Batas Potongan Asrama dan Makan Pekerja Asing di Korea (숙식비 공제) - Kalkulator",
      "Majikan hanya boleh memotong biaya asrama dan makan 8–20% dari upah normal. Cek apakah potongan di slip gaji Anda melebihi batas."),
+    ("kontrak-kerja", "panduan", "Kontrak Kerja", "Cara Membaca Kontrak Kerja Standar EPS (표준근로계약서): Poin yang Wajib Dicek",
+     "Arti setiap bagian kontrak kerja EPS: masa kontrak, masa percobaan dan upah 90%, jam kerja, hari libur, asrama, dan langkah jika kenyataan berbeda."),
     ("slip-gaji", "panduan", "Membaca Slip Gaji", "Cara Membaca Slip Gaji Korea (임금명세서) untuk Pekerja Indonesia",
      "Arti setiap baris di slip gaji Korea: gaji pokok, lembur, uang libur, potongan asuransi dan pajak. Daftar hal yang harus dicek setiap bulan."),
     ("batas-jam-kerja", "panduan", "Batas Jam Kerja", "Batas Jam Kerja Korea 52 Jam per Minggu (주 52시간): Aturan dan Cek Jam Anda",
@@ -263,6 +265,11 @@ SOURCES = {
         ("찾기쉬운 생활법령정보: registrasi dan laporan perubahan pekerja asing", "https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=2042&ccfNo=4&cciNo=1&cnpClsNo=1"),
         ("Gov24: laporan pindah alamat orang asing", "https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=12700000026"),
     ],
+    "kontrak-kerja": [
+        ("Undang-Undang Standar Ketenagakerjaan (근로기준법) Pasal 17, 19, 54", "https://www.law.go.kr/법령/근로기준법"),
+        ("Undang-Undang Upah Minimum (최저임금법) Pasal 5", "https://www.law.go.kr/법령/최저임금법"),
+        ("Peraturan pelaksanaan UU Ketenagakerjaan Asing: formulir kontrak standar (별지 제6호서식)", "https://www.law.go.kr/법령/외국인근로자의고용등에관한법률시행규칙"),
+    ],
     "kirim-uang": [
         ("Bank of Korea: kurs referensi (ECOS)", "https://ecos.bok.or.kr/"),
         ("Financial Supervisory Service: informasi konsumen keuangan (FINE)", "https://fine.fss.or.kr/"),
@@ -296,7 +303,7 @@ OUT = os.path.join(ROOT, "docs")
 
 # Ikon per halaman untuk kartu di beranda dan "halaman terkait".
 ICONS = {
-    "kalkulator-gaji": "💰", "catatan-jam-kerja": "⏱️", "gaji-kerja-korea": "💵", "visa-e-7-4": "🎓", "paspor-ditahan": "🛂", "kirim-uang": "💸", "tanggal-penting": "🗓️", "pesangon": "🎁", "pengembalian-pensiun": "🏦", "kalkulator-tabungan": "🐷",
+    "kalkulator-gaji": "💰", "catatan-jam-kerja": "⏱️", "gaji-kerja-korea": "💵", "visa-e-7-4": "🎓", "paspor-ditahan": "🛂", "kirim-uang": "💸", "kontrak-kerja": "📝", "tanggal-penting": "🗓️", "pesangon": "🎁", "pengembalian-pensiun": "🏦", "kalkulator-tabungan": "🐷",
     "kalkulator-shift": "🌙", "upah-normal": "📈", "uang-libur-mingguan": "📅", "cuti-tahunan": "🏖️",
     "libur-nasional": "🎉", "pajak-akhir-tahun": "🧾", "tunjangan-pengangguran": "🤝", "potongan-asrama": "🏠",
     "slip-gaji": "📄", "batas-jam-kerja": "⏱️", "pajak-berhenti-kerja": "✈️", "kerja-musim-dingin": "❄️",
