@@ -222,6 +222,7 @@ SOURCES = {
         ("Kementerian Ketenagakerjaan: 5 aturan dasar keselamatan musim dingin", "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=18592"),
         ("Korea.kr: penyesuaian jam kerja saat peringatan cuaca dingin", "https://www.korea.kr/news/policyNewsView.do?newsId=148954812"),
         ("Korea.kr: cek pencegahan penyakit akibat dingin", "https://www.korea.kr/news/policyNewsView.do?newsId=148954862"),
+        ("Badan Meteorologi Korea (기상청): kriteria peringatan cuaca dingin", "https://www.weather.go.kr/w/hazard/coldwave/safety-guide.do"),
     ],
     "sakit": [
         ("Kementerian Kesehatan: program percontohan tunjangan sakit", "https://www.mohw.go.kr/menu.es?mid=a10705020300"),
