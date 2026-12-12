@@ -134,6 +134,7 @@ button.chip { font: inherit; font-size: .88rem; cursor: pointer; }
 .practice .row { display: flex; flex-wrap: wrap; gap: 8px; }
 
 /* Catatan jam kerja */
+.row-btns { display: flex; flex-wrap: wrap; gap: 8px; }
 .log-save { justify-content: space-between; align-items: center; gap: 10px; }
 .log-save .hint { margin: 0; }
 #logMsg { grid-column: 1 / -1; margin: 0; font-size: .85rem; color: var(--accent); font-weight: 600; }

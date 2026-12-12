@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../assets/style.css?v=ba2f8cf1">
+<link rel="stylesheet" href="../assets/style.css?v=9d7bf56f">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Hitung Gaji Korea", "item": "https://hitunggajikorea.com/"}, {"@type": "ListItem", "position": 2, "name": "Catatan Jam Kerja", "item": "https://hitunggajikorea.com/catatan-jam-kerja/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Catatan Jam Kerja Harian: Hitung Lembur, Kerja Malam, Hari Libur", "description": "Catat jam masuk dan pulang setiap hari. Lembur, kerja malam, dan kerja hari libur dihitung otomatis per bulan untuk dicocokkan dengan slip gaji.", "url": "https://hitunggajikorea.com/catatan-jam-kerja/", "inLanguage": "id-ID", "dateModified": "2026-12-12", "isPartOf": {"@type": "WebSite", "name": "Hitung Gaji Korea", "url": "https://hitunggajikorea.com/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Apakah catatan ini bisa dipakai sebagai bukti?", "acceptedAnswer": {"@type": "Answer", "text": "Catatan pribadi bisa menjadi bukti pendukung saat melapor upah yang tidak dibayar, terutama jika dibuat setiap hari dan didukung foto kartu absen, jadwal shift, atau pesan dari atasan. Keputusan akhir tetap ada pada petugas pengawas ketenagakerjaan. Unduh CSV atau cadangan secara rutin dan simpan bersama bukti lain."}}, {"@type": "Question", "name": "Apakah data saya dikirim ke server?", "acceptedAnswer": {"@type": "Answer", "text": "Tidak. Semua catatan disimpan di browser perangkat ini (localStorage). Kami tidak bisa melihatnya. Karena itu, data juga tidak bisa dipulihkan jika terhapus, kecuali Anda punya file cadangan."}}, {"@type": "Question", "name": "Kenapa jam lembur saya berbeda dengan slip gaji?", "acceptedAnswer": {"@type": "Answer", "text": "Penyebab umum: perusahaan memakai awal minggu yang berbeda, ada jam lembur tetap yang sudah termasuk dalam gaji pokok menurut kontrak, atau istirahat dicatat berbeda. Tanyakan cara hitungnya ke majikan dengan menunjukkan catatan Anda. Jika tetap tidak jelas, hubungi pusat konseling di daftar nomor penting."}}, {"@type": "Question", "name": "Bisakah dipakai untuk kerja shift bergilir?", "acceptedAnswer": {"@type": "Answer", "text": "Bisa. Isi setiap shift dengan jam masuk dan pulang yang sebenarnya, dan isi istirahat malam jika istirahat jatuh setelah pukul 22.00. Untuk menghitung satu pola shift tanpa mencatat harian, pakai kalkulator shift malam."}}]}</script>
@@ -73,7 +73,7 @@
     <tr><td><strong>Total di luar gaji pokok</strong></td><td id="pExtra"></td></tr>
   </table>
   <p id="warn"></p>
-  <p><a class="btn" id="toSalary" href="../kalkulator-gaji/">Hitung gaji bersih dengan angka ini →</a></p>
+  <p class="row-btns"><a class="btn" id="toSalary" href="../kalkulator-gaji/">Hitung gaji bersih dengan angka ini →</a> <a class="btn" id="toSlip" href="../cek-slip-gaji/">🔍 Bandingkan dengan slip gaji</a></p>
 </div>
 <div class="card grid" id="logSettings">
   <div><label for="logMonth">Bulan yang ditampilkan</label><select id="logMonth"></select></div>
@@ -222,6 +222,10 @@ document.addEventListener('DOMContentLoaded', function () {
       small: small ? 1 : 0, agri: agri ? 1 : 0 });
     var link = $('toSalary');
     link.href = link.getAttribute('href').split('?')[0] + '?' + q.toString();
+    var slipQ = new URLSearchParams({ sOtH: S.overtime, sNiH: S.night, sHoH: S.holiday8, sHo8: S.holidayOver8,
+      sSmall: small ? 1 : 0, sAgri: agri ? 1 : 0 });
+    var slip = $('toSlip');
+    slip.href = slip.getAttribute('href').split('?')[0] + '?' + slipQ.toString();
 
     var table = $('logTable');
     table.innerHTML = '';

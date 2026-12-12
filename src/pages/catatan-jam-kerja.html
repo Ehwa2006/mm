@@ -26,7 +26,7 @@
     <tr><td><strong>Total di luar gaji pokok</strong></td><td id="pExtra"></td></tr>
   </table>
   <p id="warn"></p>
-  <p><a class="btn" id="toSalary" href="{{prefix}}kalkulator-gaji/">Hitung gaji bersih dengan angka ini →</a></p>
+  <p class="row-btns"><a class="btn" id="toSalary" href="{{prefix}}kalkulator-gaji/">Hitung gaji bersih dengan angka ini →</a> <a class="btn" id="toSlip" href="{{prefix}}cek-slip-gaji/">🔍 Bandingkan dengan slip gaji</a></p>
 </div>
 <div class="card grid" id="logSettings">
   <div><label for="logMonth">Bulan yang ditampilkan</label><select id="logMonth"></select></div>
@@ -175,6 +175,10 @@ document.addEventListener('DOMContentLoaded', function () {
       small: small ? 1 : 0, agri: agri ? 1 : 0 });
     var link = $('toSalary');
     link.href = link.getAttribute('href').split('?')[0] + '?' + q.toString();
+    var slipQ = new URLSearchParams({ sOtH: S.overtime, sNiH: S.night, sHoH: S.holiday8, sHo8: S.holidayOver8,
+      sSmall: small ? 1 : 0, sAgri: agri ? 1 : 0 });
+    var slip = $('toSlip');
+    slip.href = slip.getAttribute('href').split('?')[0] + '?' + slipQ.toString();
 
     var table = $('logTable');
     table.innerHTML = '';

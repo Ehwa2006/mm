@@ -1,7 +1,7 @@
 /* Service worker Hitung Gaji Korea (dibuat oleh build.py).
    Halaman: jaringan dulu, salinan tersimpan saat offline. Aset: dari cache, diperbarui di belakang layar. */
-const CACHE = 'hgk-648768afc8';
-const CORE = ["/", "/offline.html", "/assets/style.css?v=ba2f8cf1", "/assets/calc.js?v=d641de1d", "/assets/ui.js?v=d1f705ff", "/assets/favicon.svg", "/kalkulator-gaji/", "/catatan-jam-kerja/"];
+const CACHE = 'hgk-c5df7b5fc1';
+const CORE = ["/", "/offline.html", "/assets/style.css?v=9d7bf56f", "/assets/calc.js?v=d641de1d", "/assets/ui.js?v=d1f705ff", "/assets/favicon.svg", "/kalkulator-gaji/", "/catatan-jam-kerja/"];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
 });
