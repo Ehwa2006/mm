@@ -50,6 +50,7 @@
   <div><label for="arrival">Tanggal tiba di Korea</label><input id="arrival" type="date"></div>
   <div><label for="contract">Tanggal kontrak mulai berlaku</label><input id="contract" type="date"><div class="hint">Biasanya hari pertama bekerja di majikan sekarang</div></div>
   <div><label for="jobend">Tanggal berhenti kerja (opsional)</label><input id="jobend" type="date" value=""><div class="hint">Isi jika Anda akan pindah kerja atau kontrak berakhir</div></div>
+  <div><label for="jobchange">Tanggal mendaftar pindah kerja (opsional)</label><input id="jobchange" type="date" value=""><div class="hint">Tanggal pendaftaran di Pusat Ketenagakerjaan (고용센터)</div></div>
   <div><label for="departure">Tanggal keluar dari Korea (opsional)</label><input id="departure" type="date" value=""><div class="hint">Untuk batas klaim pensiun dan program pekerja setia</div></div>
 </form>
 <div class="card result">
@@ -74,6 +75,7 @@
   <tr><td>Masa kerja maksimal</td><td>4 tahun 10 bulan sejak tiba</td></tr>
   <tr><td>Daftar cari kerja setelah berhenti</td><td>1 bulan (<a href="../pindah-kerja/">pindah kerja</a>)</td></tr>
   <tr><td>Pembayaran gaji terakhir dan pesangon</td><td>14 hari sejak berhenti (<a href="../pesangon/">pesangon</a>)</td></tr>
+  <tr><td>Mendapat izin kerja di tempat baru</td><td>3 bulan sejak mendaftar pindah kerja; jika lewat, harus keluar Korea (dihitung dari hilangnya halangan jika karena kecelakaan kerja, sakit, atau hamil)</td></tr>
   <tr><td>Klaim pengembalian pensiun</td><td>5 tahun sejak keluar Korea (<a href="../pengembalian-pensiun/">pensiun</a>)</td></tr>
 </table>
 <h2 id="contoh">Contoh</h2>
@@ -111,7 +113,7 @@ document.addEventListener('DOMContentLoaded', function () {
     contract.value = c.getFullYear() + '-' + String(c.getMonth() + 1).padStart(2, '0') + '-' + String(c.getDate()).padStart(2, '0');
   }
   function run() {
-    current = Calc.epsKeyDates({ arrivalDate: arrival.value, contractStart: contract.value, jobEndDate: jobend.value, departureDate: departure.value, today: today() });
+    current = Calc.epsKeyDates({ arrivalDate: arrival.value, contractStart: contract.value, jobEndDate: jobend.value, jobChangeAppliedDate: jobchange.value, departureDate: departure.value, today: today() });
     timeline.innerHTML = '';
     current.forEach(function (e) {
       var tr = document.createElement('tr');
@@ -155,7 +157,7 @@ document.addEventListener('DOMContentLoaded', function () {
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
   });
-  [arrival, contract, jobend, departure].forEach(function (el) { el.addEventListener('input', run); });
+  [arrival, contract, jobend, jobchange, departure].forEach(function (el) { el.addEventListener('input', run); });
   run();
 });
 </script>
@@ -174,7 +176,7 @@ document.addEventListener('DOMContentLoaded', function () {
   <p>Hasil perhitungan adalah perkiraan dan bisa berbeda dari slip gaji atau pembayaran resmi. Situs ini bukan situs resmi pemerintah Korea atau Indonesia. Berdasarkan aturan Korea tahun 2026.</p>
   <p>&copy; 2026 Hitung Gaji Korea</p>
 </footer>
-<script src="../assets/calc.js?v=d641de1d"></script>
+<script src="../assets/calc.js?v=ddffb10c"></script>
 <script src="../assets/ui.js?v=d1f705ff"></script>
 </body>
 </html>

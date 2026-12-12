@@ -342,3 +342,12 @@ test('payslipCheck: upah minimum, pembulatan kecil, usaha kecil, potongan', () =
   assert.strictEqual(ded.deductionsHigh, true);
   assert.strictEqual(C.payslipCheck({ basePay: 2156880 }).actualDeductions, null);
 });
+
+test('tanggal penting EPS: batas 3 bulan izin kerja di tempat baru', () => {
+  const r = C.epsKeyDates({ jobChangeAppliedDate: '2027-03-10' });
+  const it = r.find(x => x.key === 'izin-tempat-baru');
+  assert.strictEqual(it.date, '2027-06-09');
+  assert.strictEqual(it.who, 'pekerja');
+  // Akhir bulan: 30 Nov + 3 bulan = 28 Feb (bukan 2 Maret), dikurangi 1 hari
+  assert.strictEqual(C.epsKeyDates({ jobChangeAppliedDate: '2026-11-30' }).find(x => x.key === 'izin-tempat-baru').date, '2027-02-27');
+});

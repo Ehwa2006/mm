@@ -434,6 +434,11 @@
       push('daftar-cari-kerja', addDays(addMonths(j, 1), -1), 'Batas daftar cari kerja di Pusat Ketenagakerjaan (1 bulan sejak berhenti)', 'pekerja');
       push('pesangon-dibayar', addDays(j, 14), 'Batas majikan membayar gaji terakhir dan pesangon (14 hari sejak berhenti)', 'majikan');
     }
+    if (opts.jobChangeAppliedDate) {
+      // 외국인고용법 Pasal 25 ayat 3: izin kerja di tempat baru harus didapat dalam 3 bulan sejak mendaftar pindah kerja.
+      var ap = parseDate(opts.jobChangeAppliedDate);
+      push('izin-tempat-baru', addDays(addMonths(ap, 3), -1), 'Batas mendapat izin kerja di tempat baru (근무처 변경허가), 3 bulan sejak mendaftar pindah kerja', 'pekerja');
+    }
     if (opts.departureDate) {
       var dep = parseDate(opts.departureDate);
       push('kembali-paling-cepat', addMonths(dep, 1), 'Paling cepat masuk kembali lewat program pekerja setia (1 bulan setelah keluar)', 'info');
