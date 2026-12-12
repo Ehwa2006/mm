@@ -99,6 +99,8 @@ PAGES = [
      "Batas waktu registrasi orang asing di Korea (90 hari), lapor pindah alamat (15 hari), dan ganti kartu ARC hilang (14 hari, ₩35.000)."),
     ("perpanjangan-kerja", "panduan", "Perpanjangan Kerja", "Perpanjangan Masa Kerja E-9 di Korea: 3 Tahun Menjadi 4 Tahun 10 Bulan (재고용)",
      "Cara memperpanjang masa kerja pekerja E-9 sampai 1 tahun 10 bulan: pengajuan majikan 60–7 hari sebelum habis dan perpanjangan izin tinggal."),
+    ("visa-e-7-4", "panduan", "Visa E-7-4", "Visa E-7-4 untuk Pekerja EPS: Syarat 2026 Pindah dari E-9 ke Pekerja Terampil",
+     "Syarat pindah dari E-9 ke visa E-7-4 tahun 2026: 4 tahun tinggal, rekomendasi majikan, gaji ₩26 juta, skor 200 poin, dan undangan keluarga."),
     ("rekening-bank", "panduan", "Rekening Bank", "Cara Buka Rekening Bank di Korea untuk Pekerja Asing: Dokumen dan Batas Transfer",
      "Dokumen untuk membuka rekening bank di Korea (ARC, paspor, bukti kerja), batas transaksi rekening baru (한도제한계좌), cara menaikkannya, dan bahaya meminjamkan rekening."),
     ("sim-korea", "panduan", "SIM Korea", "Menukar SIM Indonesia ke SIM Korea: Dokumen, Biaya, dan Tes (외국면허 교환)",
@@ -257,6 +259,11 @@ SOURCES = {
         ("찾기쉬운 생활법령정보: registrasi dan laporan perubahan pekerja asing", "https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=2042&ccfNo=4&cciNo=1&cnpClsNo=1"),
         ("Gov24: laporan pindah alamat orang asing", "https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=12700000026"),
     ],
+    "visa-e-7-4": [
+        ("HiKorea (하이코리아): pendaftaran dan pengumuman E-7-4", "https://www.hikorea.go.kr/"),
+        ("Kementerian Kehakiman: siaran pers undangan keluarga pekerja E-7-4 (30 Okt 2026)", "https://www.immigration.go.kr/bbs/immigration/215/501241/download.do"),
+        ("Kementerian Pertanian: rekomendasi E-7-4 bidang pertanian dan peternakan 2026", "https://www.mafra.go.kr/bbs/home/791/595416/download.do"),
+    ],
     "perpanjangan-kerja": [
         ("찾기쉬운 생활법령정보: perpanjangan masa kerja (재고용)", "https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=2042&ccfNo=3&cciNo=2&cnpClsNo=2"),
         ("Kementerian Ketenagakerjaan: perpanjangan 1 tahun 10 bulan", "https://www.moel.go.kr/local/uijeongbu/info/dataroom/view.do?bbs_seq=20220700794"),
@@ -276,7 +283,7 @@ OUT = os.path.join(ROOT, "docs")
 
 # Ikon per halaman untuk kartu di beranda dan "halaman terkait".
 ICONS = {
-    "kalkulator-gaji": "💰", "catatan-jam-kerja": "⏱️", "gaji-kerja-korea": "💵", "tanggal-penting": "🗓️", "pesangon": "🎁", "pengembalian-pensiun": "🏦", "kalkulator-tabungan": "🐷",
+    "kalkulator-gaji": "💰", "catatan-jam-kerja": "⏱️", "gaji-kerja-korea": "💵", "visa-e-7-4": "🎓", "tanggal-penting": "🗓️", "pesangon": "🎁", "pengembalian-pensiun": "🏦", "kalkulator-tabungan": "🐷",
     "kalkulator-shift": "🌙", "upah-normal": "📈", "uang-libur-mingguan": "📅", "cuti-tahunan": "🏖️",
     "libur-nasional": "🎉", "pajak-akhir-tahun": "🧾", "tunjangan-pengangguran": "🤝", "potongan-asrama": "🏠",
     "slip-gaji": "📄", "batas-jam-kerja": "⏱️", "pajak-berhenti-kerja": "✈️", "kerja-musim-dingin": "❄️",
