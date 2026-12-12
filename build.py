@@ -60,6 +60,8 @@ PAGES = [
      "Hitung tunjangan pengangguran (구직급여) di Korea: maksimal ₩68.100 per hari, 120–270 hari. Syarat khusus pekerja E-9 dan cara mendaftar."),
     ("potongan-asrama", "kalkulator", "Potongan Asrama", "Batas Potongan Asrama dan Makan Pekerja Asing di Korea (숙식비 공제) - Kalkulator",
      "Majikan hanya boleh memotong biaya asrama dan makan 8–20% dari upah normal. Cek apakah potongan di slip gaji Anda melebihi batas."),
+    ("asrama-pekerja", "panduan", "Asrama Pekerja", "Asrama Pekerja EPS di Korea: Standar Minimal, Hak, dan Cara Melapor Asrama Tidak Layak",
+     "Standar asrama majikan menurut hukum Korea: 2,5 m² per orang, pemanas, toilet, alat kebakaran, larangan asrama di rumah kaca, dan cara melapor."),
     ("kontrak-kerja", "panduan", "Kontrak Kerja", "Cara Membaca Kontrak Kerja Standar EPS (표준근로계약서): Poin yang Wajib Dicek",
      "Arti setiap bagian kontrak kerja EPS: masa kontrak, masa percobaan dan upah 90%, jam kerja, hari libur, asrama, dan langkah jika kenyataan berbeda."),
     ("slip-gaji", "panduan", "Membaca Slip Gaji", "Cara Membaca Slip Gaji Korea (임금명세서) untuk Pekerja Indonesia",
@@ -300,6 +302,11 @@ SOURCES = {
         ("Undang-Undang Keselamatan dan Kesehatan Kerja (산업안전보건법) Pasal 130", "https://www.law.go.kr/법령/산업안전보건법"),
         ("Pemerintah Kota Seoul: bantuan biaya berobat pekerja asing (외국인근로자 등 의료지원사업)", "https://news.seoul.go.kr/welfare/archives/255894"),
     ],
+    "asrama-pekerja": [
+        ("Undang-Undang Standar Ketenagakerjaan (근로기준법) Pasal 98–100: asrama", "https://www.law.go.kr/법령/근로기준법"),
+        ("Peraturan Pelaksanaan 근로기준법: standar asrama", "https://www.law.go.kr/법령/근로기준법시행령"),
+        ("Undang-Undang Ketenagakerjaan Asing (외국인고용법) Pasal 22-2: penyediaan asrama", "https://www.law.go.kr/법령/외국인근로자의고용등에관한법률"),
+    ],
     "cek-slip-gaji": [
         ("Undang-Undang Standar Ketenagakerjaan (근로기준법) Pasal 48, 49, 56", "https://www.law.go.kr/법령/근로기준법"),
         ("Peraturan Pelaksanaan 근로기준법 Pasal 27-2: isi wajib slip gaji", "https://www.law.go.kr/법령/근로기준법시행령"),
@@ -342,7 +349,7 @@ OUT = os.path.join(ROOT, "docs")
 
 # Ikon per halaman untuk kartu di beranda dan "halaman terkait".
 ICONS = {
-    "kalkulator-gaji": "💰", "catatan-jam-kerja": "⏱️", "gaji-kerja-korea": "💵", "visa-e-7-4": "🎓", "paspor-ditahan": "🛂", "kirim-uang": "💸", "kontrak-kerja": "📝", "cek-slip-gaji": "🔍", "kesehatan-gratis": "🩺", "bahasa-korea-kerja": "🗣️", "tanggal-penting": "🗓️", "pesangon": "🎁", "pengembalian-pensiun": "🏦", "kalkulator-tabungan": "🐷",
+    "kalkulator-gaji": "💰", "catatan-jam-kerja": "⏱️", "gaji-kerja-korea": "💵", "visa-e-7-4": "🎓", "paspor-ditahan": "🛂", "kirim-uang": "💸", "kontrak-kerja": "📝", "cek-slip-gaji": "🔍", "asrama-pekerja": "🏠", "kesehatan-gratis": "🩺", "bahasa-korea-kerja": "🗣️", "tanggal-penting": "🗓️", "pesangon": "🎁", "pengembalian-pensiun": "🏦", "kalkulator-tabungan": "🐷",
     "kalkulator-shift": "🌙", "upah-normal": "📈", "uang-libur-mingguan": "📅", "cuti-tahunan": "🏖️",
     "libur-nasional": "🎉", "pajak-akhir-tahun": "🧾", "tunjangan-pengangguran": "🤝", "potongan-asrama": "🏠",
     "slip-gaji": "📄", "batas-jam-kerja": "⏱️", "pajak-berhenti-kerja": "✈️", "kerja-musim-dingin": "❄️",
