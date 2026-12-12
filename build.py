@@ -37,6 +37,8 @@ PAGES = [
      "Perkirakan uang pensiun nasional Korea (국민연금) yang bisa diklaim kembali saat pulang ke Indonesia, termasuk iuran majikan dan bunga."),
     ("catatan-jam-kerja", "kalkulator", "Catatan Jam Kerja", "Catatan Jam Kerja Harian: Hitung Lembur, Kerja Malam, Hari Libur",
      "Catat jam masuk dan pulang setiap hari. Lembur, kerja malam, dan kerja hari libur dihitung otomatis per bulan untuk dicocokkan dengan slip gaji."),
+    ("kirim-uang", "kalkulator", "Kirim Uang", "Kalkulator Kirim Uang dari Korea ke Indonesia: Bandingkan Kurs dan Biaya",
+     "Bandingkan kurs dan biaya beberapa aplikasi kiriman uang atau bank. Lihat Rupiah yang benar-benar diterima keluarga dan biaya tersembunyi di kurs."),
     ("tanggal-penting", "kalkulator", "Tanggal Penting", "Kalkulator Tanggal Penting Pekerja EPS: ARC, Asuransi, Perpanjangan, Pensiun",
      "Hitung semua batas waktu pekerja E-9 dari tanggal tiba dan kontrak: ARC 90 hari, asuransi, perpanjangan kerja, 4 tahun 10 bulan, klaim pensiun. Simpan ke kalender."),
     ("kalkulator-tabungan", "kalkulator", "Tabungan", "Kalkulator Tabungan Kerja di Korea: Berapa Uang yang Dibawa Pulang?",
@@ -261,6 +263,10 @@ SOURCES = {
         ("찾기쉬운 생활법령정보: registrasi dan laporan perubahan pekerja asing", "https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=2042&ccfNo=4&cciNo=1&cnpClsNo=1"),
         ("Gov24: laporan pindah alamat orang asing", "https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=12700000026"),
     ],
+    "kirim-uang": [
+        ("Bank of Korea: kurs referensi (ECOS)", "https://ecos.bok.or.kr/"),
+        ("Financial Supervisory Service: informasi konsumen keuangan (FINE)", "https://fine.fss.or.kr/"),
+    ],
     "paspor-ditahan": [
         ("Undang-Undang Imigrasi Korea (출입국관리법) Pasal 33-3", "https://www.law.go.kr/법령/출입국관리법"),
         ("Immigration Act, terjemahan bahasa Inggris (Korea Legislation Research Institute)", "https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=73502"),
@@ -290,7 +296,7 @@ OUT = os.path.join(ROOT, "docs")
 
 # Ikon per halaman untuk kartu di beranda dan "halaman terkait".
 ICONS = {
-    "kalkulator-gaji": "💰", "catatan-jam-kerja": "⏱️", "gaji-kerja-korea": "💵", "visa-e-7-4": "🎓", "paspor-ditahan": "🛂", "tanggal-penting": "🗓️", "pesangon": "🎁", "pengembalian-pensiun": "🏦", "kalkulator-tabungan": "🐷",
+    "kalkulator-gaji": "💰", "catatan-jam-kerja": "⏱️", "gaji-kerja-korea": "💵", "visa-e-7-4": "🎓", "paspor-ditahan": "🛂", "kirim-uang": "💸", "tanggal-penting": "🗓️", "pesangon": "🎁", "pengembalian-pensiun": "🏦", "kalkulator-tabungan": "🐷",
     "kalkulator-shift": "🌙", "upah-normal": "📈", "uang-libur-mingguan": "📅", "cuti-tahunan": "🏖️",
     "libur-nasional": "🎉", "pajak-akhir-tahun": "🧾", "tunjangan-pengangguran": "🤝", "potongan-asrama": "🏠",
     "slip-gaji": "📄", "batas-jam-kerja": "⏱️", "pajak-berhenti-kerja": "✈️", "kerja-musim-dingin": "❄️",

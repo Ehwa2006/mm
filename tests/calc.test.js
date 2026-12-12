@@ -279,3 +279,17 @@ test('monthLog: minggu yang melewati batas bulan dan usaha kecil', () => {
   assert.strictEqual(night.summary.night, 7);
   assert.strictEqual(night.pay.night, 7 * 10000 * 0.5);
 });
+
+test('remittance: biaya dipotong, kurs, biaya tersembunyi dibanding kurs tengah', () => {
+  const r = C.remittance({ amount: 1000000, fee: 5000, rate: 11.9, refRate: 12.1 });
+  assert.strictEqual(r.received, Math.round(995000 * 11.9));       // 11.840.500
+  assert.strictEqual(r.lostRupiah, 12100000 - 11840500);           // 259.500
+  assert.ok(Math.abs(r.costPercent - 259500 / 12100000 * 100) < 1e-9);
+  assert.strictEqual(C.remittance({ amount: 3000, fee: 5000, rate: 12 }).received, 0);
+  assert.strictEqual(C.remittance({ amount: 100000, rate: 12 }).costPercent, null);
+  // kebalikan: Rp10.000.000 dengan kurs 11,9 dan biaya 5.000
+  const need = C.remittanceNeeded({ target: 10000000, rate: 11.9, fee: 5000 });
+  assert.strictEqual(need, Math.ceil(10000000 / 11.9) + 5000);
+  assert.ok(C.remittance({ amount: need, fee: 5000, rate: 11.9 }).received >= 10000000);
+  assert.strictEqual(C.remittanceNeeded({ target: 1, rate: 0 }), null);
+});

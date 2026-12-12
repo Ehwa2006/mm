@@ -518,7 +518,31 @@
     return { days: days, weeks: weeks, summary: sum, pay: pay };
   }
 
-  var api = { RATES: RATES, workDay: workDay, monthLog: monthLog, epsKeyDates: epsKeyDates, addMonths: addMonths, unemployment: unemployment, sicknessBenefit: sicknessBenefit, yearEndDependents: yearEndDependents, publicHolidayPay: publicHolidayPay, shiftPay: shiftPay, weeklyLimit: weeklyLimit, maternityLeave: maternityLeave, ordinaryHourly: ordinaryHourly, dormDeductionLimit: dormDeductionLimit, savings: savings, deductions: deductions, monthlyPay: monthlyPay,
+  /* Kiriman uang: biaya dipotong dari jumlah yang dikirim, sisanya dikonversi dengan kurs aplikasi.
+     refRate (opsional) = kurs tengah pasar untuk menghitung biaya tersembunyi di kurs. */
+  function remittance(opts) {
+    var amount = Math.max(0, +opts.amount || 0);
+    var fee = Math.max(0, +opts.fee || 0);
+    var rate = Math.max(0, +opts.rate || 0);
+    var converted = Math.max(0, amount - fee);
+    var received = Math.round(converted * rate);
+    var ref = Math.max(0, +opts.refRate || 0);
+    var fair = Math.round(amount * ref);
+    return {
+      amount: amount, fee: fee, rate: rate, received: received,
+      effectiveRate: amount ? received / amount : 0,
+      lostRupiah: ref ? Math.max(0, fair - received) : null,
+      costPercent: ref && amount ? Math.max(0, (fair - received) / fair * 100) : null
+    };
+  }
+  /* Jumlah Won yang perlu dikirim agar penerima mendapat target Rupiah. */
+  function remittanceNeeded(opts) {
+    var rate = Math.max(0, +opts.rate || 0);
+    if (!rate) return null;
+    return Math.ceil(Math.max(0, +opts.target || 0) / rate) + Math.max(0, +opts.fee || 0);
+  }
+
+  var api = { RATES: RATES, workDay: workDay, remittance: remittance, remittanceNeeded: remittanceNeeded, monthLog: monthLog, epsKeyDates: epsKeyDates, addMonths: addMonths, unemployment: unemployment, sicknessBenefit: sicknessBenefit, yearEndDependents: yearEndDependents, publicHolidayPay: publicHolidayPay, shiftPay: shiftPay, weeklyLimit: weeklyLimit, maternityLeave: maternityLeave, ordinaryHourly: ordinaryHourly, dormDeductionLimit: dormDeductionLimit, savings: savings, deductions: deductions, monthlyPay: monthlyPay,
     severance: severance, pensionRefund: pensionRefund,
     weeklyHolidayPay: weeklyHolidayPay, annualLeave: annualLeave };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
