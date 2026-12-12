@@ -7,6 +7,7 @@
   <div><label for="months">Lama bekerja (bulan)</label>
     <select id="months"><option value="12">1 tahun</option><option value="36">3 tahun</option><option value="58" selected>4 tahun 10 bulan</option><option value="116">9 tahun 8 bulan</option></select></div>
   <div><label for="rate">Kurs: 1 Won = berapa Rupiah</label><input id="rate" inputmode="decimal" value="11,5"></div>
+  <div><label for="target">Target tabungan dari gaji (Rp)</label><input id="target" inputmode="numeric" data-money value="300.000.000"><div class="hint">Misalnya untuk rumah, modal usaha, atau biaya sekolah</div></div>
 </form>
 <div class="card result">
   <p>Perkiraan total uang yang dibawa pulang</p>
@@ -18,6 +19,7 @@
     <tr><td>Perkiraan pesangon</td><td id="sev"></td></tr>
     <tr><td>Perkiraan pengembalian pensiun</td><td id="pen"></td></tr>
   </table>
+  <p id="targetLine"></p>
 </div>
 <div class="ad-slot"></div>
 <h2>Cara menghitung</h2>
@@ -42,6 +44,16 @@
   <tr><td>₩800.000 (longgar)</td><td>± ₩124,7 juta ≈ Rp1,43 miliar</td></tr>
 </table>
 <p>Selisih biaya hidup ₩500.000 per bulan menjadi sekitar ₩29 juta dalam 58 bulan. Pesangon (± ₩13,5 juta) dan pengembalian pensiun (± ₩15,4 juta) sama di ketiga skenario, karena dihitung dari gaji kotor.</p>
+<h2>Berapa lama untuk mencapai target?</h2>
+<p>Isi kolom target di kalkulator untuk melihat berapa bulan Anda perlu menabung dari gaji saja, tanpa menunggu pesangon dan pensiun. Dengan contoh di atas (gaji bersih ₩2.450.000, biaya hidup ₩400.000, kurs Rp11,5), Anda bisa menabung ₩2.050.000 atau sekitar Rp23,6 juta per bulan. Target Rp300 juta tercapai dalam 13 bulan, dan Rp500 juta dalam 22 bulan.</p>
+<h2>Biaya kirim uang juga mengurangi tabungan</h2>
+<p>Jika Anda mengirim ₩2.050.000 setiap bulan selama 58 bulan, totalnya ₩118.900.000. Selisih biaya dan kurs sebesar 1% saja berarti sekitar ₩1.189.000, atau kira-kira Rp13,7 juta, hilang di jalan. Bandingkan beberapa layanan dengan <a href="{{prefix}}kirim-uang/">kalkulator kirim uang</a> sebelum memilih.</p>
+<h2>Kesalahan yang sering terjadi</h2>
+<ul>
+  <li><strong>Menghitung tabungan dari gaji kotor.</strong> Yang bisa ditabung adalah gaji bersih setelah potongan. Hitung dulu di <a href="{{prefix}}kalkulator-gaji/">kalkulator gaji bersih</a>.</li>
+  <li><strong>Menganggap lembur selalu sama.</strong> Lembur bisa turun saat pesanan pabrik sepi. Pakai rata-rata beberapa bulan, bukan bulan terbaik.</li>
+  <li><strong>Lupa uang yang baru dibayar setelah pulang.</strong> Pesangon lewat asuransi kepulangan dan pengembalian pensiun baru bisa diklaim saat atau setelah keluar Korea. Jangan pakai uang itu untuk rencana yang harus dibayar sebelum pulang.</li>
+</ul>
 <h2>Pertanyaan umum</h2>
 <p><strong>Kenapa total saya jauh lebih kecil dari angka viral di media sosial?</strong><br>Angka viral biasanya dari pekerja dengan lembur sangat banyak atau masa kerja hampir 10 tahun. Masukkan gaji dan biaya hidup Anda sendiri untuk perkiraan yang realistis.</p>
 <p><strong>Apakah kurs Rupiah memengaruhi hasil?</strong><br>Ya. Kurs berubah setiap hari. Kalkulator ini memakai kurs yang Anda masukkan untuk seluruh periode, jadi anggap hasil Rupiah sebagai gambaran kasar.</p>
@@ -56,8 +68,12 @@ document.addEventListener('DOMContentLoaded', function () {
     saved.textContent = won(r.saved);
     sev.textContent = won(r.severance);
     pen.textContent = won(r.pension);
+    var m = Calc.monthsToTarget({ monthlyNet: num(net), monthlyLiving: num(living), exchangeRate: num(rate), targetRupiah: num(target) });
+    targetLine.textContent = !num(target) ? '' : m === null
+      ? 'Target belum bisa dihitung: biaya hidup sama atau lebih besar dari gaji bersih.'
+      : 'Target ' + rp(num(target)) + ' tercapai dalam sekitar ' + m + ' bulan (' + (m >= 12 ? Math.floor(m / 12) + ' tahun ' + (m % 12) + ' bulan' : m + ' bulan') + ') dari tabungan gaji saja.';
   }
-  [gross, net, living, months, rate].forEach(function (el) { el.addEventListener('input', run); });
+  [gross, net, living, months, rate, target].forEach(function (el) { el.addEventListener('input', run); });
   run();
 });
 </script>

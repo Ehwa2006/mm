@@ -306,3 +306,10 @@ test('annualContractSalary: syarat gaji tahunan E-7-4', () => {
   const withAllowance = C.annualContractSalary({ hourly: 10320, monthlyAllowance: 20000 });
   assert.strictEqual(withAllowance.meets, true);                    // 25.882.560 + 240.000
 });
+
+test('monthsToTarget: bulan untuk mencapai target Rupiah', () => {
+  // (2.450.000 − 400.000) × 11,5 = Rp23.575.000 per bulan → Rp300 juta butuh 13 bulan
+  assert.strictEqual(C.monthsToTarget({ monthlyNet: 2450000, monthlyLiving: 400000, exchangeRate: 11.5, targetRupiah: 300000000 }), 13);
+  assert.strictEqual(C.monthsToTarget({ monthlyNet: 400000, monthlyLiving: 400000, exchangeRate: 11.5, targetRupiah: 1 }), null);
+  assert.strictEqual(C.monthsToTarget({ monthlyNet: 2450000, monthlyLiving: 0, exchangeRate: 0, targetRupiah: 1 }), null);
+});

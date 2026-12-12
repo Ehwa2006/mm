@@ -554,7 +554,16 @@
     return { annual: annual, meets: annual >= target, shortfall: Math.max(0, target - annual), neededHourly: neededHourly };
   }
 
-  var api = { RATES: RATES, workDay: workDay, annualContractSalary: annualContractSalary, remittance: remittance, remittanceNeeded: remittanceNeeded, monthLog: monthLog, epsKeyDates: epsKeyDates, addMonths: addMonths, unemployment: unemployment, sicknessBenefit: sicknessBenefit, yearEndDependents: yearEndDependents, publicHolidayPay: publicHolidayPay, shiftPay: shiftPay, weeklyLimit: weeklyLimit, maternityLeave: maternityLeave, ordinaryHourly: ordinaryHourly, dormDeductionLimit: dormDeductionLimit, savings: savings, deductions: deductions, monthlyPay: monthlyPay,
+  /* Berapa bulan menabung (gaji bersih − biaya hidup) untuk mencapai target dalam Rupiah. */
+  function monthsToTarget(opts) {
+    var monthly = Math.max(0, (+opts.monthlyNet || 0) - (+opts.monthlyLiving || 0));
+    var rate = Math.max(0, +opts.exchangeRate || 0);
+    var target = Math.max(0, +opts.targetRupiah || 0);
+    if (!monthly || !rate) return null;
+    return Math.ceil(target / (monthly * rate));
+  }
+
+  var api = { RATES: RATES, workDay: workDay, monthsToTarget: monthsToTarget, annualContractSalary: annualContractSalary, remittance: remittance, remittanceNeeded: remittanceNeeded, monthLog: monthLog, epsKeyDates: epsKeyDates, addMonths: addMonths, unemployment: unemployment, sicknessBenefit: sicknessBenefit, yearEndDependents: yearEndDependents, publicHolidayPay: publicHolidayPay, shiftPay: shiftPay, weeklyLimit: weeklyLimit, maternityLeave: maternityLeave, ordinaryHourly: ordinaryHourly, dormDeductionLimit: dormDeductionLimit, savings: savings, deductions: deductions, monthlyPay: monthlyPay,
     severance: severance, pensionRefund: pensionRefund,
     weeklyHolidayPay: weeklyHolidayPay, annualLeave: annualLeave };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

@@ -23,7 +23,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../assets/style.css?v=ba2f8cf1">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Hitung Gaji Korea", "item": "https://hitunggajikorea.com/"}, {"@type": "ListItem", "position": 2, "name": "Tabungan", "item": "https://hitunggajikorea.com/kalkulator-tabungan/"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Kalkulator Tabungan Kerja di Korea: Berapa Uang yang Dibawa Pulang?", "description": "Hitung perkiraan tabungan selama kerja di Korea 1 tahun, 3 tahun, atau 4 tahun 10 bulan, termasuk pesangon dan pengembalian pensiun, dalam Won dan Rupiah.", "url": "https://hitunggajikorea.com/kalkulator-tabungan/", "inLanguage": "id-ID", "dateModified": "2026-12-03", "isPartOf": {"@type": "WebSite", "name": "Hitung Gaji Korea", "url": "https://hitunggajikorea.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Kalkulator Tabungan Kerja di Korea: Berapa Uang yang Dibawa Pulang?", "description": "Hitung perkiraan tabungan selama kerja di Korea 1 tahun, 3 tahun, atau 4 tahun 10 bulan, termasuk pesangon dan pengembalian pensiun, dalam Won dan Rupiah.", "url": "https://hitunggajikorea.com/kalkulator-tabungan/", "inLanguage": "id-ID", "dateModified": "2026-12-12", "isPartOf": {"@type": "WebSite", "name": "Hitung Gaji Korea", "url": "https://hitunggajikorea.com/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Kenapa total saya jauh lebih kecil dari angka viral di media sosial?", "acceptedAnswer": {"@type": "Answer", "text": "Angka viral biasanya dari pekerja dengan lembur sangat banyak atau masa kerja hampir 10 tahun. Masukkan gaji dan biaya hidup Anda sendiri untuk perkiraan yang realistis."}}, {"@type": "Question", "name": "Apakah kurs Rupiah memengaruhi hasil?", "acceptedAnswer": {"@type": "Answer", "text": "Ya. Kurs berubah setiap hari. Kalkulator ini memakai kurs yang Anda masukkan untuk seluruh periode, jadi anggap hasil Rupiah sebagai gambaran kasar."}}, {"@type": "Question", "name": "Bagaimana cara menabung lebih aman?", "acceptedAnswer": {"@type": "Answer", "text": "Pisahkan rekening untuk kiriman keluarga dan untuk tabungan, kirim uang secara rutin setelah gajian, dan jangan meminjamkan rekening atau kartu kepada siapa pun. Lihat rekening bank."}}]}</script>
 <meta name="google-site-verification" content="6QZrg8arA0qcFsJjTlA1p7b6IiLDwgyLGydh9rirqkQ">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9801504493505676" crossorigin="anonymous"></script>
@@ -44,8 +44,9 @@
 <main>
 <nav class="crumb" aria-label="breadcrumb"><a href="../">Beranda</a> › <span>Kalkulator</span> › <span>Tabungan</span></nav>
 <h1>Kalkulator Tabungan Kerja di Korea: Berapa yang Bisa Dibawa Pulang?</h1>
-<p class="updated">Terakhir diperbarui: <time datetime="2026-12-03">3 Desember 2026</time></p>
+<p class="updated">Terakhir diperbarui: <time datetime="2026-12-12">12 Desember 2026</time></p>
 <p class="lead">Perkirakan total uang yang bisa dikumpulkan selama bekerja di Korea: tabungan dari gaji, ditambah pesangon dan pengembalian pensiun saat pulang.</p>
+<details class="toc"><summary>Daftar isi (7 bagian)</summary><ol><li><a href="#cara-menghitung">Cara menghitung</a></li><li><a href="#tips-supaya-tabungan-lebih-banyak">Tips supaya tabungan lebih banyak</a></li><li><a href="#contoh-skenario-4-tahun-10-bulan">Contoh skenario 4 tahun 10 bulan</a></li><li><a href="#berapa-lama-untuk-mencapai-target">Berapa lama untuk mencapai target?</a></li><li><a href="#biaya-kirim-uang-juga-mengurangi-tabungan">Biaya kirim uang juga mengurangi tabungan</a></li><li><a href="#kesalahan-yang-sering-terjadi">Kesalahan yang sering terjadi</a></li><li><a href="#pertanyaan-umum">Pertanyaan umum</a></li></ol></details>
 <form class="card grid" onsubmit="return false">
   <div><label for="gross">Gaji kotor per bulan (₩)</label><input id="gross" inputmode="numeric" data-money value="2.800.000"><div class="hint">Termasuk lembur rata-rata</div></div>
   <div><label for="net">Gaji bersih per bulan (₩)</label><input id="net" inputmode="numeric" data-money value="2.450.000"><div class="hint">Hitung di <a href="../kalkulator-gaji/">kalkulator gaji</a></div></div>
@@ -53,6 +54,7 @@
   <div><label for="months">Lama bekerja (bulan)</label>
     <select id="months"><option value="12">1 tahun</option><option value="36">3 tahun</option><option value="58" selected>4 tahun 10 bulan</option><option value="116">9 tahun 8 bulan</option></select></div>
   <div><label for="rate">Kurs: 1 Won = berapa Rupiah</label><input id="rate" inputmode="decimal" value="11,5"></div>
+  <div><label for="target">Target tabungan dari gaji (Rp)</label><input id="target" inputmode="numeric" data-money value="300.000.000"><div class="hint">Misalnya untuk rumah, modal usaha, atau biaya sekolah</div></div>
 </form>
 <div class="card result">
   <p>Perkiraan total uang yang dibawa pulang</p>
@@ -64,6 +66,7 @@
     <tr><td>Perkiraan pesangon</td><td id="sev"></td></tr>
     <tr><td>Perkiraan pengembalian pensiun</td><td id="pen"></td></tr>
   </table>
+  <p id="targetLine"></p>
 </div>
 <div class="ad-slot"></div>
 <h2 id="cara-menghitung">Cara menghitung</h2>
@@ -88,6 +91,16 @@
   <tr><td>₩800.000 (longgar)</td><td>± ₩124,7 juta ≈ Rp1,43 miliar</td></tr>
 </table>
 <p>Selisih biaya hidup ₩500.000 per bulan menjadi sekitar ₩29 juta dalam 58 bulan. Pesangon (± ₩13,5 juta) dan pengembalian pensiun (± ₩15,4 juta) sama di ketiga skenario, karena dihitung dari gaji kotor.</p>
+<h2 id="berapa-lama-untuk-mencapai-target">Berapa lama untuk mencapai target?</h2>
+<p>Isi kolom target di kalkulator untuk melihat berapa bulan Anda perlu menabung dari gaji saja, tanpa menunggu pesangon dan pensiun. Dengan contoh di atas (gaji bersih ₩2.450.000, biaya hidup ₩400.000, kurs Rp11,5), Anda bisa menabung ₩2.050.000 atau sekitar Rp23,6 juta per bulan. Target Rp300 juta tercapai dalam 13 bulan, dan Rp500 juta dalam 22 bulan.</p>
+<h2 id="biaya-kirim-uang-juga-mengurangi-tabungan">Biaya kirim uang juga mengurangi tabungan</h2>
+<p>Jika Anda mengirim ₩2.050.000 setiap bulan selama 58 bulan, totalnya ₩118.900.000. Selisih biaya dan kurs sebesar 1% saja berarti sekitar ₩1.189.000, atau kira-kira Rp13,7 juta, hilang di jalan. Bandingkan beberapa layanan dengan <a href="../kirim-uang/">kalkulator kirim uang</a> sebelum memilih.</p>
+<h2 id="kesalahan-yang-sering-terjadi">Kesalahan yang sering terjadi</h2>
+<ul>
+  <li><strong>Menghitung tabungan dari gaji kotor.</strong> Yang bisa ditabung adalah gaji bersih setelah potongan. Hitung dulu di <a href="../kalkulator-gaji/">kalkulator gaji bersih</a>.</li>
+  <li><strong>Menganggap lembur selalu sama.</strong> Lembur bisa turun saat pesanan pabrik sepi. Pakai rata-rata beberapa bulan, bukan bulan terbaik.</li>
+  <li><strong>Lupa uang yang baru dibayar setelah pulang.</strong> Pesangon lewat asuransi kepulangan dan pengembalian pensiun baru bisa diklaim saat atau setelah keluar Korea. Jangan pakai uang itu untuk rencana yang harus dibayar sebelum pulang.</li>
+</ul>
 <h2 id="pertanyaan-umum">Pertanyaan umum</h2>
 <p><strong>Kenapa total saya jauh lebih kecil dari angka viral di media sosial?</strong><br>Angka viral biasanya dari pekerja dengan lembur sangat banyak atau masa kerja hampir 10 tahun. Masukkan gaji dan biaya hidup Anda sendiri untuk perkiraan yang realistis.</p>
 <p><strong>Apakah kurs Rupiah memengaruhi hasil?</strong><br>Ya. Kurs berubah setiap hari. Kalkulator ini memakai kurs yang Anda masukkan untuk seluruh periode, jadi anggap hasil Rupiah sebagai gambaran kasar.</p>
@@ -102,8 +115,12 @@ document.addEventListener('DOMContentLoaded', function () {
     saved.textContent = won(r.saved);
     sev.textContent = won(r.severance);
     pen.textContent = won(r.pension);
+    var m = Calc.monthsToTarget({ monthlyNet: num(net), monthlyLiving: num(living), exchangeRate: num(rate), targetRupiah: num(target) });
+    targetLine.textContent = !num(target) ? '' : m === null
+      ? 'Target belum bisa dihitung: biaya hidup sama atau lebih besar dari gaji bersih.'
+      : 'Target ' + rp(num(target)) + ' tercapai dalam sekitar ' + m + ' bulan (' + (m >= 12 ? Math.floor(m / 12) + ' tahun ' + (m % 12) + ' bulan' : m + ' bulan') + ') dari tabungan gaji saja.';
   }
-  [gross, net, living, months, rate].forEach(function (el) { el.addEventListener('input', run); });
+  [gross, net, living, months, rate, target].forEach(function (el) { el.addEventListener('input', run); });
   run();
 });
 </script>
@@ -122,7 +139,7 @@ document.addEventListener('DOMContentLoaded', function () {
   <p>Hasil perhitungan adalah perkiraan dan bisa berbeda dari slip gaji atau pembayaran resmi. Situs ini bukan situs resmi pemerintah Korea atau Indonesia. Berdasarkan aturan Korea tahun 2026.</p>
   <p>&copy; 2026 Hitung Gaji Korea</p>
 </footer>
-<script src="../assets/calc.js?v=2dd1f9b4"></script>
+<script src="../assets/calc.js?v=e3061d10"></script>
 <script src="../assets/ui.js?v=d1f705ff"></script>
 </body>
 </html>
