@@ -370,6 +370,39 @@ def last_updated(path):
     return date.today()
 
 
+def created_date(path):
+    """Waktu (unix) file sumber pertama kali di-commit; None jika riwayat git tidak lengkap atau tidak ada."""
+    try:
+        shallow = subprocess.run(["git", "rev-parse", "--is-shallow-repository"], cwd=ROOT,
+                                 capture_output=True, text=True, check=True).stdout.strip()
+        if shallow == "true":
+            return None
+        out = subprocess.run(["git", "log", "--diff-filter=A", "--format=%ct", "--", path], cwd=ROOT,
+                             capture_output=True, text=True, check=True).stdout.split()
+        return int(out[-1]) if out else 2 ** 40   # belum di-commit = paling baru
+    except (OSError, subprocess.CalledProcessError, ValueError):
+        return None
+
+
+def new_pages_block(home_body, count=4):
+    """Kartu "Baru ditambahkan" di beranda: halaman konten terbaru, memakai kartu yang sama dengan daftar."""
+    items = []
+    for slug, group, *_ in PAGES:
+        if not slug or group == "situs":
+            continue
+        made = created_date(os.path.join(SRC, "pages", slug + ".html"))
+        if made is None:
+            return ""
+        card = re.search(r'<a class="card" href="' + re.escape(slug) + r'/">.*?</a>', home_body, re.S)
+        if card:
+            items.append((made, slug, card.group(0)))
+    items.sort(key=lambda x: x[0], reverse=True)
+    if not items:
+        return ""
+    cards = "\n  ".join(c for _, _, c in items[:count])
+    return f'<h2>Baru ditambahkan</h2>\n<div class="tools">\n  {cards}\n</div>\n'
+
+
 def page_url(slug):
     return SITE_URL + (slug + "/" if slug else "")
 
@@ -704,6 +737,8 @@ def main():
         src = os.path.join(SRC, "pages", (slug or "index") + ".html")
         with open(src, encoding="utf-8") as f:
             body = f.read()
+        if not slug:
+            body = body.replace("<!--NEW_PAGES-->", new_pages_block(body))
         updated = last_updated(src)
         lastmods[slug] = updated
         target = os.path.join(OUT, slug) if slug else OUT
