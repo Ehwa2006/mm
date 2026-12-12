@@ -1,0 +1,294 @@
+<h1>Catatan Jam Kerja Harian: Hitung Lembur, Kerja Malam, dan Hari Libur Otomatis</h1>
+<p class="lead">Catat jam masuk dan jam pulang setiap hari langsung di ponsel. Alat ini menjumlahkan jam lembur (연장), kerja malam (야간), dan kerja hari libur (휴일) per bulan, memperkirakan upah tambahannya, lalu mengirim angkanya ke kalkulator gaji. Catatan hanya tersimpan di perangkat Anda.</p>
+<form class="card grid" id="logForm" data-no-store onsubmit="return false">
+  <div><label for="logDate">Tanggal mulai kerja</label><input id="logDate" type="date"></div>
+  <div><label for="logStart">Jam masuk</label><input id="logStart" type="time" value="08:00"></div>
+  <div><label for="logEnd">Jam pulang</label><input id="logEnd" type="time" value="17:00"><div class="hint">Lewat tengah malam? Isi saja jam pulangnya (mis. 06:00)</div></div>
+  <div><label for="logBreak">Total istirahat (jam)</label><input id="logBreak" type="number" min="0" step="0.25" value="1"><div class="hint">Isi istirahat yang benar-benar Anda dapat</div></div>
+  <div><label for="logNightBreak">Istirahat di jam 22.00–06.00 (jam)</label><input id="logNightBreak" type="number" min="0" step="0.25" value="0"><div class="hint">Bagian dari total istirahat. Biarkan 0 jika kerja siang</div></div>
+  <div><label for="logNote">Catatan (opsional)</label><input id="logNote" maxlength="80" placeholder="mis. disuruh lembur oleh mandor"></div>
+  <div class="check"><input id="logHoliday" type="checkbox"><label for="logHoliday">Kerja di hari libur (주휴일 atau libur nasional)</label></div>
+  <div class="form-tools log-save"><span id="logPreview" class="hint"></span><button type="button" class="btn" id="logSave">＋ Simpan</button></div>
+  <p id="logMsg" class="hint" role="status"></p>
+</form>
+<div class="card result">
+  <p>Total jam kerja <span id="mLabel"></span></p>
+  <p class="big" id="total">0 jam</p>
+  <p id="sumLine"></p>
+  <table>
+    <tr><td>Jam lembur (연장)</td><td id="rOt"></td></tr>
+    <tr><td>Jam kerja malam (야간)</td><td id="rNight"></td></tr>
+    <tr><td>Hari libur sampai 8 jam (휴일)</td><td id="rHol"></td></tr>
+    <tr><td>Hari libur di atas 8 jam</td><td id="rHol8"></td></tr>
+    <tr><td>Perkiraan upah lembur</td><td id="pOt"></td></tr>
+    <tr><td>Perkiraan tambahan kerja malam</td><td id="pNight"></td></tr>
+    <tr><td>Perkiraan upah hari libur</td><td id="pHol"></td></tr>
+    <tr><td><strong>Total di luar gaji pokok</strong></td><td id="pExtra"></td></tr>
+  </table>
+  <p id="warn"></p>
+  <p><a class="btn" id="toSalary" href="{{prefix}}kalkulator-gaji/">Hitung gaji bersih dengan angka ini →</a></p>
+</div>
+<div class="card grid" id="logSettings">
+  <div><label for="logMonth">Bulan yang ditampilkan</label><select id="logMonth"></select></div>
+  <div><label for="logWage">Upah per jam (₩)</label><input id="logWage" inputmode="numeric" data-money value="10.320"><div class="hint">Lihat kontrak kerja atau <a href="{{prefix}}upah-normal/">hitung upah normal</a></div></div>
+  <div class="check"><input id="logSmall" type="checkbox"><label for="logSmall">Tempat kerja kurang dari 5 pekerja</label></div>
+  <div class="check"><input id="logAgri" type="checkbox"><label for="logAgri">Pertanian, peternakan, atau perikanan</label></div>
+</div>
+<div class="card" id="logList">
+  <table class="log" id="logTable"></table>
+  <p class="hint" id="logEmpty">Belum ada catatan di bulan ini. Isi formulir di atas lalu tekan Simpan.</p>
+  <p class="hint">Angka dalam jam. Ketuk tanggal untuk mengubah catatan. Data tidak dikirim ke mana pun.</p>
+  <div class="log-tools">
+    <button type="button" class="btn btn-ghost" id="logCsv">⬇️ Unduh CSV</button>
+    <button type="button" class="btn btn-ghost" id="logBackup">💾 Cadangkan</button>
+    <button type="button" class="btn btn-ghost" id="logRestoreBtn">📂 Pulihkan</button>
+    <input id="logRestore" type="file" accept="application/json,.json" hidden>
+  </div>
+</div>
+<div class="ad-slot"></div>
+<h2>Kenapa perlu mencatat jam kerja sendiri?</h2>
+<p>Slip gaji (임금명세서) wajib diberikan majikan setiap kali membayar gaji, dan sejak 19 November 2021 slip itu harus mencantumkan jumlah jam lembur, jam kerja malam, dan jam kerja hari libur. Masalahnya, angka di slip dibuat oleh majikan. Kalau Anda tidak punya catatan sendiri, Anda tidak bisa tahu apakah 30 jam lembur yang tertulis memang sesuai dengan kenyataan, atau seharusnya 45 jam.</p>
+<p>Catatan harian juga berguna jika suatu hari terjadi sengketa gaji. Saat melapor upah yang tidak dibayar, petugas akan menanyakan kapan dan berapa lama Anda bekerja. Catatan yang dibuat setiap hari, ditambah foto kartu absen, jadwal kerja, atau pesan KakaoTalk dari atasan, jauh lebih kuat daripada ingatan. Lihat langkah melapornya di <a href="{{prefix}}gaji-tidak-dibayar/">panduan gaji tidak dibayar</a>.</p>
+<h2>Cara memakai catatan ini</h2>
+<ol>
+  <li>Setiap pulang kerja, isi tanggal, jam masuk, jam pulang, dan lama istirahat. Alat ini mengingat jam terakhir yang Anda pakai, jadi untuk jadwal yang sama Anda cukup menekan Simpan.</li>
+  <li>Centang <strong>hari libur</strong> hanya untuk hari libur mingguan berbayar (주휴일, biasanya Minggu) atau libur nasional. Sabtu biasanya hari tidak bekerja (휴무일), bukan hari libur. Kerja di hari Sabtu dihitung sebagai lembur jika total minggu itu lebih dari 40 jam.</li>
+  <li>Isi upah per jam sesuai kontrak. Ringkasan bulan berjalan langsung muncul, termasuk perkiraan upah tambahan.</li>
+  <li>Saat slip gaji keluar, bandingkan jam lembur, jam malam, dan jam hari libur di slip dengan ringkasan ini. Panduan membaca slip ada di <a href="{{prefix}}slip-gaji/">cara membaca slip gaji</a>.</li>
+  <li>Tekan <strong>Hitung gaji bersih</strong> untuk membuka <a href="{{prefix}}kalkulator-gaji/">kalkulator gaji</a> dengan angka bulan ini sudah terisi.</li>
+  <li>Buat cadangan setiap bulan. Catatan tersimpan di browser, jadi akan hilang jika Anda menghapus data browser atau ganti ponsel. File cadangan bisa dikirim ke diri sendiri lewat WhatsApp atau email, lalu dipulihkan di ponsel baru.</li>
+</ol>
+<h2>Bagaimana lembur, kerja malam, dan hari libur dihitung?</h2>
+<p>Aturan dasarnya ada di Undang-Undang Standar Ketenagakerjaan (근로기준법). Jam kerja normal adalah 8 jam per hari dan 40 jam per minggu. Alat ini menghitung dengan cara berikut:</p>
+<table class="card">
+  <tr><td><strong>Jenis jam</strong></td><td><strong>Cara hitung</strong></td><td><strong>Bayaran</strong></td></tr>
+  <tr><td>Lembur harian</td><td>Jam kerja di atas 8 jam dalam satu hari</td><td>× 1,5</td></tr>
+  <tr><td>Lembur mingguan</td><td>Jam biasa di atas 40 jam dalam satu minggu (Senin–Minggu), misalnya kerja di hari Sabtu</td><td>× 1,5</td></tr>
+  <tr><td>Kerja malam</td><td>Jam kerja antara 22.00 dan 06.00, dikurangi istirahat malam</td><td>tambahan 0,5</td></tr>
+  <tr><td>Hari libur</td><td>Sampai 8 jam</td><td>× 1,5</td></tr>
+  <tr><td>Hari libur</td><td>Di atas 8 jam</td><td>× 2</td></tr>
+</table>
+<p>Kerja malam adalah tambahan di atas bayaran jamnya. Jadi jika jam lembur jatuh di malam hari, Anda menerima 1,5 + 0,5 = 2 kali upah per jam. Shift yang melewati tengah malam dicatat pada tanggal mulai kerja, sesuai praktik penggajian yang umum.</p>
+<p>Ada dua pengecualian. Di tempat kerja dengan kurang dari 5 pekerja, tambahan 50% tidak wajib, tetapi setiap jam yang dikerjakan tetap harus dibayar penuh (× 1). Di pertanian, peternakan, dan perikanan, aturan jam kerja, lembur, dan hari libur tidak berlaku sehingga jam tambahan dibayar × 1, tetapi kalkulator tetap menghitung tambahan kerja malam. Baca juga <a href="{{prefix}}kerja-pertanian/">panduan kerja di pertanian</a>.</p>
+<p>Batas jam kerja adalah 52 jam per minggu (40 jam normal + 12 jam lembur), termasuk kerja di hari libur. Jika satu minggu tercatat lebih dari 52 jam, ringkasan memberi peringatan. Penjelasan lengkap ada di <a href="{{prefix}}batas-jam-kerja/">batas jam kerja 52 jam</a>.</p>
+<h2>Contoh perhitungan</h2>
+<p>Siti bekerja Senin sampai Jumat pukul 08.00–19.00 dengan istirahat 1 jam (10 jam per hari), lalu Sabtu pukul 08.00–17.00 dengan istirahat 1 jam (8 jam). Upahnya ₩10.320 per jam.</p>
+<table class="card">
+  <tr><td>Total jam kerja minggu itu</td><td>58 jam</td></tr>
+  <tr><td>Lembur harian (2 jam × 5 hari)</td><td>10 jam</td></tr>
+  <tr><td>Lembur mingguan (Sabtu, karena Senin–Jumat sudah 40 jam biasa)</td><td>8 jam</td></tr>
+  <tr><td>Total lembur</td><td>18 jam</td></tr>
+  <tr><td>Upah lembur (18 × ₩10.320 × 1,5)</td><td>₩278.640</td></tr>
+</table>
+<p>Minggu ini melebihi batas 52 jam, jadi ringkasan akan menampilkan peringatan. Contoh lain: shift malam 20.00–08.00 dengan istirahat 1,5 jam (1 jam di antaranya setelah pukul 22.00) menghasilkan 10,5 jam kerja, 2,5 jam lembur, dan 7 jam kerja malam. Upah tambahannya ₩38.700 untuk lembur dan ₩36.120 untuk tambahan malam. Kerja 10 jam di hari Minggu (hari libur mingguan) dibayar 8 × 1,5 + 2 × 2 = 16 kali upah per jam, yaitu ₩165.120.</p>
+<h2>Kesalahan yang sering terjadi</h2>
+<ul>
+  <li><strong>Menandai Sabtu sebagai hari libur.</strong> Di kebanyakan kontrak, Sabtu adalah hari tidak bekerja, bukan hari libur. Kerja Sabtu dihitung lembur mingguan, bukan upah hari libur. Cek kontrak Anda: hari libur mingguan biasanya tertulis jelas.</li>
+  <li><strong>Mencatat istirahat yang tidak pernah diberikan.</strong> Jika Anda tetap bekerja saat jam istirahat, catat istirahat yang sebenarnya. Waktu istirahat adalah waktu yang benar-benar bebas dari pekerjaan.</li>
+  <li><strong>Mencatat shift malam di tanggal pulang.</strong> Simpan shift pada tanggal mulai kerja. Jika tidak, satu shift bisa terbagi ke dua hari dan lembur hariannya tidak terhitung.</li>
+  <li><strong>Tidak membuat cadangan.</strong> Ganti ponsel, reset pabrik, atau menghapus data browser akan menghapus semua catatan. Tekan Cadangkan di akhir setiap bulan.</li>
+  <li><strong>Mengira tempat kerja kecil tidak membayar lembur sama sekali.</strong> Tempat kerja dengan kurang dari 5 pekerja tidak wajib memberi tambahan 50%, tetapi jam di atas jam kontrak tetap harus dibayar.</li>
+</ul>
+<h2>Pertanyaan umum</h2>
+<p><strong>Apakah catatan ini bisa dipakai sebagai bukti?</strong><br>Catatan pribadi bisa menjadi bukti pendukung saat melapor upah yang tidak dibayar, terutama jika dibuat setiap hari dan didukung foto kartu absen, jadwal shift, atau pesan dari atasan. Keputusan akhir tetap ada pada petugas pengawas ketenagakerjaan. Unduh CSV atau cadangan secara rutin dan simpan bersama bukti lain.</p>
+<p><strong>Apakah data saya dikirim ke server?</strong><br>Tidak. Semua catatan disimpan di browser perangkat ini (localStorage). Kami tidak bisa melihatnya. Karena itu, data juga tidak bisa dipulihkan jika terhapus, kecuali Anda punya file cadangan.</p>
+<p><strong>Kenapa jam lembur saya berbeda dengan slip gaji?</strong><br>Penyebab umum: perusahaan memakai awal minggu yang berbeda, ada jam lembur tetap yang sudah termasuk dalam gaji pokok menurut kontrak, atau istirahat dicatat berbeda. Tanyakan cara hitungnya ke majikan dengan menunjukkan catatan Anda. Jika tetap tidak jelas, hubungi pusat konseling di <a href="{{prefix}}nomor-penting/">daftar nomor penting</a>.</p>
+<p><strong>Bisakah dipakai untuk kerja shift bergilir?</strong><br>Bisa. Isi setiap shift dengan jam masuk dan pulang yang sebenarnya, dan isi istirahat malam jika istirahat jatuh setelah pukul 22.00. Untuk menghitung satu pola shift tanpa mencatat harian, pakai <a href="{{prefix}}kalkulator-shift/">kalkulator shift malam</a>.</p>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var KEY = 'hgk:log';
+  var MONTHS = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+  var DAYS = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+  var $ = function (id) { return document.getElementById(id); };
+  function read() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function write() { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) { /* abaikan */ } }
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function isoToday() { var d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function n2(x) { return (Math.round(x * 100) / 100).toLocaleString('id-ID'); }
+  function hours(x) { return n2(x) + ' jam'; }
+  function monthName(m) { return MONTHS[+m.slice(5, 7) - 1] + ' ' + m.slice(0, 4); }
+  function dayName(iso) { return DAYS[new Date(iso + 'T00:00:00Z').getUTCDay()]; }
+  function shortDate(iso) { return dayName(iso) + ' ' + (+iso.slice(8)) + '/' + (+iso.slice(5, 7)); }
+  function valid(en) { return en && typeof en.s === 'string' && typeof en.e === 'string' && /^\d{2}:\d{2}$/.test(en.s) && /^\d{2}:\d{2}$/.test(en.e); }
+  function say(text) { $('logMsg').textContent = text; }
+
+  var db = read();
+  db.entries = db.entries && typeof db.entries === 'object' ? db.entries : {};
+  if (db.wage) $('logWage').value = (+db.wage).toLocaleString('id-ID');
+  $('logSmall').checked = !!db.small;
+  $('logAgri').checked = !!db.agri;
+  if (db.last && valid(db.last)) {
+    $('logStart').value = db.last.s; $('logEnd').value = db.last.e;
+    $('logBreak').value = db.last.b; $('logNightBreak').value = db.last.nb;
+  }
+  $('logDate').value = isoToday();
+
+  function fillMonths(selected) {
+    var set = {}, d = new Date();
+    for (var i = 0; i < 12; i++) {
+      var x = new Date(d.getFullYear(), d.getMonth() - i, 1);
+      set[x.getFullYear() + '-' + pad(x.getMonth() + 1)] = 1;
+    }
+    Object.keys(db.entries).forEach(function (k) { set[k.slice(0, 7)] = 1; });
+    var sel = $('logMonth');
+    sel.innerHTML = '';
+    Object.keys(set).sort().reverse().forEach(function (m) {
+      var o = document.createElement('option');
+      o.value = m; o.textContent = monthName(m);
+      sel.appendChild(o);
+    });
+    sel.value = set[selected] ? selected : isoToday().slice(0, 7);
+  }
+
+  function current() {
+    return { s: $('logStart').value, e: $('logEnd').value, b: num($('logBreak')), nb: num($('logNightBreak')),
+      h: $('logHoliday').checked, n: $('logNote').value.trim() };
+  }
+  function preview() {
+    var c = current();
+    var w = Calc.workDay({ start: c.s, end: c.e, breakHours: c.b, nightBreakHours: c.nb });
+    $('logPreview').textContent = c.s && c.e ? 'Jam kerja: ' + hours(w.work) + (w.night ? ' · malam ' + hours(w.night) : '') : '';
+  }
+
+  function render() {
+    var month = $('logMonth').value;
+    var wage = num($('logWage'));
+    var small = $('logSmall').checked, agri = $('logAgri').checked;
+    var r = Calc.monthLog(db.entries, month, wage, { smallWorkplace: small, agriculture: agri });
+    var S = r.summary;
+    $('mLabel').textContent = monthName(month);
+    $('total').textContent = hours(S.hours);
+    $('sumLine').textContent = S.days + ' hari kerja tercatat' + (S.days ? ', rata-rata ' + hours(S.hours / S.days) + ' per hari' : '');
+    $('rOt').textContent = hours(S.overtime);
+    $('rNight').textContent = hours(S.night);
+    $('rHol').textContent = hours(S.holiday8);
+    $('rHol8').textContent = hours(S.holidayOver8);
+    $('pOt').textContent = won(r.pay.overtime);
+    $('pNight').textContent = won(r.pay.night);
+    $('pHol').textContent = won(r.pay.holiday);
+    $('pExtra').textContent = won(r.pay.extra);
+    var over = r.weeks.filter(function (w) { return w.over52; });
+    $('warn').textContent = over.length && !small && !agri
+      ? '⚠️ ' + over.map(function (w) { return 'Minggu mulai ' + shortDate(w.start) + ': ' + hours(w.total); }).join('; ') + '. Melebihi batas 52 jam per minggu.'
+      : '';
+    var q = new URLSearchParams({ hourly: wage, ot: S.overtime, night: S.night, hol: S.holiday8, hol8: S.holidayOver8,
+      small: small ? 1 : 0, agri: agri ? 1 : 0 });
+    var link = $('toSalary');
+    link.href = link.getAttribute('href').split('?')[0] + '?' + q.toString();
+
+    var table = $('logTable');
+    table.innerHTML = '';
+    if (r.days.length) {
+      var head = document.createElement('tr');
+      head.innerHTML = '<th>Tanggal</th><th>Kerja</th><th>Lembur</th><th>Malam</th><th><span class="sr-only">Hapus</span></th>';
+      table.appendChild(head);
+    }
+    r.days.slice().reverse().forEach(function (d) {
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td><button type="button" class="link edit"></button><br><small></small></td><td></td><td></td><td></td>' +
+        '<td><button type="button" class="btn-ghost del" aria-label="Hapus">✕</button></td>';
+      var edit = tr.querySelector('.edit');
+      edit.textContent = shortDate(d.date) + (d.holiday ? ' · libur' : '');
+      tr.querySelector('small').textContent = d.start + '–' + d.end + (d.note ? ' · ' + d.note : '');
+      tr.cells[1].textContent = n2(d.work);
+      tr.cells[2].textContent = d.overtime ? n2(d.overtime) : '–';
+      tr.cells[3].textContent = d.night ? n2(d.night) : '–';
+      edit.addEventListener('click', function () {
+        var en = db.entries[d.date];
+        $('logDate').value = d.date; $('logStart').value = en.s; $('logEnd').value = en.e;
+        $('logBreak').value = en.b || 0; $('logNightBreak').value = en.nb || 0;
+        $('logHoliday').checked = !!en.h; $('logNote').value = en.n || '';
+        preview(); say('Mengubah catatan ' + shortDate(d.date) + '. Tekan Simpan setelah selesai.');
+        $('logForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      tr.querySelector('.del').addEventListener('click', function () {
+        if (!confirm('Hapus catatan ' + shortDate(d.date) + '?')) return;
+        delete db.entries[d.date]; write(); render();
+      });
+      table.appendChild(tr);
+    });
+    $('logEmpty').style.display = r.days.length ? 'none' : '';
+    db.month = month;
+  }
+
+  function saveSettings() {
+    db.wage = num($('logWage')); db.small = $('logSmall').checked; db.agri = $('logAgri').checked;
+    write(); render();
+  }
+
+  $('logSave').addEventListener('click', function () {
+    var date = $('logDate').value, c = current();
+    if (!date) { say('Isi tanggal dulu.'); return; }
+    if (!c.s || !c.e) { say('Isi jam masuk dan jam pulang.'); return; }
+    var w = Calc.workDay({ start: c.s, end: c.e, breakHours: c.b, nightBreakHours: c.nb });
+    if (w.work <= 0) { say('Jam kerja 0. Periksa jam masuk, jam pulang, dan istirahat.'); return; }
+    var existed = !!db.entries[date];
+    var en = { s: c.s, e: c.e, b: c.b, nb: c.nb };
+    if (c.h) en.h = 1;
+    if (c.n) en.n = c.n;
+    db.entries[date] = en;
+    db.last = { s: c.s, e: c.e, b: c.b, nb: c.nb };
+    write();
+    fillMonths(date.slice(0, 7));
+    render();
+    say((existed ? 'Diperbarui: ' : 'Tersimpan: ') + shortDate(date) + ', ' + hours(w.work) + '.');
+    // Siapkan hari berikutnya untuk catatan baru
+    var next = new Date(date + 'T00:00:00Z'); next.setUTCDate(next.getUTCDate() + 1);
+    var nextIso = next.toISOString().slice(0, 10);
+    if (nextIso <= isoToday()) $('logDate').value = nextIso;
+    $('logHoliday').checked = false; $('logNote').value = '';
+  });
+
+  function download(name, text, type) {
+    var blob = new Blob([text], { type: type });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  }
+  function csvCell(v) { v = String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+  $('logCsv').addEventListener('click', function () {
+    var month = $('logMonth').value;
+    var r = Calc.monthLog(db.entries, month, num($('logWage')), {});
+    var rows = [['Tanggal', 'Masuk', 'Pulang', 'Istirahat', 'Istirahat malam', 'Hari libur', 'Jam kerja', 'Lembur', 'Malam', 'Catatan']];
+    r.days.forEach(function (d) {
+      var en = db.entries[d.date];
+      rows.push([d.date, d.start, d.end, en.b || 0, en.nb || 0, d.holiday ? 'ya' : '', d.work, d.overtime, d.night, d.note]);
+    });
+    rows.push(['Total', '', '', '', '', '', r.summary.hours, r.summary.overtime, r.summary.night, '']);
+    download('catatan-jam-kerja-' + month + '.csv', '﻿' + rows.map(function (row) { return row.map(csvCell).join(','); }).join('\r\n') + '\r\n', 'text/csv');
+  });
+  $('logBackup').addEventListener('click', function () {
+    var data = { app: 'hitunggajikorea-log', version: 1, saved: new Date().toISOString(), entries: db.entries, wage: db.wage || num($('logWage')), small: !!db.small, agri: !!db.agri };
+    download('cadangan-jam-kerja-' + isoToday() + '.json', JSON.stringify(data, null, 1), 'application/json');
+    say('File cadangan diunduh. Simpan atau kirim ke diri sendiri.');
+  });
+  $('logRestoreBtn').addEventListener('click', function () { $('logRestore').click(); });
+  $('logRestore').addEventListener('change', function () {
+    var file = this.files && this.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var data;
+      try { data = JSON.parse(reader.result); } catch (e) { data = null; }
+      if (!data || typeof data.entries !== 'object') { say('File tidak dikenali. Pilih file cadangan dari halaman ini.'); return; }
+      var count = 0;
+      Object.keys(data.entries).forEach(function (k) {
+        if (/^\d{4}-\d{2}-\d{2}$/.test(k) && valid(data.entries[k])) { db.entries[k] = data.entries[k]; count++; }
+      });
+      if (!db.wage && data.wage) { db.wage = +data.wage || 0; $('logWage').value = (+db.wage).toLocaleString('id-ID'); }
+      write(); fillMonths($('logMonth').value); render();
+      say(count + ' hari dipulihkan dari cadangan.');
+    };
+    reader.readAsText(file);
+    this.value = '';
+  });
+
+  ['logStart', 'logEnd', 'logBreak', 'logNightBreak'].forEach(function (id) { $(id).addEventListener('input', preview); });
+  $('logMonth').addEventListener('change', function () { render(); write(); });
+  ['logWage', 'logSmall', 'logAgri'].forEach(function (id) { $(id).addEventListener('input', saveSettings); $(id).addEventListener('change', saveSettings); });
+  fillMonths(db.month || isoToday().slice(0, 7));
+  preview();
+  render();
+});
+</script>

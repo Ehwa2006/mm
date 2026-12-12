@@ -234,3 +234,48 @@ test('tanggal penting EPS: berhenti kerja dan keluar Korea', () => {
   assert.strictEqual(by['klaim-pensiun'].date, '2034-01-09');
   assert.strictEqual(list[0].daysLeft, undefined);
 });
+
+test('workDay: jam kerja bersih dan jam malam, termasuk lewat tengah malam', () => {
+  assert.deepStrictEqual(C.workDay({ start: '08:00', end: '17:00', breakHours: 1 }), { work: 8, night: 0 });
+  assert.deepStrictEqual(C.workDay({ start: '20:00', end: '08:00', breakHours: 1, nightBreakHours: 1 }), { work: 11, night: 7 });
+  assert.deepStrictEqual(C.workDay({ start: '21:30', end: '23:00', breakHours: 0 }), { work: 1.5, night: 1 });
+  assert.deepStrictEqual(C.workDay({ start: '', end: '17:00' }), { work: 0, night: 0 });
+});
+
+test('monthLog: lembur harian + mingguan, hari libur, upah tambahan', () => {
+  // Minggu 7–13 Des 2026 (Senin–Minggu): 6 hari × 9 jam kerja, lalu Minggu kerja di hari libur 10 jam
+  const entries = {};
+  ['2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12']
+    .forEach(d => { entries[d] = { s: '08:00', e: '18:00', b: 1 }; });
+  entries['2026-12-13'] = { s: '09:00', e: '19:00', b: 0, h: true };
+  const r = C.monthLog(entries, '2026-12', 10000);
+  assert.strictEqual(r.summary.days, 7);
+  assert.strictEqual(r.summary.hours, 64);
+  // 1 jam/hari × 6 (harian) + Sabtu 8 jam biasa melewati 40 jam (mingguan) = 14
+  assert.strictEqual(r.summary.overtime, 14);
+  assert.strictEqual(r.days.find(d => d.date === '2026-12-12').overtime, 9);
+  assert.strictEqual(r.summary.holiday8, 8);
+  assert.strictEqual(r.summary.holidayOver8, 2);
+  assert.strictEqual(r.pay.overtime, 14 * 10000 * 1.5);
+  assert.strictEqual(r.pay.holiday, 10000 * (8 * 1.5 + 2 * 2));
+  assert.strictEqual(r.pay.extra, r.pay.overtime + r.pay.night + r.pay.holiday);
+  assert.deepStrictEqual(r.weeks, [{ start: '2026-12-07', total: 64, over52: true }]);
+});
+
+test('monthLog: minggu yang melewati batas bulan dan usaha kecil', () => {
+  // Senin 28 Des 2026 – Minggu 3 Jan 2027: 4 hari di Desember + 2 hari di Januari, masing-masing 8 jam
+  const entries = {};
+  ['2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31', '2027-01-01', '2027-01-02']
+    .forEach(d => { entries[d] = { s: '08:00', e: '17:00', b: 1 }; });
+  const dec = C.monthLog(entries, '2026-12', 10000);
+  const jan = C.monthLog(entries, '2027-01', 10000);
+  assert.strictEqual(dec.summary.overtime, 0);           // baru 32 jam di Desember
+  assert.strictEqual(jan.summary.overtime, 8);           // Sabtu 2 Jan: jam ke-41 sampai 48
+  assert.strictEqual(jan.days[1].overtime, 8);
+  const small = C.monthLog(entries, '2027-01', 10000, { smallWorkplace: true });
+  assert.strictEqual(small.pay.overtime, 8 * 10000);     // tanpa tambahan 50%
+  // Shift malam lewat tengah malam tercatat di tanggal mulai
+  const night = C.monthLog({ '2026-12-01': { s: '22:00', e: '07:00', b: 1, nb: 1 } }, '2026-12', 10000);
+  assert.strictEqual(night.summary.night, 7);
+  assert.strictEqual(night.pay.night, 7 * 10000 * 0.5);
+});

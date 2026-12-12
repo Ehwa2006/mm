@@ -35,6 +35,8 @@ PAGES = [
      "Hitung perkiraan pesangon (퇴직금) di Korea dan berapa yang dibayar asuransi kepulangan (출국만기보험) serta selisih dari majikan."),
     ("pengembalian-pensiun", "kalkulator", "Pengembalian Pensiun", "Kalkulator Pengembalian Pensiun Korea (반환일시금) untuk TKI",
      "Perkirakan uang pensiun nasional Korea (국민연금) yang bisa diklaim kembali saat pulang ke Indonesia, termasuk iuran majikan dan bunga."),
+    ("catatan-jam-kerja", "kalkulator", "Catatan Jam Kerja", "Catatan Jam Kerja Harian: Hitung Lembur, Kerja Malam, Hari Libur",
+     "Catat jam masuk dan pulang setiap hari. Lembur, kerja malam, dan kerja hari libur dihitung otomatis per bulan untuk dicocokkan dengan slip gaji."),
     ("tanggal-penting", "kalkulator", "Tanggal Penting", "Kalkulator Tanggal Penting Pekerja EPS: ARC, Asuransi, Perpanjangan, Pensiun",
      "Hitung semua batas waktu pekerja E-9 dari tanggal tiba dan kontrak: ARC 90 hari, asuransi, perpanjangan kerja, 4 tahun 10 bulan, klaim pensiun. Simpan ke kalender."),
     ("kalkulator-tabungan", "kalkulator", "Tabungan", "Kalkulator Tabungan Kerja di Korea: Berapa Uang yang Dibawa Pulang?",
@@ -166,6 +168,10 @@ SOURCES = {
         ("Kementerian Ketenagakerjaan: pedoman potongan asrama dan makan", "https://www.moel.go.kr/info/etc/dataroom/view.do?bbs_seq=20200200797"),
         ("HRD Korea: panduan potongan biaya asrama", "https://hrdc.hrdkorea.or.kr/hrdc/185230"),
     ],
+    "catatan-jam-kerja": [
+        ("Undang-Undang Standar Ketenagakerjaan (근로기준법) Pasal 50, 53, 54, 56", "https://www.law.go.kr/법령/근로기준법"),
+        ("Peraturan Pelaksanaan 근로기준법 Pasal 27-2 (isi wajib slip gaji) dan Lampiran 1 (tempat kerja <5 pekerja)", "https://www.law.go.kr/법령/근로기준법시행령"),
+    ],
     "slip-gaji": [
         ("Undang-Undang Standar Ketenagakerjaan (근로기준법) Pasal 48", "https://www.law.go.kr/법령/근로기준법"),
     ],
@@ -263,7 +269,7 @@ OUT = os.path.join(ROOT, "docs")
 
 # Ikon per halaman untuk kartu di beranda dan "halaman terkait".
 ICONS = {
-    "kalkulator-gaji": "💰", "tanggal-penting": "🗓️", "pesangon": "🎁", "pengembalian-pensiun": "🏦", "kalkulator-tabungan": "🐷",
+    "kalkulator-gaji": "💰", "catatan-jam-kerja": "⏱️", "tanggal-penting": "🗓️", "pesangon": "🎁", "pengembalian-pensiun": "🏦", "kalkulator-tabungan": "🐷",
     "kalkulator-shift": "🌙", "upah-normal": "📈", "uang-libur-mingguan": "📅", "cuti-tahunan": "🏖️",
     "libur-nasional": "🎉", "pajak-akhir-tahun": "🧾", "tunjangan-pengangguran": "🤝", "potongan-asrama": "🏠",
     "slip-gaji": "📄", "batas-jam-kerja": "⏱️", "pajak-berhenti-kerja": "✈️", "kerja-musim-dingin": "❄️",

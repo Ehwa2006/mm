@@ -447,7 +447,78 @@
     return out;
   }
 
-  var api = { RATES: RATES, epsKeyDates: epsKeyDates, addMonths: addMonths, unemployment: unemployment, sicknessBenefit: sicknessBenefit, yearEndDependents: yearEndDependents, publicHolidayPay: publicHolidayPay, shiftPay: shiftPay, weeklyLimit: weeklyLimit, maternityLeave: maternityLeave, ordinaryHourly: ordinaryHourly, dormDeductionLimit: dormDeductionLimit, savings: savings, deductions: deductions, monthlyPay: monthlyPay,
+  /* Satu hari kerja dari jam mulai-selesai: jam kerja bersih dan jam malam (22.00–06.00). */
+  function workDay(opts) {
+    if (!opts.start || !opts.end) return { work: 0, night: 0 };
+    var s = toMinutes(opts.start), e = toMinutes(opts.end);
+    var span = (e <= s ? e + 1440 : e) - s;
+    var brk = Math.max(0, +opts.breakHours || 0);
+    var nightBrk = Math.max(0, Math.min(brk, +opts.nightBreakHours || 0));
+    var work = Math.max(0, span / 60 - brk);
+    var night = Math.max(0, Math.min(work, nightMinutes(s, e) / 60 - nightBrk));
+    return { work: Math.round(work * 100) / 100, night: Math.round(night * 100) / 100 };
+  }
+
+  function isoWeekKey(iso) {
+    var d = parseDate(iso);
+    var day = (d.getUTCDay() + 6) % 7;            // Senin = 0
+    var monday = addDays(d, -day);
+    return isoDate(monday);
+  }
+
+  /* Ringkasan catatan jam kerja untuk satu bulan ('YYYY-MM').
+     entries: { 'YYYY-MM-DD': { s, e, b, nb, h, n } }  (h = kerja di hari libur, n = catatan)
+     Lembur = jam di atas 8 per hari + jam biasa di atas 40 per minggu (Senin–Minggu, dihitung
+     berurutan, jadi minggu yang melewati batas bulan tetap benar). Kerja hari libur dihitung
+     terpisah dan tidak masuk hitungan 40 jam. Upah tambahan memakai aturan yang sama dengan
+     monthlyPay (usaha <5 pekerja dan pertanian tanpa tambahan 50%). */
+  function monthLog(entries, month, hourly, opts) {
+    opts = opts || {};
+    entries = entries || {};
+    var r2 = function (x) { return Math.round(x * 100) / 100; };
+    var dates = Object.keys(entries).filter(function (d) { return /^\d{4}-\d{2}-\d{2}$/.test(d); }).sort();
+    var info = {}, byWeek = {};
+    dates.forEach(function (d) {
+      var en = entries[d];
+      info[d] = workDay({ start: en.s, end: en.e, breakHours: en.b, nightBreakHours: en.nb });
+      var k = isoWeekKey(d);
+      (byWeek[k] = byWeek[k] || []).push(d);
+    });
+    var otOf = {}, weeks = [];
+    Object.keys(byWeek).sort().forEach(function (k) {
+      var cum = 0, total = 0;
+      byWeek[k].forEach(function (d) {
+        var w = info[d].work;
+        total += w;
+        if (entries[d].h) { otOf[d] = 0; return; }
+        var reg = Math.min(w, 8);
+        var weekly = Math.max(0, Math.min(reg, cum + reg - 40));
+        cum += reg;
+        otOf[d] = (w - reg) + weekly;
+      });
+      if (byWeek[k].some(function (d) { return d.slice(0, 7) === month; })) {
+        weeks.push({ start: k, total: r2(total), over52: total > 52 });
+      }
+    });
+    var days = [], sum = { days: 0, hours: 0, overtime: 0, night: 0, holiday8: 0, holidayOver8: 0 };
+    dates.forEach(function (d) {
+      if (d.slice(0, 7) !== month) return;
+      var en = entries[d], w = info[d];
+      days.push({ date: d, start: en.s, end: en.e, work: w.work, night: w.night, holiday: !!en.h,
+        overtime: r2(otOf[d]), note: en.n || '' });
+      sum.days += 1; sum.hours += w.work; sum.night += w.night; sum.overtime += otOf[d];
+      if (en.h) { sum.holiday8 += Math.min(w.work, 8); sum.holidayOver8 += Math.max(0, w.work - 8); }
+    });
+    Object.keys(sum).forEach(function (k) { sum[k] = r2(sum[k]); });
+    var p = monthlyPay({ hourly: hourly, baseHours: 0, overtimeHours: sum.overtime, nightHours: sum.night,
+      holidayHours: sum.holiday8, holidayOver8Hours: sum.holidayOver8,
+      smallWorkplace: opts.smallWorkplace, agriculture: opts.agriculture });
+    var pay = { overtime: p.overtimePay, night: p.nightPay, holiday: p.holidayPay };
+    pay.extra = pay.overtime + pay.night + pay.holiday;
+    return { days: days, weeks: weeks, summary: sum, pay: pay };
+  }
+
+  var api = { RATES: RATES, workDay: workDay, monthLog: monthLog, epsKeyDates: epsKeyDates, addMonths: addMonths, unemployment: unemployment, sicknessBenefit: sicknessBenefit, yearEndDependents: yearEndDependents, publicHolidayPay: publicHolidayPay, shiftPay: shiftPay, weeklyLimit: weeklyLimit, maternityLeave: maternityLeave, ordinaryHourly: ordinaryHourly, dormDeductionLimit: dormDeductionLimit, savings: savings, deductions: deductions, monthlyPay: monthlyPay,
     severance: severance, pensionRefund: pensionRefund,
     weeklyHolidayPay: weeklyHolidayPay, annualLeave: annualLeave };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

@@ -44,7 +44,7 @@ document.querySelectorAll('input[data-money]').forEach(function (el) {
   var title = document.querySelector('h1') ? document.querySelector('h1').textContent.trim() : document.title;
 
   /* 1. Simpan isian kalkulator di perangkat ini, supaya tetap ada saat kembali */
-  var form = document.querySelector('main form');
+  var form = document.querySelector('main form:not([data-no-store])');
   var key = 'hgk:form:' + path;
   if (form) {
     var fields = form.querySelectorAll('input[id], select[id]');
@@ -55,6 +55,17 @@ document.querySelectorAll('input[data-money]').forEach(function (el) {
         if (el.type === 'checkbox') el.checked = !!saved[el.id]; else el.value = saved[el.id];
       });
     }
+    /* Isian dari tautan (mis. dari Catatan Jam Kerja): ?hourly=10320&ot=12 — menimpa isian tersimpan */
+    var params = new URLSearchParams(location.search), fromLink = false;
+    fields.forEach(function (el) {
+      if (!params.has(el.id)) return;
+      var v = params.get(el.id);
+      if (el.type === 'checkbox') el.checked = v === '1' || v === 'true';
+      else if (el.hasAttribute('data-money')) el.value = (+String(v).replace(/[^0-9.]/g, '') || 0).toLocaleString('id-ID');
+      else if (el.type === 'number') el.value = String(+v || 0);
+      else el.value = v;
+      fromLink = true;
+    });
     var save = function () {
       var data = {};
       fields.forEach(function (el) { data[el.id] = el.type === 'checkbox' ? el.checked : el.value; });
@@ -68,6 +79,11 @@ document.querySelectorAll('input[data-money]').forEach(function (el) {
     tools.innerHTML = '<button type="button" class="btn btn-ghost">' + (onlyChecks ? '↺ Hapus semua centang' : '↺ Kembalikan ke contoh') + '</button>';
     tools.querySelector('button').addEventListener('click', function () { store.del(key); location.reload(); });
     form.appendChild(tools);
+    if (fromLink) {
+      save();
+      if (history.replaceState) history.replaceState(null, '', path + location.hash);
+      setTimeout(function () { toast('Angka dari catatan jam kerja sudah diisi'); }, 300);
+    }
   }
 
   /* 2. Tombol bagikan hasil ke WhatsApp dan salin hasil */

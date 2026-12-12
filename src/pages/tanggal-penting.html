@@ -81,7 +81,7 @@ document.addEventListener('DOMContentLoaded', function () {
     nextDate.textContent = next ? fmt(next.date) : (current.length ? 'Semua sudah lewat' : '-');
     nextLabel.textContent = next ? next.label + ' (' + (next.daysLeft === 0 ? 'hari ini' : next.daysLeft + ' hari lagi') + ')' : '';
   }
-  function icsText(s) { return s.replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\n/g, '\\n'); }
+  function icsText(s) { return s.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n'); }
   function fold(line) {
     var enc = new TextEncoder(), out = '', cur = '', bytes = 0;
     Array.from(line).forEach(function (ch) {
