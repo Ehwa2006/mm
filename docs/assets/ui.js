@@ -98,7 +98,7 @@ document.querySelectorAll('input[data-money]').forEach(function (el) {
     card.appendChild(bar);
     function resultText() {
       var clone = card.cloneNode(true);
-      clone.querySelectorAll('.result-actions, .hint').forEach(function (n) { n.remove(); });
+      clone.querySelectorAll('.result-actions, .hint, .btn, script').forEach(function (n) { n.remove(); });
       var lines = [];
       clone.querySelectorAll('p, tr').forEach(function (n) {
         var t = n.tagName === 'TR'
