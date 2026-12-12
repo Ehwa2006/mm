@@ -118,6 +118,8 @@ PAGES = [
      "Cara membuat nomor ponsel Korea untuk pekerja E-9: prabayar dengan paspor, paket hemat 알뜰폰, dokumen ARC dan rekening, serta bahaya meminjamkan nama."),
     ("aplikasi-penting", "panduan", "Aplikasi Penting", "Aplikasi Penting untuk Pekerja Indonesia di Korea: Chat, Penerjemah, Peta, Taksi",
      "Aplikasi yang wajib dipunya pekerja asing di Korea: KakaoTalk, Papago, Naver Map, Kakao T, HiKorea, dan tips menghindari penipuan."),
+    ("bahasa-korea-kerja", "panduan", "Bahasa Korea Kerja", "Bahasa Korea untuk Kerja di Pabrik dan Pertanian: 92 Frasa Penting dengan Suara",
+     "92 frasa bahasa Korea untuk kerja EPS: salam, perintah kerja, keselamatan, lembur dan gaji, sakit. Lengkap dengan cara baca, arti, suara, dan latihan."),
     ("nomor-penting", "panduan", "Nomor Penting", "Nomor Telepon Penting untuk Pekerja Indonesia di Korea (Bahasa Indonesia)",
      "Nomor darurat dan layanan bantuan di Korea yang melayani bahasa Indonesia: 1577-0071, 1345, serta 1350, 1355, dan nomor kecelakaan kerja."),
     ("tentang", "situs", "Tentang", f"Tentang {SITE_NAME}",
@@ -268,6 +270,11 @@ SOURCES = {
         ("찾기쉬운 생활법령정보: registrasi dan laporan perubahan pekerja asing", "https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=2042&ccfNo=4&cciNo=1&cnpClsNo=1"),
         ("Gov24: laporan pindah alamat orang asing", "https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=12700000026"),
     ],
+    "bahasa-korea-kerja": [
+        ("EPS-TOPIK (HRD Korea)", "https://eps.hrdkorea.or.kr/"),
+        ("Program Integrasi Sosial KIIP (사회통합정보망)", "https://www.socinet.go.kr/"),
+        ("Aturan romanisasi bahasa Korea (국립국어원)", "https://www.korean.go.kr/"),
+    ],
     "kesehatan-gratis": [
         ("National Health Insurance Service (국민건강보험공단): pemeriksaan kesehatan", "https://www.nhis.or.kr/"),
         ("Undang-Undang Keselamatan dan Kesehatan Kerja (산업안전보건법) Pasal 130", "https://www.law.go.kr/법령/산업안전보건법"),
@@ -311,7 +318,7 @@ OUT = os.path.join(ROOT, "docs")
 
 # Ikon per halaman untuk kartu di beranda dan "halaman terkait".
 ICONS = {
-    "kalkulator-gaji": "💰", "catatan-jam-kerja": "⏱️", "gaji-kerja-korea": "💵", "visa-e-7-4": "🎓", "paspor-ditahan": "🛂", "kirim-uang": "💸", "kontrak-kerja": "📝", "kesehatan-gratis": "🩺", "tanggal-penting": "🗓️", "pesangon": "🎁", "pengembalian-pensiun": "🏦", "kalkulator-tabungan": "🐷",
+    "kalkulator-gaji": "💰", "catatan-jam-kerja": "⏱️", "gaji-kerja-korea": "💵", "visa-e-7-4": "🎓", "paspor-ditahan": "🛂", "kirim-uang": "💸", "kontrak-kerja": "📝", "kesehatan-gratis": "🩺", "bahasa-korea-kerja": "🗣️", "tanggal-penting": "🗓️", "pesangon": "🎁", "pengembalian-pensiun": "🏦", "kalkulator-tabungan": "🐷",
     "kalkulator-shift": "🌙", "upah-normal": "📈", "uang-libur-mingguan": "📅", "cuti-tahunan": "🏖️",
     "libur-nasional": "🎉", "pajak-akhir-tahun": "🧾", "tunjangan-pengangguran": "🤝", "potongan-asrama": "🏠",
     "slip-gaji": "📄", "batas-jam-kerja": "⏱️", "pajak-berhenti-kerja": "✈️", "kerja-musim-dingin": "❄️",

@@ -108,6 +108,31 @@ fieldset.opt input { min-width: 0; padding: 10px; }
 fieldset.opt label { font-size: .78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #cmp small { color: var(--muted); font-weight: 500; }
 
+/* Frasa bahasa Korea */
+.phr-tools { display: grid; gap: 12px; }
+.phr-tools .search input { box-shadow: none; background: var(--bg); }
+.chip.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+button.chip { font: inherit; font-size: .88rem; cursor: pointer; }
+.phr-opts { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.phr-opts .check { margin: 0; font-size: .9rem; color: var(--text); }
+.phr { list-style: none; padding: 0; margin: 0 0 8px; display: grid; gap: 8px; }
+.phr li { display: grid; grid-template-columns: 1fr auto; column-gap: 10px; padding: 10px 12px; margin: 0;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+.phr li[hidden], .phr-sec[hidden] { display: none; }
+.phr .ko, .practice .ko { font-size: 1.15rem; font-weight: 700; line-height: 1.35; }
+.phr .rom, .practice .rom { color: var(--accent); font-size: .85rem; }
+.phr .idn { font-size: .92rem; }
+.phr .ko, .phr .rom, .phr .idn { grid-column: 1; }
+.phr .acts { grid-column: 2; grid-row: 1 / span 3; display: flex; gap: 6px; align-items: center; }
+.say, .fav { border: 1px solid var(--border); background: var(--bg); color: var(--text); border-radius: 10px;
+  width: 40px; height: 38px; font-size: 1.05rem; cursor: pointer; padding: 0; }
+.fav { filter: grayscale(1); opacity: .55; }
+.fav.on { filter: none; opacity: 1; background: #fff6d6; border-color: #f0c94a; }
+.practice { border-top: 1px dashed var(--border); padding-top: 12px; }
+.practice-q { font-size: 1.2rem; font-weight: 700; margin: 4px 0 8px; }
+.practice-a { display: grid; gap: 2px; margin-bottom: 10px; }
+.practice .row { display: flex; flex-wrap: wrap; gap: 8px; }
+
 /* Catatan jam kerja */
 .log-save { justify-content: space-between; align-items: center; gap: 10px; }
 .log-save .hint { margin: 0; }
