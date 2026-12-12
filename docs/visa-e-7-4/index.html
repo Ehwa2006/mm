@@ -70,6 +70,18 @@
   <tr><td>Skor</td><td>Minimal 200 dari total 300 poin, termasuk poin tambahan</td></tr>
 </table>
 <p>Perhatikan syarat gaji. Gaji pokok minimum 2026 untuk 209 jam adalah ₩2.156.880 per bulan, atau ₩25.882.560 per tahun. Angka ini sedikit di bawah ₩26 juta, jadi kontrak E-7-4 harus menjanjikan gaji sedikit di atas upah minimum. Hitung gaji bersihnya dengan <a href="../kalkulator-gaji/">kalkulator gaji</a>.</p>
+<form class="card grid" onsubmit="return false">
+  <div><label for="cHourly">Upah per jam di kontrak baru (₩)</label><input id="cHourly" inputmode="numeric" data-money value="10.320"></div>
+  <div><label for="cBase">Jam dasar per bulan</label><input id="cBase" type="number" min="0" value="209"><div class="hint">40 jam/minggu = 209 jam</div></div>
+  <div><label for="cAllow">Tunjangan tetap per bulan (₩)</label><input id="cAllow" inputmode="numeric" data-money value="0"><div class="hint">Yang tertulis di kontrak dan dibayar setiap bulan</div></div>
+  <div><label for="cBonus">Bonus tetap per tahun (₩)</label><input id="cBonus" inputmode="numeric" data-money value="0"></div>
+</form>
+<div class="card result">
+  <p>Gaji tahunan di kontrak</p>
+  <p class="big" id="cAnnual">-</p>
+  <p id="cMsg"></p>
+</div>
+<p>Yang dilihat adalah gaji tahunan yang tertulis di kontrak E-7-4. Lembur yang jumlahnya tidak tetap biasanya tidak tertulis di kontrak, jadi jangan mengandalkannya untuk memenuhi syarat ini. Dengan upah minimum 2027 (₩10.700 per jam), gaji tahunan 209 jam sudah ₩26.835.600, jadi syarat ₩26 juta otomatis terpenuhi jika syarat itu tidak berubah di 2027.</p>
 <h2 id="syarat-untuk-perusahaan">Syarat untuk perusahaan</h2>
 <ul>
   <li>Perusahaan sedang mempekerjakan pekerja asing dengan visa E-9, E-10, atau H-2.</li>
@@ -104,6 +116,20 @@
 <p><strong>Di mana bisa bertanya dalam bahasa Indonesia?</strong><br>Hubungi pusat informasi imigrasi 1345 yang melayani beberapa bahasa asing, atau pusat konseling pekerja asing. Nomor lengkap ada di <a href="../nomor-penting/">daftar nomor penting</a>.</p>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
+  function salary() {
+    var r = Calc.annualContractSalary({ hourly: num(cHourly), baseHours: num(cBase), monthlyAllowance: num(cAllow), annualBonus: num(cBonus) });
+    cAnnual.textContent = won(r.annual);
+    cMsg.innerHTML = '';
+    var span = document.createElement('span');
+    if (r.meets) { span.textContent = '✅ Memenuhi syarat gaji minimal ₩26.000.000 per tahun.'; }
+    else {
+      span.className = 'warn';
+      span.textContent = 'Kurang ' + won(r.shortfall) + ' dari ₩26.000.000.' + (r.neededHourly ? ' Upah per jam minimal ' + won(r.neededHourly) + ' dengan tunjangan dan bonus yang sama.' : '');
+    }
+    cMsg.appendChild(span);
+  }
+  [cHourly, cBase, cAllow, cBonus].forEach(function (el) { el.addEventListener('input', salary); });
+  salary();
   var boxes = Array.prototype.slice.call(document.querySelectorAll('main .card .check input'));
   function run() {
     var n = boxes.filter(function (b) { return b.checked; }).length;
@@ -131,7 +157,7 @@ document.addEventListener('DOMContentLoaded', function () {
   <p>Hasil perhitungan adalah perkiraan dan bisa berbeda dari slip gaji atau pembayaran resmi. Situs ini bukan situs resmi pemerintah Korea atau Indonesia. Berdasarkan aturan Korea tahun 2026.</p>
   <p>&copy; 2026 Hitung Gaji Korea</p>
 </footer>
-<script src="../assets/calc.js?v=99a7a387"></script>
+<script src="../assets/calc.js?v=2dd1f9b4"></script>
 <script src="../assets/ui.js?v=d1f705ff"></script>
 </body>
 </html>

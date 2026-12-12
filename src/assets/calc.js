@@ -542,7 +542,19 @@
     return Math.ceil(Math.max(0, +opts.target || 0) / rate) + Math.max(0, +opts.fee || 0);
   }
 
-  var api = { RATES: RATES, workDay: workDay, remittance: remittance, remittanceNeeded: remittanceNeeded, monthLog: monthLog, epsKeyDates: epsKeyDates, addMonths: addMonths, unemployment: unemployment, sicknessBenefit: sicknessBenefit, yearEndDependents: yearEndDependents, publicHolidayPay: publicHolidayPay, shiftPay: shiftPay, weeklyLimit: weeklyLimit, maternityLeave: maternityLeave, ordinaryHourly: ordinaryHourly, dormDeductionLimit: dormDeductionLimit, savings: savings, deductions: deductions, monthlyPay: monthlyPay,
+  /* Gaji tahunan di kontrak (mis. syarat E-7-4 ₩26 juta): gaji pokok + tunjangan tetap + bonus tetap. */
+  function annualContractSalary(opts) {
+    var hourly = Math.max(0, +opts.hourly || 0);
+    var base = Math.max(0, opts.baseHours == null ? RATES.monthlyHours : +opts.baseHours);
+    var allowance = Math.max(0, +opts.monthlyAllowance || 0);
+    var bonus = Math.max(0, +opts.annualBonus || 0);
+    var target = Math.max(0, opts.target == null ? 26000000 : +opts.target);
+    var annual = Math.round(hourly * base * 12 + allowance * 12 + bonus);
+    var neededHourly = base > 0 ? Math.max(0, Math.ceil((target - allowance * 12 - bonus) / (base * 12))) : null;
+    return { annual: annual, meets: annual >= target, shortfall: Math.max(0, target - annual), neededHourly: neededHourly };
+  }
+
+  var api = { RATES: RATES, workDay: workDay, annualContractSalary: annualContractSalary, remittance: remittance, remittanceNeeded: remittanceNeeded, monthLog: monthLog, epsKeyDates: epsKeyDates, addMonths: addMonths, unemployment: unemployment, sicknessBenefit: sicknessBenefit, yearEndDependents: yearEndDependents, publicHolidayPay: publicHolidayPay, shiftPay: shiftPay, weeklyLimit: weeklyLimit, maternityLeave: maternityLeave, ordinaryHourly: ordinaryHourly, dormDeductionLimit: dormDeductionLimit, savings: savings, deductions: deductions, monthlyPay: monthlyPay,
     severance: severance, pensionRefund: pensionRefund,
     weeklyHolidayPay: weeklyHolidayPay, annualLeave: annualLeave };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

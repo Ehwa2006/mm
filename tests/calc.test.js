@@ -293,3 +293,16 @@ test('remittance: biaya dipotong, kurs, biaya tersembunyi dibanding kurs tengah'
   assert.ok(C.remittance({ amount: need, fee: 5000, rate: 11.9 }).received >= 10000000);
   assert.strictEqual(C.remittanceNeeded({ target: 1, rate: 0 }), null);
 });
+
+test('annualContractSalary: syarat gaji tahunan E-7-4', () => {
+  const r26 = C.annualContractSalary({ hourly: 10320 });
+  assert.strictEqual(r26.annual, 10320 * 209 * 12);                 // 25.882.560
+  assert.strictEqual(r26.meets, false);
+  assert.strictEqual(r26.shortfall, 26000000 - 25882560);
+  assert.strictEqual(r26.neededHourly, Math.ceil(26000000 / (209 * 12)));   // 10.367
+  const r27 = C.annualContractSalary({ hourly: 10700 });
+  assert.strictEqual(r27.annual, 26835600);
+  assert.strictEqual(r27.meets, true);
+  const withAllowance = C.annualContractSalary({ hourly: 10320, monthlyAllowance: 20000 });
+  assert.strictEqual(withAllowance.meets, true);                    // 25.882.560 + 240.000
+});
