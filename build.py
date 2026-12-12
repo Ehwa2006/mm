@@ -254,6 +254,7 @@ SOURCES = {
     ],
     "asuransi-kesehatan": [
         ("National Health Insurance Service (국민건강보험공단)", "https://www.nhis.or.kr/"),
+        ("Peraturan Pelaksanaan UU Asuransi Kesehatan Nasional (국민건강보험법 시행령) Lampiran 2: bagian biaya pasien", "https://www.law.go.kr/법령/국민건강보험법시행령"),
     ],
     "asuransi-khusus-eps": [
         ("찾기쉬운 생활법령정보: asuransi khusus pekerja asing", "https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=2042&ccfNo=3&cciNo=1&cnpClsNo=3"),
