@@ -73,6 +73,8 @@ PAGES = [
      "Apa yang bisa dilakukan pekerja asing di Korea saat sakit bukan karena kerja: cuti tahunan, aturan perusahaan, dan tunjangan sakit percontohan ₩49.540 per hari."),
     ("hamil-melahirkan", "panduan", "Hamil & Melahirkan", "Cuti Melahirkan di Korea untuk Pekerja Asing: 90 Hari, Cuti Suami 20 Hari (출산휴가)",
      "Hak pekerja E-9 saat hamil dan melahirkan di Korea: cuti 90 hari, 60 hari wajib dibayar, larangan PHK, dan cuti 20 hari untuk suami. Kalkulator tanggal cuti."),
+    ("gaji-kerja-korea", "panduan", "Gaji Kerja di Korea", "Gaji Kerja di Korea 2026 untuk Pekerja EPS: Rincian Gaji Bersih per Skenario",
+     "Berapa gaji bersih TKI di Korea 2026? Tujuh skenario: tanpa lembur, lembur 40–60 jam, shift malam, pertanian, dan usaha kecil, dalam Won dan Rupiah."),
     ("upah-minimum", "panduan", "Upah Minimum", "Upah Minimum Korea 2026 (₩10.320) dan 2027 (₩10.700): Tabel 2020–2027",
      "Upah minimum Korea 2026 adalah ₩10.320 per jam (₩2.156.880 per bulan) dan naik menjadi ₩10.700 mulai 2027. Tabel 2020–2027 dan konversi ke Rupiah."),
     ("pindah-kerja", "panduan", "Pindah Kerja", "Aturan Pindah Tempat Kerja E-9 di Korea (사업장 변경) 2026",
@@ -167,6 +169,11 @@ SOURCES = {
     "potongan-asrama": [
         ("Kementerian Ketenagakerjaan: pedoman potongan asrama dan makan", "https://www.moel.go.kr/info/etc/dataroom/view.do?bbs_seq=20200200797"),
         ("HRD Korea: panduan potongan biaya asrama", "https://hrdc.hrdkorea.or.kr/hrdc/185230"),
+    ],
+    "gaji-kerja-korea": [
+        ("Komisi Upah Minimum Korea (최저임금위원회)", "https://www.minimumwage.go.kr/"),
+        ("National Pension Service (국민연금공단)", "https://www.nps.or.kr/"),
+        ("Undang-Undang Standar Ketenagakerjaan (근로기준법) Pasal 6 dan 56", "https://www.law.go.kr/법령/근로기준법"),
     ],
     "catatan-jam-kerja": [
         ("Undang-Undang Standar Ketenagakerjaan (근로기준법) Pasal 50, 53, 54, 56", "https://www.law.go.kr/법령/근로기준법"),
@@ -269,7 +276,7 @@ OUT = os.path.join(ROOT, "docs")
 
 # Ikon per halaman untuk kartu di beranda dan "halaman terkait".
 ICONS = {
-    "kalkulator-gaji": "💰", "catatan-jam-kerja": "⏱️", "tanggal-penting": "🗓️", "pesangon": "🎁", "pengembalian-pensiun": "🏦", "kalkulator-tabungan": "🐷",
+    "kalkulator-gaji": "💰", "catatan-jam-kerja": "⏱️", "gaji-kerja-korea": "💵", "tanggal-penting": "🗓️", "pesangon": "🎁", "pengembalian-pensiun": "🏦", "kalkulator-tabungan": "🐷",
     "kalkulator-shift": "🌙", "upah-normal": "📈", "uang-libur-mingguan": "📅", "cuti-tahunan": "🏖️",
     "libur-nasional": "🎉", "pajak-akhir-tahun": "🧾", "tunjangan-pengangguran": "🤝", "potongan-asrama": "🏠",
     "slip-gaji": "📄", "batas-jam-kerja": "⏱️", "pajak-berhenti-kerja": "✈️", "kerja-musim-dingin": "❄️",

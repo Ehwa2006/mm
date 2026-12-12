@@ -95,6 +95,11 @@ td:first-child { padding-right: 12px; }
 .timeline tr.past { opacity: .5; }
 #msg:not(:empty) .warn, p .warn { display: inline-block; background: var(--warn-soft); padding: 6px 10px; border-radius: 8px; }
 
+.compare td { font-size: .88rem; }
+.compare td:not(:first-child) { text-align: right; white-space: nowrap; padding-left: 8px; }
+.compare tr:first-child td { white-space: normal; vertical-align: bottom; }
+@media (max-width: 420px) { .compare td { font-size: .78rem; } }
+
 /* Catatan jam kerja */
 .log-save { justify-content: space-between; align-items: center; gap: 10px; }
 .log-save .hint { margin: 0; }
