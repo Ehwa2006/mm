@@ -337,6 +337,8 @@ SOURCES = {
     "sim-korea": [
         ("Korea Road Traffic Authority: menukar SIM luar negeri", "https://www.safedriving.or.kr/guide/larGuide031.do?menuCode=MN-PO-1213"),
         ("Kementerian Luar Negeri Korea: panduan penukaran SIM asing", "https://overseas.mofa.go.kr/do-ko/brd/m_5869/view.do?seq=991987"),
+        ("찾기쉬운 생활법령정보: menukar SIM asing ke SIM Korea (syarat 90 hari)", "https://www.easylaw.go.kr/CSA/template/hwp/csm/47/3-1-3-17/parsed/content.view.html"),
+        ("Kementerian Luar Negeri Korea: daftar negara pengakuan SIM", "https://www.0404.go.kr/"),
     ],
     "nomor-penting": [
         ("Imigrasi Korea: Pusat Informasi Orang Asing 1345", "https://www.immigration.go.kr/immigration/1530/subview.do"),
