@@ -106,6 +106,8 @@ PAGES = [
      "Checklist interaktif untuk pekerja EPS sebelum pulang ke Indonesia: pesangon, pengembalian pensiun, asuransi kepulangan, pajak, rekening, ponsel, dan ARC."),
     ("pekerja-setia", "panduan", "Pekerja Setia", "Program Pekerja Setia E-9: Kembali ke Korea Setelah 1 Bulan (성실근로자 재입국)",
      "Syarat dan langkah program pekerja setia (성실근로자) untuk kembali bekerja di Korea tanpa EPS-TOPIK, total sampai 9 tahun 8 bulan."),
+    ("kembali-ke-korea", "panduan", "Kembali ke Korea", "Kembali Bekerja di Korea Setelah Pulang: Pekerja Setia, Ujian Khusus, atau EPS-TOPIK",
+     "Kapan paling cepat bisa bekerja lagi di Korea setelah pulang? Hitung tanggalnya: 1 bulan lewat pekerja setia, 6 bulan lewat ujian khusus atau EPS-TOPIK."),
     ("alur-eps", "panduan", "Alur EPS", "Alur Kerja ke Korea Lewat EPS: EPS-TOPIK Sampai Mulai Bekerja",
      "Tahapan program EPS G to G ke Korea: ujian EPS-TOPIK, tes keterampilan, job roster, kontrak, visa, pendidikan, dan hal yang perlu diurus setelah tiba."),
     ("kartu-arc", "panduan", "Kartu ARC", "Kartu Registrasi Orang Asing Korea (ARC): Registrasi, Pindah Alamat, Kartu Hilang",
@@ -302,6 +304,11 @@ SOURCES = {
         ("Undang-Undang Keselamatan dan Kesehatan Kerja (산업안전보건법) Pasal 130", "https://www.law.go.kr/법령/산업안전보건법"),
         ("Pemerintah Kota Seoul: bantuan biaya berobat pekerja asing (외국인근로자 등 의료지원사업)", "https://news.seoul.go.kr/welfare/archives/255894"),
     ],
+    "kembali-ke-korea": [
+        ("Undang-Undang Ketenagakerjaan Asing (외국인고용법) Pasal 18-3 dan 18-4", "https://www.law.go.kr/법령/외국인근로자의고용등에관한법률"),
+        ("찾기쉬운 생활법령정보: pembatasan kerja kembali 6 bulan", "https://www.easylaw.go.kr/CSA/template/hwp/csm/2042/3-2-3-3/parsed/content.view.html"),
+        ("HRD Korea: EPS-TOPIK", "https://epstopik.hrdkorea.or.kr/"),
+    ],
     "asrama-pekerja": [
         ("Undang-Undang Standar Ketenagakerjaan (근로기준법) Pasal 98–100: asrama", "https://www.law.go.kr/법령/근로기준법"),
         ("Peraturan Pelaksanaan 근로기준법: standar asrama", "https://www.law.go.kr/법령/근로기준법시행령"),
@@ -351,7 +358,7 @@ OUT = os.path.join(ROOT, "docs")
 
 # Ikon per halaman untuk kartu di beranda dan "halaman terkait".
 ICONS = {
-    "kalkulator-gaji": "💰", "catatan-jam-kerja": "⏱️", "gaji-kerja-korea": "💵", "visa-e-7-4": "🎓", "paspor-ditahan": "🛂", "kirim-uang": "💸", "kontrak-kerja": "📝", "cek-slip-gaji": "🔍", "asrama-pekerja": "🏠", "kesehatan-gratis": "🩺", "bahasa-korea-kerja": "🗣️", "tanggal-penting": "🗓️", "pesangon": "🎁", "pengembalian-pensiun": "🏦", "kalkulator-tabungan": "🐷",
+    "kalkulator-gaji": "💰", "catatan-jam-kerja": "⏱️", "gaji-kerja-korea": "💵", "visa-e-7-4": "🎓", "paspor-ditahan": "🛂", "kirim-uang": "💸", "kontrak-kerja": "📝", "cek-slip-gaji": "🔍", "asrama-pekerja": "🏠", "kembali-ke-korea": "✈️", "kesehatan-gratis": "🩺", "bahasa-korea-kerja": "🗣️", "tanggal-penting": "🗓️", "pesangon": "🎁", "pengembalian-pensiun": "🏦", "kalkulator-tabungan": "🐷",
     "kalkulator-shift": "🌙", "upah-normal": "📈", "uang-libur-mingguan": "📅", "cuti-tahunan": "🏖️",
     "libur-nasional": "🎉", "pajak-akhir-tahun": "🧾", "tunjangan-pengangguran": "🤝", "potongan-asrama": "🏠",
     "slip-gaji": "📄", "batas-jam-kerja": "⏱️", "pajak-berhenti-kerja": "✈️", "kerja-musim-dingin": "❄️",

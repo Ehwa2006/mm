@@ -442,6 +442,8 @@
     if (opts.departureDate) {
       var dep = parseDate(opts.departureDate);
       push('kembali-paling-cepat', addMonths(dep, 1), 'Paling cepat masuk kembali lewat program pekerja setia (1 bulan setelah keluar)', 'info');
+      // 외국인고용법 Pasal 18-3: setelah keluar, tidak bisa bekerja lagi lewat EPS sebelum 6 bulan (kecuali pekerja setia).
+      push('kembali-6-bulan', addMonths(dep, 6), 'Paling cepat bekerja lagi lewat jalur biasa (ujian khusus atau EPS-TOPIK), 6 bulan setelah keluar', 'info');
       push('klaim-pensiun', addDays(addMonths(dep, 60), -1), 'Batas klaim pengembalian pensiun (반환일시금), 5 tahun sejak keluar Korea', 'pekerja');
     }
     out.sort(function (x, y) { return x.date < y.date ? -1 : x.date > y.date ? 1 : 0; });

@@ -351,3 +351,11 @@ test('tanggal penting EPS: batas 3 bulan izin kerja di tempat baru', () => {
   // Akhir bulan: 30 Nov + 3 bulan = 28 Feb (bukan 2 Maret), dikurangi 1 hari
   assert.strictEqual(C.epsKeyDates({ jobChangeAppliedDate: '2026-11-30' }).find(x => x.key === 'izin-tempat-baru').date, '2027-02-27');
 });
+
+test('tanggal penting EPS: aturan 6 bulan sebelum bekerja lagi', () => {
+  const r = C.epsKeyDates({ departureDate: '2029-01-10' });
+  assert.strictEqual(r.find(x => x.key === 'kembali-paling-cepat').date, '2029-02-10');
+  assert.strictEqual(r.find(x => x.key === 'kembali-6-bulan').date, '2029-07-10');
+  // 31 Agustus + 6 bulan = 28/29 Februari
+  assert.strictEqual(C.epsKeyDates({ departureDate: '2027-08-31' }).find(x => x.key === 'kembali-6-bulan').date, '2028-02-29');
+});
