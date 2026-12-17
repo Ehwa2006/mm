@@ -1,0 +1,72 @@
+<h1>Kirim Barang dari Korea ke Indonesia: Batas Bebas Bea untuk PMI (USD 500, 3 Kali Setahun)</h1>
+<p class="lead">Pekerja migran Indonesia (PMI) mendapat keringanan saat mengirim barang ke keluarga: kiriman bernilai sampai USD 500 bebas bea masuk dan pajak impor, maksimal 3 kali setahun bagi yang terdaftar. Masukkan nilai barang dalam Won untuk mengecek apakah kiriman Anda masih di bawah batas.</p>
+<form class="card grid" onsubmit="return false">
+  <div><label for="kVal">Nilai barang (₩)</label><input id="kVal" inputmode="numeric" data-money value="700.000"><div class="hint">Harga barang, tanpa ongkos kirim</div></div>
+  <div><label for="kRate">Kurs: 1 USD = berapa Won</label><input id="kRate" inputmode="numeric" data-money value="1.450"><div class="hint">Contoh. Cek kurs hari ini</div></div>
+  <div><label for="kUsed">Kiriman PMI yang sudah dipakai tahun ini</label><input id="kUsed" type="number" min="0" max="10" value="0"></div>
+  <div class="check"><input id="kReg" type="checkbox" checked><label for="kReg">Saya terdaftar sebagai PMI di KP2MI (dulu BP2MI)</label></div>
+</form>
+<div class="card result">
+  <p>Nilai kiriman dalam USD</p>
+  <p class="big" id="kUsd">-</p>
+  <p id="kMsg"></p>
+  <table>
+    <tr><td>Batas bebas bea per kiriman</td><td id="kLimit"></td></tr>
+    <tr><td>Sisa kiriman bebas bea tahun ini</td><td id="kLeft"></td></tr>
+    <tr><td>Bagian di atas batas</td><td id="kExcess"></td></tr>
+    <tr><td>Bea masuk 7,5% atas kelebihan</td><td id="kDuty"></td></tr>
+  </table>
+  <p class="hint">Atas kelebihan nilai juga dipungut pajak impor (PPN dan PPh) yang tidak dihitung di sini. Nilai pabean dan kurs yang dipakai Bea Cukai bisa sedikit berbeda.</p>
+</div>
+<div class="ad-slot"></div>
+<h2>Aturannya: PMK 141/2023</h2>
+<p>Sejak Desember 2023, Peraturan Menteri Keuangan Nomor 141 Tahun 2023 mengatur barang milik pekerja migran Indonesia, termasuk barang kiriman dari luar negeri. Ringkasannya:</p>
+<table class="card">
+  <tr><td><strong>Hal</strong></td><td><strong>Ketentuan</strong></td></tr>
+  <tr><td>Nilai bebas bea</td><td>Sampai FOB USD 500 per kiriman: bebas bea masuk, PPN, dan PPh impor</td></tr>
+  <tr><td>Jumlah kiriman</td><td>Maksimal 3 kali setahun untuk PMI yang terdaftar di KP2MI/BP2MI, 1 kali setahun untuk yang tidak terdaftar</td></tr>
+  <tr><td>Nilai di atas USD 500</td><td>Kelebihannya dikenai bea masuk 7,5% ditambah pajak impor</td></tr>
+  <tr><td>Setelah kuota habis</td><td>Berlaku aturan barang kiriman biasa yang jauh lebih ketat</td></tr>
+</table>
+<p>FOB berarti harga barang itu sendiri, tanpa ongkos kirim dan asuransi pengiriman. Simpan bukti harga seperti struk belanja, karena Bea Cukai bisa meminta bukti nilai barang.</p>
+<h2>Contoh perhitungan</h2>
+<p>Dengan kurs contoh ₩1.450 per USD, batas USD 500 setara ₩725.000. Kiriman barang senilai ₩700.000 sama dengan sekitar USD 482,76, jadi masih bebas bea. Kiriman senilai ₩1.015.000 sama dengan USD 700: kelebihannya USD 200, dan bea masuknya 7,5% × USD 200 = USD 15, ditambah pajak impor atas kelebihan itu. Jika memungkinkan, lebih hemat membagi barang menjadi beberapa kiriman di bawah batas, selama masih ada kuota kiriman tahun itu.</p>
+<h2>Cara mengirim dari Korea</h2>
+<ul>
+  <li><strong>Kantor pos Korea (우체국)</strong>: melayani EMS dan paket internasional. Bawa paspor atau ARC, dan isi formulir isi barang dengan jujur.</li>
+  <li><strong>Jasa kargo</strong>: banyak dipakai pekerja Indonesia karena lebih murah untuk barang berat. Pilih perusahaan yang jelas alamat dan izinnya, minta nomor resi, dan jangan menitipkan barang orang lain atas nama Anda.</li>
+  <li><strong>Data harus cocok</strong>: nama pengirim harus sesuai paspor dan data PMI Anda supaya fasilitas bebas bea bisa diberikan. Tanyakan ke jasa pengiriman bagaimana mereka mendaftarkan kiriman sebagai barang kiriman PMI.</li>
+  <li><strong>Barang terbatas</strong>: baterai lithium, cairan mudah terbakar, obat, makanan tertentu, dan ponsel punya aturan tambahan di Korea, maskapai, atau Indonesia. Tanyakan sebelum mengemas.</li>
+</ul>
+<p>Uang lebih baik dikirim lewat layanan transfer resmi, bukan diselipkan di paket. Bandingkan biayanya di <a href="{{prefix}}kirim-uang/">kalkulator kirim uang</a>, dan rencanakan barang bawaan pulang di <a href="{{prefix}}persiapan-pulang/">persiapan pulang</a>.</p>
+<h2>Kesalahan yang sering terjadi</h2>
+<ul>
+  <li><strong>Menulis nilai barang lebih rendah dari harga sebenarnya.</strong> Jika ketahuan, barang bisa ditahan dan dikenai denda. Tulis nilai yang benar dan simpan struk.</li>
+  <li><strong>Belum terdaftar sebagai PMI.</strong> Tanpa pendaftaran, kuota bebas bea hanya 1 kali setahun. Pekerja EPS yang berangkat lewat jalur G to G biasanya sudah terdaftar; cek datanya jika ragu.</li>
+  <li><strong>Menggabungkan barang titipan teman.</strong> Kuota dan batas nilai melekat pada nama Anda. Barang orang lain bisa menghabiskan kuota Anda.</li>
+  <li><strong>Memakai jasa kargo tanpa resi resmi.</strong> Jika barang hilang, Anda tidak punya bukti apa pun.</li>
+</ul>
+<h2>Pertanyaan umum</h2>
+<p><strong>Apakah batas USD 500 dihitung dengan ongkos kirim?</strong><br>Tidak. Yang dihitung adalah nilai barang (FOB). Ongkos kirim tidak menambah nilai bebas bea, tetapi tetap Anda bayar ke jasa pengiriman.</p>
+<p><strong>Kuota 3 kali dihitung per tahun apa?</strong><br>Kuota dihitung per tahun dan melekat pada data PMI pengirim. Catat sendiri tanggal setiap kiriman, dan tanyakan ke jasa pengiriman atau Bea Cukai jika tidak yakin sisa kuota Anda.</p>
+<p><strong>Apakah barang bawaan saat pulang juga punya keringanan?</strong><br>Ya, PMK 141/2023 juga mengatur barang bawaan dan barang pindahan PMI dengan ketentuan tersendiri. Tanyakan ke Bea Cukai bandara sebelum membawa barang bernilai besar.</p>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function usd(x) { return 'USD ' + x.toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function run() {
+    var r = Calc.pmiShipment({ valueKrw: num($('kVal')), krwPerUsd: num($('kRate')), registered: $('kReg').checked, usedThisYear: num($('kUsed')) });
+    $('kUsd').textContent = usd(r.usd);
+    $('kLimit').textContent = 'USD 500 (± ' + won(r.limitKrw) + ')';
+    $('kLeft').textContent = r.remaining + ' dari ' + r.maxPerYear + ' kali';
+    $('kExcess').textContent = usd(r.excessUsd);
+    $('kDuty').textContent = usd(r.dutyUsd);
+    $('kMsg').textContent = !r.quotaLeft
+      ? '⚠️ Kuota kiriman bebas bea tahun ini sudah habis. Kiriman berikutnya mengikuti aturan barang kiriman biasa.'
+      : r.withinLimit ? '✅ Masih di bawah batas USD 500. Kiriman ini bisa bebas bea masuk dan pajak impor.'
+      : '⚠️ Melebihi batas. Kelebihan ' + usd(r.excessUsd) + ' dikenai bea masuk dan pajak impor.';
+  }
+  document.querySelectorAll('main form input').forEach(function (el) { el.addEventListener('input', run); el.addEventListener('change', run); });
+  run();
+});
+</script>

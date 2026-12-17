@@ -604,7 +604,25 @@
     };
   }
 
-  var api = { RATES: RATES, workDay: workDay, payslipCheck: payslipCheck, monthsToTarget: monthsToTarget, annualContractSalary: annualContractSalary, remittance: remittance, remittanceNeeded: remittanceNeeded, monthLog: monthLog, epsKeyDates: epsKeyDates, addMonths: addMonths, unemployment: unemployment, sicknessBenefit: sicknessBenefit, yearEndDependents: yearEndDependents, publicHolidayPay: publicHolidayPay, shiftPay: shiftPay, weeklyLimit: weeklyLimit, maternityLeave: maternityLeave, ordinaryHourly: ordinaryHourly, dormDeductionLimit: dormDeductionLimit, savings: savings, deductions: deductions, monthlyPay: monthlyPay,
+  /* Barang kiriman PMI ke Indonesia (PMK 141/2023): bebas bea masuk dan pajak impor sampai FOB USD 500 per kiriman,
+     3 kali setahun untuk PMI terdaftar di KP2MI/BP2MI (1 kali jika tidak terdaftar). Kelebihannya dikenai bea masuk 7,5%
+     ditambah pajak impor (tidak dihitung di sini). */
+  function pmiShipment(opts) {
+    var r2 = function (x) { return Math.round(x * 100) / 100; };
+    var krw = Math.max(0, +opts.valueKrw || 0);
+    var rate = Math.max(0, +opts.krwPerUsd || 0);
+    var usd = rate ? krw / rate : 0;
+    var maxPerYear = opts.registered ? 3 : 1;
+    var used = Math.max(0, Math.floor(+opts.usedThisYear || 0));
+    var excess = Math.max(0, usd - 500);
+    return {
+      usd: r2(usd), withinLimit: usd <= 500, excessUsd: r2(excess), dutyUsd: r2(excess * 0.075),
+      maxPerYear: maxPerYear, remaining: Math.max(0, maxPerYear - used), quotaLeft: used < maxPerYear,
+      limitKrw: Math.round(500 * rate)
+    };
+  }
+
+  var api = { RATES: RATES, workDay: workDay, pmiShipment: pmiShipment, payslipCheck: payslipCheck, monthsToTarget: monthsToTarget, annualContractSalary: annualContractSalary, remittance: remittance, remittanceNeeded: remittanceNeeded, monthLog: monthLog, epsKeyDates: epsKeyDates, addMonths: addMonths, unemployment: unemployment, sicknessBenefit: sicknessBenefit, yearEndDependents: yearEndDependents, publicHolidayPay: publicHolidayPay, shiftPay: shiftPay, weeklyLimit: weeklyLimit, maternityLeave: maternityLeave, ordinaryHourly: ordinaryHourly, dormDeductionLimit: dormDeductionLimit, savings: savings, deductions: deductions, monthlyPay: monthlyPay,
     severance: severance, pensionRefund: pensionRefund,
     weeklyHolidayPay: weeklyHolidayPay, annualLeave: annualLeave };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

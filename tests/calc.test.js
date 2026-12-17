@@ -359,3 +359,19 @@ test('tanggal penting EPS: aturan 6 bulan sebelum bekerja lagi', () => {
   // 31 Agustus + 6 bulan = 28/29 Februari
   assert.strictEqual(C.epsKeyDates({ departureDate: '2027-08-31' }).find(x => x.key === 'kembali-6-bulan').date, '2028-02-29');
 });
+
+test('pmiShipment: batas bebas bea USD 500 dan kuota per tahun', () => {
+  const ok = C.pmiShipment({ valueKrw: 700000, krwPerUsd: 1450, registered: true, usedThisYear: 1 });
+  assert.strictEqual(ok.usd, 482.76);
+  assert.strictEqual(ok.withinLimit, true);
+  assert.strictEqual(ok.remaining, 2);
+  assert.strictEqual(ok.limitKrw, 725000);
+  const over = C.pmiShipment({ valueKrw: 1015000, krwPerUsd: 1450, registered: true });
+  assert.strictEqual(over.usd, 700);
+  assert.strictEqual(over.excessUsd, 200);
+  assert.strictEqual(over.dutyUsd, 15);
+  const unreg = C.pmiShipment({ valueKrw: 100000, krwPerUsd: 1450, registered: false, usedThisYear: 1 });
+  assert.strictEqual(unreg.maxPerYear, 1);
+  assert.strictEqual(unreg.quotaLeft, false);
+  assert.strictEqual(C.pmiShipment({ valueKrw: 100000, krwPerUsd: 0 }).usd, 0);
+});

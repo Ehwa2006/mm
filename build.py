@@ -42,6 +42,8 @@ PAGES = [
      "Catat jam masuk dan pulang setiap hari. Lembur, kerja malam, dan kerja hari libur dihitung otomatis per bulan untuk dicocokkan dengan slip gaji."),
     ("kirim-uang", "kalkulator", "Kirim Uang", "Kalkulator Kirim Uang dari Korea ke Indonesia: Bandingkan Kurs dan Biaya",
      "Bandingkan kurs dan biaya beberapa aplikasi kiriman uang atau bank. Lihat Rupiah yang benar-benar diterima keluarga dan biaya tersembunyi di kurs."),
+    ("kirim-barang", "kalkulator", "Kirim Barang", "Kirim Barang dari Korea ke Indonesia: Batas Bebas Bea untuk PMI (USD 500, 3 Kali Setahun)",
+     "Cek apakah kiriman barang ke Indonesia masih bebas bea: batas FOB USD 500 per kiriman, 3 kali setahun untuk PMI terdaftar, dan bea atas kelebihannya."),
     ("tanggal-penting", "kalkulator", "Tanggal Penting", "Kalkulator Tanggal Penting Pekerja EPS: ARC, Asuransi, Perpanjangan, Pensiun",
      "Hitung semua batas waktu pekerja E-9 dari tanggal tiba dan kontrak: ARC 90 hari, asuransi, perpanjangan kerja, 4 tahun 10 bulan, klaim pensiun. Simpan ke kalender."),
     ("kalkulator-tabungan", "kalkulator", "Tabungan", "Kalkulator Tabungan Kerja di Korea: Berapa Uang yang Dibawa Pulang?",
@@ -304,6 +306,11 @@ SOURCES = {
         ("Undang-Undang Keselamatan dan Kesehatan Kerja (산업안전보건법) Pasal 130", "https://www.law.go.kr/법령/산업안전보건법"),
         ("Pemerintah Kota Seoul: bantuan biaya berobat pekerja asing (외국인근로자 등 의료지원사업)", "https://news.seoul.go.kr/welfare/archives/255894"),
     ],
+    "kirim-barang": [
+        ("Peraturan Menteri Keuangan Nomor 141 Tahun 2023 (JDIH Kemenkeu)", "https://jdih.kemenkeu.go.id/download/2ad57359-063b-4014-b932-e94a29d39486/2023pmkeuangan141.pdf"),
+        ("Pajak.go.id: kemudahan impor barang milik PMI", "https://www.pajak.go.id/id/artikel/kemudahan-impor-barang-milik-pmi-wujud-apresiasi-pemerintah"),
+        ("Korea Post (우체국): pengiriman internasional", "https://www.epost.go.kr/"),
+    ],
     "kembali-ke-korea": [
         ("Undang-Undang Ketenagakerjaan Asing (외국인고용법) Pasal 18-3 dan 18-4", "https://www.law.go.kr/법령/외국인근로자의고용등에관한법률"),
         ("찾기쉬운 생활법령정보: pembatasan kerja kembali 6 bulan", "https://www.easylaw.go.kr/CSA/template/hwp/csm/2042/3-2-3-3/parsed/content.view.html"),
@@ -358,7 +365,7 @@ OUT = os.path.join(ROOT, "docs")
 
 # Ikon per halaman untuk kartu di beranda dan "halaman terkait".
 ICONS = {
-    "kalkulator-gaji": "💰", "catatan-jam-kerja": "⏱️", "gaji-kerja-korea": "💵", "visa-e-7-4": "🎓", "paspor-ditahan": "🛂", "kirim-uang": "💸", "kontrak-kerja": "📝", "cek-slip-gaji": "🔍", "asrama-pekerja": "🏠", "kembali-ke-korea": "✈️", "kesehatan-gratis": "🩺", "bahasa-korea-kerja": "🗣️", "tanggal-penting": "🗓️", "pesangon": "🎁", "pengembalian-pensiun": "🏦", "kalkulator-tabungan": "🐷",
+    "kalkulator-gaji": "💰", "catatan-jam-kerja": "⏱️", "gaji-kerja-korea": "💵", "visa-e-7-4": "🎓", "paspor-ditahan": "🛂", "kirim-uang": "💸", "kontrak-kerja": "📝", "cek-slip-gaji": "🔍", "asrama-pekerja": "🏠", "kembali-ke-korea": "✈️", "kirim-barang": "📦", "kesehatan-gratis": "🩺", "bahasa-korea-kerja": "🗣️", "tanggal-penting": "🗓️", "pesangon": "🎁", "pengembalian-pensiun": "🏦", "kalkulator-tabungan": "🐷",
     "kalkulator-shift": "🌙", "upah-normal": "📈", "uang-libur-mingguan": "📅", "cuti-tahunan": "🏖️",
     "libur-nasional": "🎉", "pajak-akhir-tahun": "🧾", "tunjangan-pengangguran": "🤝", "potongan-asrama": "🏠",
     "slip-gaji": "📄", "batas-jam-kerja": "⏱️", "pajak-berhenti-kerja": "✈️", "kerja-musim-dingin": "❄️",
