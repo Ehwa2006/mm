@@ -104,6 +104,8 @@ PAGES = [
      "Pemeriksaan kesehatan tahunan gratis dari NHIS, pemeriksaan khusus kerja malam, bantuan biaya rawat inap bagi yang tanpa asuransi, dan klinik gratis."),
     ("asuransi-khusus-eps", "panduan", "4 Asuransi EPS", "4 Asuransi Khusus Pekerja EPS di Korea (외국인 전용보험)",
      "Asuransi kepulangan, jaminan upah, biaya pulang, dan kecelakaan untuk pekerja E-9: siapa yang bayar, batas waktu daftar, dan cara klaim saat pulang."),
+    ("bpjs-pmi", "panduan", "BPJS untuk PMI", "BPJS Ketenagakerjaan untuk Pekerja Migran di Korea: Iuran, Manfaat, dan Cara Klaim",
+     "BPJS Ketenagakerjaan untuk PMI di Korea: iuran JKK dan JKM Rp370.000 per 24 bulan, manfaat aturan 2023, hubungan dengan asuransi Korea, dan cara klaim."),
     ("persiapan-pulang", "panduan", "Checklist Pulang", "Checklist Sebelum Pulang dari Korea: Pesangon, Pensiun, Asuransi, Pajak, ARC",
      "Checklist interaktif untuk pekerja EPS sebelum pulang ke Indonesia: pesangon, pengembalian pensiun, asuransi kepulangan, pajak, rekening, ponsel, dan ARC."),
     ("pekerja-setia", "panduan", "Pekerja Setia", "Program Pekerja Setia E-9: Kembali ke Korea Setelah 1 Bulan (성실근로자 재입국)",
@@ -307,6 +309,12 @@ SOURCES = {
         ("Undang-Undang Keselamatan dan Kesehatan Kerja (산업안전보건법) Pasal 130", "https://www.law.go.kr/법령/산업안전보건법"),
         ("Pemerintah Kota Seoul: bantuan biaya berobat pekerja asing (외국인근로자 등 의료지원사업)", "https://news.seoul.go.kr/welfare/archives/255894"),
     ],
+    "bpjs-pmi": [
+        ("BPJS Ketenagakerjaan: Pekerja Migran Indonesia", "https://www.bpjsketenagakerjaan.go.id/pekerja-migran-indonesia.html"),
+        ("BPJS Ketenagakerjaan: bayar tetap sama, manfaat PMI bertambah (Permenaker 4/2023)", "https://www.bpjsketenagakerjaan.go.id/artikel/17569/artikel-bayar-tetap-sama,-pekerja-migran-dapat-manfaat-lebih-banyak.bpjs"),
+        ("Buku Saku PMI BPJS Ketenagakerjaan", "https://www.bpjsketenagakerjaan.go.id/assets/uploads/upload_file/Buku_Saku_PMI_20250812_fix.pdf"),
+        ("Peraturan Menteri Ketenagakerjaan Nomor 4 Tahun 2023", "https://peraturan.go.id/files/Permenaker+-no-4-tahun-2023.pdf"),
+    ],
     "kirim-barang": [
         ("Peraturan Menteri Keuangan Nomor 141 Tahun 2023 (JDIH Kemenkeu)", "https://jdih.kemenkeu.go.id/download/2ad57359-063b-4014-b932-e94a29d39486/2023pmkeuangan141.pdf"),
         ("Pajak.go.id: kemudahan impor barang milik PMI", "https://www.pajak.go.id/id/artikel/kemudahan-impor-barang-milik-pmi-wujud-apresiasi-pemerintah"),
@@ -366,7 +374,7 @@ OUT = os.path.join(ROOT, "docs")
 
 # Ikon per halaman untuk kartu di beranda dan "halaman terkait".
 ICONS = {
-    "kalkulator-gaji": "💰", "catatan-jam-kerja": "⏱️", "gaji-kerja-korea": "💵", "visa-e-7-4": "🎓", "paspor-ditahan": "🛂", "kirim-uang": "💸", "kontrak-kerja": "📝", "cek-slip-gaji": "🔍", "asrama-pekerja": "🏠", "kembali-ke-korea": "✈️", "kirim-barang": "📦", "kesehatan-gratis": "🩺", "bahasa-korea-kerja": "🗣️", "tanggal-penting": "🗓️", "pesangon": "🎁", "pengembalian-pensiun": "🏦", "kalkulator-tabungan": "🐷",
+    "kalkulator-gaji": "💰", "catatan-jam-kerja": "⏱️", "gaji-kerja-korea": "💵", "visa-e-7-4": "🎓", "paspor-ditahan": "🛂", "kirim-uang": "💸", "kontrak-kerja": "📝", "cek-slip-gaji": "🔍", "asrama-pekerja": "🏠", "kembali-ke-korea": "✈️", "kirim-barang": "📦", "bpjs-pmi": "🛡️", "kesehatan-gratis": "🩺", "bahasa-korea-kerja": "🗣️", "tanggal-penting": "🗓️", "pesangon": "🎁", "pengembalian-pensiun": "🏦", "kalkulator-tabungan": "🐷",
     "kalkulator-shift": "🌙", "upah-normal": "📈", "uang-libur-mingguan": "📅", "cuti-tahunan": "🏖️",
     "libur-nasional": "🎉", "pajak-akhir-tahun": "🧾", "tunjangan-pengangguran": "🤝", "potongan-asrama": "🏠",
     "slip-gaji": "📄", "batas-jam-kerja": "⏱️", "pajak-berhenti-kerja": "✈️", "kerja-musim-dingin": "❄️",
