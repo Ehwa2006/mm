@@ -10,6 +10,20 @@
   </table>
 </div>
 <div class="ad-slot"></div>
+<form class="card grid" onsubmit="return false">
+  <div><label for="tGross">Gaji kotor rata-rata per bulan (₩)</label><input id="tGross" inputmode="numeric" data-money value="2.800.000"></div>
+  <div><label for="tMonths">Bulan bekerja tahun ini</label><input id="tMonths" type="number" min="1" max="12" value="6"></div>
+  <div><label for="tDeps">Tanggungan keluarga (selain Anda)</label><input id="tDeps" type="number" min="0" max="10" value="0"><div class="hint">Pasangan, anak, atau orang tua berpenghasilan kecil</div></div>
+</form>
+<div class="card result">
+  <p>Perkiraan pengembalian pajak</p>
+  <p class="big" id="tRefund">-</p>
+  <table>
+    <tr><td>Pajak yang sudah dipotong (perkiraan)</td><td id="tWith"></td></tr>
+    <tr><td>Pajak sebenarnya untuk penghasilan itu</td><td id="tFinal"></td></tr>
+  </table>
+  <p class="hint">Perkiraan berdasarkan potongan pajak bulanan biasa, tanpa potongan lain seperti biaya berobat. Angka di slip gaji Anda bisa berbeda.</p>
+</div>
 <h2>Kenapa bisa ada pengembalian pajak?</h2>
 <p>Setiap bulan pajak dipotong dengan perkiraan seolah-olah Anda bekerja setahun penuh dengan gaji yang sama. Jika Anda berhenti di tengah tahun, total penghasilan setahun lebih kecil, sehingga pajak yang sudah dipotong sering lebih besar dari yang seharusnya. Selisihnya dikembalikan.</p>
 <h2>Langkah-langkah</h2>
@@ -20,11 +34,38 @@
   <li><strong>Minta bukti pemotongan pajak</strong> (근로소득 원천징수영수증). Dokumen ini berguna jika ada masalah atau jika Anda pindah kerja di tahun yang sama.</li>
   <li><strong>Jika pengembalian belum dibayar</strong>, hubungi majikan lama. Jika tidak ada penyelesaian, ini termasuk <a href="{{prefix}}gaji-tidak-dibayar/">uang yang tidak dibayar</a>.</li>
 </ol>
+<h2>Contoh perhitungan</h2>
+<table class="card">
+  <tr><td><strong>Situasi</strong></td><td><strong>Dipotong → seharusnya → kembali</strong></td></tr>
+  <tr><td>₩2.800.000 per bulan, berhenti setelah 6 bulan</td><td>₩361.080 → ₩32.158 → <strong>₩328.922</strong></td></tr>
+  <tr><td>Sama, ditambah 1 tanggungan di Indonesia</td><td>₩361.080 → ₩0 → <strong>₩361.080</strong></td></tr>
+  <tr><td>₩3.500.000 per bulan, berhenti setelah 4 bulan</td><td>₩613.160 → ₩0 → <strong>₩613.160</strong></td></tr>
+</table>
+<p>Semakin cepat Anda berhenti dalam setahun, semakin besar bagian pajak yang dikembalikan, karena penghasilan setahun yang sebenarnya jauh lebih kecil dari perkiraan saat pemotongan bulanan.</p>
 <h2>Keluarga di Indonesia bisa mengurangi pajak</h2>
 <p>Pekerja asing boleh memasukkan pasangan, anak, atau orang tua yang tinggal di Indonesia sebagai tanggungan (부양가족 공제) jika penghasilan mereka kecil. Setiap tanggungan mengurangi penghasilan kena pajak ₩1.500.000 per tahun. Biasanya diperlukan dokumen hubungan keluarga dari Indonesia (misalnya Kartu Keluarga) yang diterjemahkan ke bahasa Korea. Tanyakan persyaratan pastinya ke majikan sebelum batas waktu.</p>
 <h2>Tarif tetap untuk orang asing</h2>
 <p>Ada pilihan tarif pajak tetap untuk pekerja asing, tetapi aturannya sedang berubah lewat revisi pajak 2026 dan pilihan ini menghapus semua potongan. Untuk gaji di tingkat EPS, tarif biasa hampir selalu lebih murah. Jangan memilih tarif tetap tanpa konsultasi.</p>
+<h2>Kesalahan yang sering terjadi</h2>
+<ul>
+  <li><strong>Menutup rekening sebelum gaji terakhir masuk.</strong> Pengembalian pajak dibayar bersama gaji terakhir. Tutup rekening hanya setelah semua uang masuk. Lihat <a href="{{prefix}}rekening-bank/">rekening bank</a>.</li>
+  <li><strong>Terlambat menyerahkan dokumen keluarga.</strong> Jika dokumen tanggungan baru datang setelah gaji terakhir dihitung, Anda harus mengurus koreksi sendiri. Serahkan sebelum hari terakhir kerja.</li>
+  <li><strong>Tidak meminta bukti potong pajak.</strong> Tanpa 근로소득 원천징수영수증, sulit mengurus koreksi atau menggabungkan penghasilan di tempat kerja baru.</li>
+  <li><strong>Mengira pengembalian dikirim otomatis ke Indonesia.</strong> Pengembalian dibayar oleh majikan di Korea. Pastikan rekening Korea Anda masih aktif atau minta cara pembayaran lain sebelum pulang.</li>
+</ul>
 <h2>Pertanyaan umum</h2>
 <p><strong>Saya sudah pulang ke Indonesia, apakah masih bisa klaim pajak?</strong><br>Potongan yang terlewat bisa diklaim lewat laporan pajak penghasilan (종합소득세 신고) di bulan Mei tahun berikutnya, atau dalam 5 tahun lewat permohonan koreksi. Ini lebih mudah diurus sebelum pulang, jadi selesaikan dulu bersama majikan.</p>
 <p><strong>Pajak saya memang kecil, apakah tetap perlu?</strong><br>Jika total pajak yang dipotong sepanjang tahun nol atau sangat kecil, pengembaliannya juga kecil. Tetapi tetap cek slip gaji terakhir supaya tidak ada potongan yang salah. Lihat juga <a href="{{prefix}}slip-gaji/">cara membaca slip gaji</a>.</p>
 <p><strong>Bagaimana jika saya pindah kerja di tahun yang sama?</strong><br>Serahkan bukti pemotongan pajak dari majikan lama (근로소득 원천징수영수증) kepada majikan baru. Penghasilan dari kedua tempat kerja akan dijumlahkan saat <a href="{{prefix}}pajak-akhir-tahun/">penyesuaian pajak akhir tahun</a>.</p>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  function run() {
+    var r = Calc.midYearSettlement({ monthlyGross: num(tGross), months: num(tMonths), dependents: 1 + num(tDeps) });
+    tRefund.textContent = won(Math.max(0, r.refund));
+    tWith.textContent = won(r.withheld);
+    tFinal.textContent = won(r.finalTax);
+  }
+  [tGross, tMonths, tDeps].forEach(function (el) { el.addEventListener('input', run); });
+  run();
+});
+</script>

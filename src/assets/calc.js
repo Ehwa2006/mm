@@ -391,6 +391,23 @@
     return Math.floor(tax * 1.1);
   }
 
+  /* Berhenti di tengah tahun (중도퇴사 연말정산): pajak yang sudah dipotong selama N bulan dibandingkan
+     dengan pajak sebenarnya atas penghasilan N bulan itu. Kredit pajak standar tetap dihitung penuh. */
+  function midYearSettlement(opts) {
+    var m = Math.max(0, +opts.monthlyGross || 0);
+    var months = Math.min(12, Math.max(0, Math.floor(+opts.months || 0)));
+    var deps = Math.max(1, Math.floor(+opts.dependents || 1));
+    var d = deductions(m);
+    var withheld = (d.incomeTax + d.localTax) * months;
+    var income = m * months;
+    var insurance = (d.pension + d.health + d.longTermCare + d.employment) * months;
+    var taxBase = income - earnedIncomeDeduction(income) - 1500000 * deps - insurance;
+    var computed = progressiveTax(Math.max(0, taxBase));
+    var tax = Math.max(0, computed - earnedIncomeTaxCredit(computed, income) - 130000);
+    var finalTax = Math.floor(tax * 1.1);
+    return { withheld: withheld, finalTax: finalTax, refund: withheld - finalTax };
+  }
+
   /* Penyesuaian pajak akhir tahun (연말정산): penghematan dari menambah tanggungan keluarga. */
   function yearEndDependents(opts) {
     var m = Math.max(0, +opts.monthlyGross || 0);
@@ -622,7 +639,7 @@
     };
   }
 
-  var api = { RATES: RATES, workDay: workDay, pmiShipment: pmiShipment, payslipCheck: payslipCheck, monthsToTarget: monthsToTarget, annualContractSalary: annualContractSalary, remittance: remittance, remittanceNeeded: remittanceNeeded, monthLog: monthLog, epsKeyDates: epsKeyDates, addMonths: addMonths, unemployment: unemployment, sicknessBenefit: sicknessBenefit, yearEndDependents: yearEndDependents, publicHolidayPay: publicHolidayPay, shiftPay: shiftPay, weeklyLimit: weeklyLimit, maternityLeave: maternityLeave, ordinaryHourly: ordinaryHourly, dormDeductionLimit: dormDeductionLimit, savings: savings, deductions: deductions, monthlyPay: monthlyPay,
+  var api = { RATES: RATES, midYearSettlement: midYearSettlement, workDay: workDay, pmiShipment: pmiShipment, payslipCheck: payslipCheck, monthsToTarget: monthsToTarget, annualContractSalary: annualContractSalary, remittance: remittance, remittanceNeeded: remittanceNeeded, monthLog: monthLog, epsKeyDates: epsKeyDates, addMonths: addMonths, unemployment: unemployment, sicknessBenefit: sicknessBenefit, yearEndDependents: yearEndDependents, publicHolidayPay: publicHolidayPay, shiftPay: shiftPay, weeklyLimit: weeklyLimit, maternityLeave: maternityLeave, ordinaryHourly: ordinaryHourly, dormDeductionLimit: dormDeductionLimit, savings: savings, deductions: deductions, monthlyPay: monthlyPay,
     severance: severance, pensionRefund: pensionRefund,
     weeklyHolidayPay: weeklyHolidayPay, annualLeave: annualLeave };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

@@ -375,3 +375,16 @@ test('pmiShipment: batas bebas bea USD 500 dan kuota per tahun', () => {
   assert.strictEqual(unreg.quotaLeft, false);
   assert.strictEqual(C.pmiShipment({ valueKrw: 100000, krwPerUsd: 0 }).usd, 0);
 });
+
+test('midYearSettlement: berhenti di tengah tahun biasanya dapat pengembalian', () => {
+  const r = C.midYearSettlement({ monthlyGross: 2800000, months: 6 });
+  const d = C.deductions(2800000);
+  assert.strictEqual(r.withheld, (d.incomeTax + d.localTax) * 6);
+  assert.ok(r.finalTax < r.withheld);
+  assert.strictEqual(r.refund, r.withheld - r.finalTax);
+  // Setahun penuh: pajak akhir sama dengan perhitungan tahunan biasa
+  const full = C.midYearSettlement({ monthlyGross: 2800000, months: 12 });
+  assert.strictEqual(full.finalTax, C.yearEndDependents({ monthlyGross: 2800000, extraDependents: 0 }).taxBefore);
+  // Tanggungan tambahan menurunkan pajak akhir
+  assert.ok(C.midYearSettlement({ monthlyGross: 2800000, months: 6, dependents: 2 }).finalTax <= r.finalTax);
+});

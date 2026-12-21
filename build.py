@@ -240,6 +240,7 @@ SOURCES = {
         ("Undang-Undang Standar Ketenagakerjaan (근로기준법) Pasal 23, 70, 74", "https://www.law.go.kr/법령/근로기준법"),
         ("Undang-Undang Kesetaraan Gender dalam Pekerjaan (남녀고용평등법) Pasal 18-2", "https://www.law.go.kr/법령/남녀고용평등과일ㆍ가정양립지원에관한법률"),
         ("Work24 (고용24): permohonan tunjangan", "https://www.work24.go.kr/"),
+        ("Kementerian Ketenagakerjaan: batas atas tunjangan cuti melahirkan 2026", "https://www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=20260900589"),
     ],
     "upah-minimum": [
         ("Komisi Upah Minimum Korea (최저임금위원회)", "https://www.minimumwage.go.kr/"),
