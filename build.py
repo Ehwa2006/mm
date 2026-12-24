@@ -293,6 +293,8 @@ SOURCES = {
     "asuransi-khusus-eps": [
         ("찾기쉬운 생활법령정보: asuransi khusus pekerja asing", "https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=2042&ccfNo=3&cciNo=1&cnpClsNo=3"),
         ("EPS: asuransi dan manfaat", "https://www.eps.go.kr/eo/EmployPerSystem.eo?tabGb=06"),
+        ("Kementerian Ketenagakerjaan (Kantor Iksan): asuransi biaya pulang dibayar otomatis, asuransi kecelakaan diperpanjang otomatis (Des 2024)", "https://www.moel.go.kr/local/iksan/news/notice/noticeView.do?bbs_seq=20241200896"),
+        ("Newspim: ₩30 miliar uang asuransi pekerja asing belum diklaim (Okt 2024)", "https://newspim.com/news/view/20241017000179"),
     ],
     "persiapan-pulang": [
         ("Undang-Undang Imigrasi (출입국관리법) Pasal 37: penyerahan ARC", "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=245973"),
