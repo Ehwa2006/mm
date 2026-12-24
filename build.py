@@ -301,6 +301,8 @@ SOURCES = {
     ],
     "alur-eps": [
         ("Employment Permit System (EPS)", "https://www.eps.go.kr/"),
+        ("HRD Korea: EPS-TOPIK", "https://epstopik.hrdkorea.or.kr/"),
+        ("CNA Indonesia: lowongan G to G Korea, kuota dan syarat (penempatan 2026)", "https://www.cna.id/indonesia/lowongan-kerja-loker-perikanan-manufaktur-korsel-korea-g-g-kuota-syarat-43761"),
     ],
     "kartu-arc": [
         ("찾기쉬운 생활법령정보: registrasi dan laporan perubahan pekerja asing", "https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=2042&ccfNo=4&cciNo=1&cnpClsNo=1"),
