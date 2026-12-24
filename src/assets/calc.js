@@ -236,13 +236,15 @@
     var avgDaily = wages3m / periodDays;
     var min = RATES.minimumWage * 0.8 * dailyHours;
     var raw = avgDaily * 0.6;
-    var daily = Math.round(Math.max(min, Math.min(raw, RATES.jobSeekMax)));
+    var capped = Math.min(raw, RATES.jobSeekMax);
+    // Jika batas bawah lebih tinggi dari batas atas (2027: ₩68.480 > ₩68.100), batas bawah yang dibayar
+    var daily = Math.round(Math.max(min, capped));
     var row = JOB_SEEK_DAYS.filter(function (r) { return insuredYears >= r[0]; })[0];
     var days = opts.over50 ? row[2] : row[1];
     return {
       averageDailyWage: Math.round(avgDaily),
       dailyBenefit: daily,
-      cappedAt: raw > RATES.jobSeekMax ? 'max' : raw < min ? 'min' : null,
+      cappedAt: min >= capped ? 'min' : raw > RATES.jobSeekMax ? 'max' : null,
       benefitDays: days,
       monthlyBenefit: daily * 30,
       totalBenefit: daily * days
@@ -781,7 +783,14 @@
     return { days: days, leaveDays: leave, holidayWorkdays: holidays, reentryBy: isoDate(limit), limitedByStay: byStay, backInTime: d1 <= limit };
   }
 
-  var api = { RATES: RATES, KR_HOLIDAYS: KR_HOLIDAYS, tripLeave: tripLeave, budget: budget, prayerTimes: prayerTimes, RATES_BY_YEAR: RATES_BY_YEAR, withYear: withYear, midYearSettlement: midYearSettlement, shutdownAllowance: shutdownAllowance, workDay: workDay, pmiShipment: pmiShipment, payslipCheck: payslipCheck, monthsToTarget: monthsToTarget, annualContractSalary: annualContractSalary, remittance: remittance, remittanceNeeded: remittanceNeeded, monthLog: monthLog, epsKeyDates: epsKeyDates, addMonths: addMonths, unemployment: unemployment, sicknessBenefit: sicknessBenefit, yearEndDependents: yearEndDependents, publicHolidayPay: publicHolidayPay, shiftPay: shiftPay, weeklyLimit: weeklyLimit, maternityLeave: maternityLeave, ordinaryHourly: ordinaryHourly, dormDeductionLimit: dormDeductionLimit, savings: savings, deductions: deductions, monthlyPay: monthlyPay,
+  /* Gaji terlambat: bunga 20% per tahun (근로기준법 37조) dan batas ganti rugi sampai 3 kali (sejak 23 Okt 2025). */
+  function lateWage(opts) {
+    var amount = Math.max(0, +opts.amount || 0), days = Math.max(0, Math.floor(+opts.days || 0));
+    var interest = Math.round(amount * 0.2 * days / 365);
+    return { interest: interest, total: amount + interest, punitiveMax: amount * 3 };
+  }
+
+  var api = { RATES: RATES, lateWage: lateWage, KR_HOLIDAYS: KR_HOLIDAYS, tripLeave: tripLeave, budget: budget, prayerTimes: prayerTimes, RATES_BY_YEAR: RATES_BY_YEAR, withYear: withYear, midYearSettlement: midYearSettlement, shutdownAllowance: shutdownAllowance, workDay: workDay, pmiShipment: pmiShipment, payslipCheck: payslipCheck, monthsToTarget: monthsToTarget, annualContractSalary: annualContractSalary, remittance: remittance, remittanceNeeded: remittanceNeeded, monthLog: monthLog, epsKeyDates: epsKeyDates, addMonths: addMonths, unemployment: unemployment, sicknessBenefit: sicknessBenefit, yearEndDependents: yearEndDependents, publicHolidayPay: publicHolidayPay, shiftPay: shiftPay, weeklyLimit: weeklyLimit, maternityLeave: maternityLeave, ordinaryHourly: ordinaryHourly, dormDeductionLimit: dormDeductionLimit, savings: savings, deductions: deductions, monthlyPay: monthlyPay,
     severance: severance, pensionRefund: pensionRefund,
     weeklyHolidayPay: weeklyHolidayPay, annualLeave: annualLeave };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

@@ -7,6 +7,8 @@
   <div><label for="hours">Jam kerja per hari</label><input id="hours" type="number" min="1" max="8" value="8"></div>
   <div><label for="age">Usia saat berhenti kerja</label>
     <select id="age"><option value="0">Di bawah 50 tahun</option><option value="1">50 tahun ke atas / disabilitas</option></select></div>
+  <div><label for="uYear">Tahun berhenti kerja</label>
+    <select id="uYear"><option value="2026">2026</option><option value="2027">2027 (1 Januari atau setelahnya)</option></select><div class="hint">Batas bawah mengikuti upah minimum pada tanggal berhenti</div></div>
 </form>
 <div class="card result">
   <p>Perkiraan total tunjangan</p>
@@ -37,6 +39,15 @@
   <tr><td>5–10 tahun</td><td>210 / 240 hari</td></tr>
   <tr><td>10 tahun atau lebih</td><td>240 / 270 hari</td></tr>
 </table>
+<h2>Perubahan untuk yang berhenti kerja tahun 2027</h2>
+<p>Batas bawah tunjangan mengikuti upah minimum pada tanggal Anda berhenti kerja. Upah minimum 2027 adalah ₩10.700 per jam, jadi bagi yang berhenti pada 1 Januari 2027 atau setelahnya, batas bawahnya naik menjadi <strong>₩68.480 per hari</strong> untuk 8 jam kerja.</p>
+<table class="card">
+  <tr><td><strong>Hal</strong></td><td><strong>Berhenti 2026</strong></td><td><strong>Berhenti 2027</strong></td></tr>
+  <tr><td>Batas bawah (8 jam)</td><td>₩66.048</td><td>₩68.480</td></tr>
+  <tr><td>Batas atas</td><td>₩68.100</td><td>₩68.100 menurut aturan yang berlaku sekarang</td></tr>
+</table>
+<p>Batas bawah 2027 lebih tinggi dari batas atas yang berlaku sekarang. Menurut Undang-Undang Asuransi Ketenagakerjaan, jika tunjangan per hari lebih rendah dari batas bawah, yang dibayar adalah batas bawah. Jadi pekerja 8 jam yang berhenti pada 2027 menerima paling sedikit ₩68.480 per hari, seperti yang dihitung kalkulator di atas.</p>
+<p>Pemerintah juga sudah mengumumkan rancangan perubahan peraturan (22 September–2 November 2026): batas atas dikaitkan dengan batas bawah sehingga menjadi sekitar ₩70.568 per hari pada 2027, cara menghitung jumlah bulanan diubah, dan iuran pekerja untuk bagian tunjangan pengangguran naik dari 0,9% menjadi 1,0%. Sampai Desember 2026 rancangan ini belum resmi berlaku. Halaman ini akan diperbarui jika sudah ditetapkan.</p>
 <h2>Cara mendaftar ikut asuransi</h2>
 <p>Pekerja dan majikan mengajukan formulir pendaftaran asuransi ketenagakerjaan untuk pekerja asing (외국인 고용보험 가입신청서) ke Pusat Ketenagakerjaan. Tanyakan ke majikan atau ke Pusat Konsultasi Pekerja Asing di 1577-0071 (bahasa Indonesia).</p>
 <p>Ingat juga batas waktu <a href="{{prefix}}pindah-kerja/">pindah tempat kerja</a>: daftar cari kerja dalam 1 bulan dan dapat tempat kerja baru dalam 3 bulan.</p>
@@ -58,15 +69,16 @@
 <script>
 document.addEventListener('DOMContentLoaded', function () {
   function run() {
-    var r = Calc.unemployment({ wages3m: num(w3), periodDays: num(pd), insuredYears: num(years), dailyHours: num(hours), over50: age.value === '1' });
+    var year = +document.getElementById('uYear').value;
+    var r = Calc.withYear(year, function () { return Calc.unemployment({ wages3m: num(w3), periodDays: num(pd), insuredYears: num(years), dailyHours: num(hours), over50: age.value === '1' }); });
     total.textContent = won(r.totalBenefit);
-    msg.textContent = r.cappedAt === 'max' ? 'Batas atas ₩68.100 per hari diterapkan.' : r.cappedAt === 'min' ? 'Batas bawah (80% upah minimum) diterapkan.' : '';
+    msg.textContent = r.cappedAt === 'max' ? 'Batas atas ' + won(Calc.RATES_BY_YEAR[year].jobSeekMax) + ' per hari diterapkan.' : r.cappedAt === 'min' ? 'Batas bawah (80% upah minimum ' + year + ') diterapkan.' : '';
     avg.textContent = won(r.averageDailyWage);
     daily.textContent = won(r.dailyBenefit);
     month.textContent = won(r.monthlyBenefit);
     bdays.textContent = r.benefitDays + ' hari';
   }
-  [w3, pd, years, hours, age].forEach(function (el) { el.addEventListener('input', run); });
+  [w3, pd, years, hours, age, document.getElementById('uYear')].forEach(function (el) { el.addEventListener('input', run); el.addEventListener('change', run); });
   run();
 });
 </script>

@@ -8,6 +8,8 @@
     <tr><td>Batas waktu menuntut</td><td>3 tahun sejak tanggal gajian</td></tr>
     <tr><td>Bunga keterlambatan</td><td>20% per tahun</td></tr>
     <tr><td>Bantuan pemerintah (간이대지급금)</td><td>Maks ₩10 juta</td></tr>
+    <tr><td>Jika perusahaan bangkrut (도산대지급금)</td><td>Maks ₩31,5 juta</td></tr>
+    <tr><td>Ganti rugi untuk tunggakan disengaja atau ≥3 bulan</td><td>Sampai 3 kali</td></tr>
   </table>
 </div>
 <div class="ad-slot"></div>
@@ -27,22 +29,59 @@
   <li><strong>Pemeriksaan</strong>: pengawas ketenagakerjaan memanggil Anda dan majikan untuk memeriksa jumlah yang belum dibayar.</li>
   <li><strong>Jika majikan tetap tidak membayar</strong>, minta surat keterangan gaji tidak dibayar (체불임금등·사업주 확인서). Dengan surat ini Anda bisa mengajukan bantuan pemerintah atau gugatan.</li>
 </ol>
-<h2>Bantuan pemerintah (간이대지급금)</h2>
-<p>Jika majikan tidak mampu membayar, pemerintah bisa membayar dulu sebagian upah yang tertunggak lewat Korea Workers' Compensation &amp; Welfare Service (근로복지공단). Batasnya ₩7 juta untuk gaji, ₩7 juta untuk pesangon, dan total maksimal ₩10 juta. Yang ditanggung adalah gaji 3 bulan terakhir dan pesangon 3 tahun terakhir.</p>
+<h2>Bantuan pemerintah (대지급금)</h2>
+<p>Jika majikan tidak mampu membayar, pemerintah bisa membayar dulu sebagian upah yang tertunggak lewat Korea Workers' Compensation &amp; Welfare Service (근로복지공단). Setelah itu pemerintah menagih uangnya sendiri kepada majikan. Ada dua jenis:</p>
+<table class="card">
+  <tr><td><strong>Jenis</strong></td><td><strong>Syarat dan batas</strong></td></tr>
+  <tr><td>간이대지급금 (sederhana)</td><td>Perusahaan tidak perlu bangkrut. Cukup surat keterangan tunggakan dari Kantor Ketenagakerjaan atau putusan pengadilan. Gaji 3 bulan terakhir dan pesangon 3 tahun terakhir: maks ₩7 juta untuk gaji, ₩7 juta untuk pesangon, total ₩10 juta.</td></tr>
+  <tr><td>도산대지급금 (perusahaan bangkrut)</td><td>Perusahaan dinyatakan bangkrut atau tidak mampu membayar. Sejak 20 Agustus 2026 menanggung gaji <strong>6 bulan terakhir</strong> (sebelumnya 3 bulan) dan pesangon 3 tahun terakhir, maks ₩31,5 juta per orang (sebelumnya ₩21 juta).</td></tr>
+</table>
+<p>Batas per orang untuk 도산대지급금 juga bergantung pada usia pekerja. Petugas Kantor Ketenagakerjaan atau 근로복지공단 akan membantu menentukan jenis yang bisa Anda ajukan.</p>
 <p>Pekerja E-9 juga dilindungi <a href="{{prefix}}asuransi-khusus-eps/">asuransi jaminan upah (임금체불보증보험)</a> yang wajib dibayar majikan.</p>
 <h2>Hal penting</h2>
 <ul>
   <li>Gaji tidak dibayar adalah alasan sah untuk <a href="{{prefix}}pindah-kerja/">pindah tempat kerja</a>.</li>
   <li>Jangan menandatangani surat yang menyatakan "semua sudah dibayar" jika belum. Minta dibacakan atau diterjemahkan dulu.</li>
   <li>Pekerja yang tinggal secara legal tidak kehilangan visa karena melapor gaji yang tidak dibayar.</li>
-</ul><h2>Contoh perhitungan bunga keterlambatan</h2>
-<p>Gaji ₩2.000.000 tidak dibayar dan terlambat 60 hari setelah batas waktu pembayaran.</p>
-<table class="card">
-  <tr><td>Bunga 20% per tahun</td><td>₩2.000.000 × 20% × 60 ÷ 365 ≈ <strong>₩65.753</strong></td></tr>
-</table>
-<p>Bunga ini berlaku untuk pekerja yang sudah berhenti dan, sejak 23 Oktober 2025, juga untuk pekerja yang masih bekerja.</p>
+</ul><h2>Hitung bunga keterlambatan</h2>
+<p>Majikan wajib membayar bunga 20% per tahun atas gaji yang terlambat. Bunga ini berlaku untuk pekerja yang sudah berhenti dan, sejak 23 Oktober 2025, juga untuk pekerja yang masih bekerja.</p>
+<form class="card grid" onsubmit="return false">
+  <div><label for="lAmount">Gaji yang belum dibayar (₩)</label><input id="lAmount" inputmode="numeric" data-money value="2.000.000"></div>
+  <div><label for="lDays">Terlambat berapa hari</label><input id="lDays" type="number" min="0" max="3650" value="60"><div class="hint">Dihitung sejak batas waktu pembayaran</div></div>
+</form>
+<div class="card result">
+  <p>Bunga keterlambatan 20% per tahun</p>
+  <p class="big" id="lInterest">-</p>
+  <table>
+    <tr><td>Gaji + bunga</td><td id="lTotal"></td></tr>
+    <tr><td>Ganti rugi maksimal (3 kali gaji tertunggak)</td><td id="lMax"></td></tr>
+  </table>
+  <p class="hint">Contoh: ₩2.000.000 × 20% × 60 ÷ 365 ≈ ₩65.753. Ganti rugi 3 kali hanya bisa dituntut di pengadilan untuk tunggakan yang jelas disengaja atau berlangsung 3 bulan atau lebih, dan jumlahnya ditentukan hakim.</p>
+</div>
+<h2>Aturan baru sejak 23 Oktober 2025</h2>
+<p>Undang-Undang Standar Ketenagakerjaan yang direvisi untuk memberantas tunggakan gaji berulang mulai berlaku 23 Oktober 2025. Hal yang penting bagi pekerja:</p>
+<ul>
+  <li><strong>Ganti rugi sampai 3 kali.</strong> Jika gaji tidak dibayar dengan sengaja secara jelas, atau tertunggak 3 bulan atau lebih, pekerja bisa menuntut ganti rugi sampai 3 kali jumlah gaji yang tertunggak.</li>
+  <li><strong>Majikan penunggak berulang (상습체불사업주).</strong> Majikan yang dalam 1 tahun terakhir menunggak gaji senilai 3 bulan atau lebih (tanpa pesangon), atau menunggak 5 kali atau lebih dengan total ₩30 juta atau lebih (termasuk pesangon), masuk kategori ini.</li>
+  <li><strong>Sanksi ekonomi.</strong> Data tunggakan majikan berulang dibagikan ke lembaga informasi kredit sehingga ia sulit mendapat pinjaman, dan ia dibatasi ikut program bantuan pemerintah.</li>
+</ul>
+<p>Aturan ini membuat majikan lebih berhati-hati. Tetapi hak Anda tetap paling kuat jika Anda punya bukti jam kerja. Mulai catat jam kerja harian di <a href="{{prefix}}catatan-jam-kerja/">catatan jam kerja</a>.</p>
 <h2>Pertanyaan umum</h2>
 <p><strong>Berapa lama proses laporan biasanya?</strong><br>Tergantung kasus. Pemeriksaan biasanya berjalan beberapa minggu sampai beberapa bulan. Simpan semua bukti dan nomor laporan Anda.</p>
 <p><strong>Apakah saya perlu pengacara?</strong><br>Untuk laporan ke Kementerian Ketenagakerjaan tidak perlu. Jika perlu ke pengadilan, ada layanan bantuan hukum gratis untuk pekerja berupah rendah. Tanyakan ke 1577-0071.</p>
+<p><strong>Bisakah saya menuntut ganti rugi 3 kali lipat?</strong><br>Bisa, tetapi lewat pengadilan, bukan lewat laporan ke Kantor Ketenagakerjaan. Syaratnya tunggakan jelas disengaja atau berlangsung 3 bulan atau lebih. Untuk bantuan hukum gratis, hubungi Korea Legal Aid Corporation (대한법률구조공단) di 132.</p>
 <p><strong>Majikan mengancam akan membatalkan visa saya jika melapor, benarkah?</strong><br>Majikan tidak bisa membatalkan visa karena Anda melapor. Gaji tidak dibayar justru alasan sah untuk <a href="{{prefix}}pindah-kerja/">pindah tempat kerja</a>.</p>
 
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function run() {
+    var r = Calc.lateWage({ amount: num($('lAmount')), days: num($('lDays')) });
+    $('lInterest').textContent = won(r.interest);
+    $('lTotal').textContent = won(r.total);
+    $('lMax').textContent = won(r.punitiveMax);
+  }
+  document.querySelectorAll('main form input').forEach(function (el) { el.addEventListener('input', run); el.addEventListener('change', run); });
+  run();
+});
+</script>

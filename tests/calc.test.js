@@ -492,3 +492,23 @@ test('tripLeave: hari cuti, libur Korea, dan batas kembali tanpa izin masuk kemb
   assert.strictEqual(C.tripLeave({ depart: '2027-03-10', back: '2027-03-01' }), null);
   assert.strictEqual(C.tripLeave({ depart: '', back: '2027-03-01' }), null);
 });
+
+test('lateWage: bunga 20% per tahun dan batas ganti rugi 3 kali', () => {
+  const r = C.lateWage({ amount: 2000000, days: 60 });
+  assert.strictEqual(r.interest, 65753);
+  assert.strictEqual(r.total, 2065753);
+  assert.strictEqual(r.punitiveMax, 6000000);
+  assert.strictEqual(C.lateWage({ amount: -1, days: 10 }).interest, 0);
+});
+
+test('unemployment 2027: batas bawah ₩68.480 lebih tinggi dari batas atas, batas bawah yang dibayar', () => {
+  const r = C.withYear(2027, () => C.unemployment({ wages3m: 12000000, periodDays: 92, insuredYears: 4 }));
+  assert.strictEqual(r.dailyBenefit, 68480);
+  assert.strictEqual(r.cappedAt, 'min');
+  // 2026: upah tinggi tetap dibatasi ₩68.100
+  const r26 = C.unemployment({ wages3m: 12000000, periodDays: 92, insuredYears: 4 });
+  assert.strictEqual(r26.dailyBenefit, 68100);
+  assert.strictEqual(r26.cappedAt, 'max');
+  // 2026: upah rendah naik ke batas bawah ₩66.048
+  assert.strictEqual(C.unemployment({ wages3m: 8400000, periodDays: 92, insuredYears: 2 }).cappedAt, 'min');
+});

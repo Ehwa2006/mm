@@ -201,6 +201,9 @@ SOURCES = {
     "tunjangan-pengangguran": [
         ("Kementerian Ketenagakerjaan: asuransi ketenagakerjaan untuk pekerja E-9/H-2", "https://www.moel.go.kr/local/tongyeong/news/notice/noticeView.do?bbs_seq=20201200983"),
         ("Work24 (고용24)", "https://www.work24.go.kr/"),
+        ("Korea.kr: batas atas tunjangan pengangguran 2026 (₩68.100)", "https://www.korea.kr/news/policyNewsView.do?newsId=148956574"),
+        ("NewsnNet: upah minimum 2027 ₩10.700, batas bawah tunjangan ikut naik", "https://www.newsnnet.com/news/articleView.html?idxno=31361"),
+        ("Asiatop: rancangan pemerintah iuran asuransi ketenagakerjaan 2,0% untuk 2027", "https://asiatop.co.kr/insurance-labor/employment-insurance-rate-2027-increase-plan/"),
     ],
     "potongan-asrama": [
         ("Kementerian Ketenagakerjaan: pedoman potongan asrama dan makan", "https://www.moel.go.kr/info/etc/dataroom/view.do?bbs_seq=20200200797"),
@@ -249,6 +252,8 @@ SOURCES = {
     "sakit": [
         ("Kementerian Kesehatan: program percontohan tunjangan sakit", "https://www.mohw.go.kr/menu.es?mid=a10705020300"),
         ("Kementerian Kesehatan: 4 wilayah percontohan ditambahkan", "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&list_no=1482132&act=view"),
+        ("National Health Insurance Service: biaya yang ditanggung pasien (본인부담)", "https://www.nhis.or.kr/static/html/wbma/c/wbmac0103.html"),
+        ("BBB Korea: layanan penerjemah telepon gratis 1588-5644", "https://www.bbbkorea.org/"),
     ],
     "hamil-melahirkan": [
         ("Undang-Undang Standar Ketenagakerjaan (근로기준법) Pasal 23, 70, 74", "https://www.law.go.kr/법령/근로기준법"),
@@ -271,6 +276,9 @@ SOURCES = {
     "gaji-tidak-dibayar": [
         ("Kementerian Ketenagakerjaan: cara menyelesaikan gaji tertunggak", "https://labor.moel.go.kr/minwonSysInfo/wagesolway.do"),
         ("찾기쉬운 생활법령정보: 대지급금", "https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=1694&ccfNo=3&cciNo=3&cnpClsNo=1"),
+        ("Kementerian Ketenagakerjaan Korea: undang-undang pemberantasan tunggakan gaji berulang berlaku 23 Okt 2025", "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=18467"),
+        ("SBS Biz: mulai hari ini tunggakan gaji bisa dituntut ganti rugi 3 kali", "https://biz.sbs.co.kr/amp/article/20000267031"),
+        ("Sidae: 도산대지급금 diperluas menjadi 6 bulan dan maks ₩31,5 juta (20 Agustus 2026)", "https://www.sidae.com/article/2026081916342866161"),
     ],
     "kecelakaan-kerja": [
         ("Korea Workers' Compensation & Welfare Service (근로복지공단)", "https://www.comwel.or.kr/"),
