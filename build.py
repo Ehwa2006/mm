@@ -171,6 +171,8 @@ SOURCES = {
     "pesangon": [
         ("Undang-Undang Jaminan Pesangon (근로자퇴직급여 보장법)", "https://www.law.go.kr/법령/근로자퇴직급여보장법"),
         ("Asuransi khusus pekerja asing (찾기쉬운 생활법령정보)", "https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=2042&ccfNo=3&cciNo=1&cnpClsNo=3"),
+        ("찾기쉬운 생활법령정보: masa yang dikecualikan dari upah rata-rata (근로기준법 시행령 2조)", "https://www.easylaw.go.kr/CSA/template/hwp/csm/1694/1-2-1-1/parsed/content.view.html"),
+        ("Mahkamah Konstitusi Korea 2014헌마367: asuransi kepulangan dibayar setelah keluar Korea", "https://www.law.go.kr/detcInfoP.do?mode=0&detcSeq=49463"),
     ],
     "pengembalian-pensiun": [
         ("National Pension Service: panduan untuk orang asing (PDF)", "https://www.nps.or.kr/html/download/guide_for_foreigners_3.pdf"),
@@ -302,6 +304,7 @@ SOURCES = {
         ("EPS: asuransi dan manfaat", "https://www.eps.go.kr/eo/EmployPerSystem.eo?tabGb=06"),
         ("Kementerian Ketenagakerjaan (Kantor Iksan): asuransi biaya pulang dibayar otomatis, asuransi kecelakaan diperpanjang otomatis (Des 2024)", "https://www.moel.go.kr/local/iksan/news/notice/noticeView.do?bbs_seq=20241200896"),
         ("Newspim: ₩30 miliar uang asuransi pekerja asing belum diklaim (Okt 2024)", "https://newspim.com/news/view/20241017000179"),
+        ("Mahkamah Konstitusi Korea 2014헌마367: pembayaran asuransi kepulangan setelah keluar Korea (berlaku sejak 29 Juli 2014)", "https://www.law.go.kr/detcInfoP.do?mode=0&detcSeq=49463"),
     ],
     "persiapan-pulang": [
         ("Undang-Undang Imigrasi (출입국관리법) Pasal 37: penyerahan ARC", "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=245973"),
