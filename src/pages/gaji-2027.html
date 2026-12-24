@@ -61,7 +61,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var h26 = num($('h26'));
     var h27 = $('h27').value.trim() ? num($('h27')) : Math.max(h26, Calc.RATES_BY_YEAR[2027].minimumWage);
     var o = { baseHours: 209, overtimeHours: num($('ot')), nightHours: num($('night')), smallWorkplace: $('small').checked, agriculture: $('agri').checked };
-    var a = Calc.monthlyPay(Object.assign({ hourly: h26 }, o));
+    var a = Calc.withYear(2026, function () { return Calc.monthlyPay(Object.assign({ hourly: h26 }, o)); });
     var b = Calc.withYear(2027, function () { return Calc.monthlyPay(Object.assign({ hourly: h27 }, o)); });
     var d = b.net - a.net, rate = num($('rate'));
     $('diff').textContent = (d >= 0 ? '+' : '−') + won(Math.abs(d));
