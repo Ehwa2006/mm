@@ -108,17 +108,19 @@ npm run images  # 페이지별 공유 미리보기(src/assets/og/*.jpg)와 앱 �
 
 ## 수익화 순서
 
-사용자가 직접 해야 하는 일은 ☐ 로 표시했어요.
+사용자가 직접 해야 하는 일은 ☐(남음) / ☑(완료) 로 표시했어요.
 
-1. ☐ 저장소를 공개(public)로 전환하고 Settings → Pages 에서 Source 를 기본 브랜치의 `/docs` 로 지정 (비공개 저장소는 유료 플랜에서만 Pages 사용 가능)
-2. ☐ 도메인 구입 (연 1~2만 원). AdSense 는 `github.io` 주소를 승인하지 않아요
-3. ☐ 도메인 업체 DNS 에 GitHub Pages 레코드 입력: A 레코드 `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` / `www` CNAME `ehwa2006.github.io`
-4. `site.json` 의 `custom_domain` 설정 후 빌드
-5. ☐ Google Search Console 가입 후 "HTML 태그" 소유확인 코드 발급 (인도네시아 검색은 대부분 구글이라 네이버 등록은 필요 없어요)
-6. `site.json` 에 소유확인 코드 입력 후 빌드, `sitemap.xml` 제출
-7. ☐ AdSense 가입, 본인인증, 게시자 ID 발급
-8. `site.json` 의 `adsense_client` 설정 후 빌드
-9. ☐ AdSense 승인 후 지급 계좌와 세금 정보 등록. 누적 100달러부터 지급
+1. ☑ 저장소를 공개(public)로 전환하고 Settings → Pages 에서 Source 를 기본 브랜치의 `/docs` 로 지정
+2. ☑ 도메인 구입: `hitunggajikorea.com`
+3. ☑ 도메인 업체(가비아) DNS 에 GitHub Pages 레코드 입력: A 레코드 `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` / `www` CNAME `ehwa2006.github.io`
+4. ☑ `site.json` 의 `custom_domain` 설정 후 빌드
+5. ☑ Google Search Console 가입, "HTML 태그" 소유확인 코드 발급
+6. ☑ `site.json` 에 소유확인 코드 입력 후 빌드, `sitemap.xml` 제출
+7. ☑ AdSense 가입, 게시자 ID 발급(`ca-pub-9801504493505676`), CMP(유럽 동의 메시지) 선택, 사이트 심사 제출
+8. ☑ `site.json` 의 `adsense_client` 설정 후 빌드 (`ads.txt` 자동 생성)
+9. ☐ AdSense 심사 결과 확인 → 거절이면 사유를 알려주면 수정
+10. ☐ 승인 후 지급 계좌와 세금 정보 등록. 누적 100달러부터 지급
+11. ☐ (수시) Search Console "실적" 화면 공유: 노출·클릭이 생긴 검색어를 보고 페이지 우선순위를 정함
 
 ## 현실적인 기대치
 
