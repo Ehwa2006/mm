@@ -138,6 +138,8 @@ PAGES = [
      "Cara menukar SIM Indonesia menjadi SIM Korea: apostille, dokumen, biaya, tes kesehatan dan tes tertulis (tidak ada bahasa Indonesia), dan kelas SIM yang didapat."),
     ("ponsel-korea", "panduan", "Nomor Ponsel", "Membuat Nomor Ponsel di Korea untuk Pekerja Asing: Prabayar, 알뜰폰, dan Dokumen",
      "Cara membuat nomor ponsel Korea untuk pekerja E-9: prabayar dengan paspor, paket hemat 알뜰폰, dokumen ARC dan rekening, serta bahaya meminjamkan nama."),
+    ("belanja-online", "panduan", "Belanja Online", "Belanja Online dan Paket di Korea untuk Pekerja Asing: Toko Online, AliExpress, Kode Bea Cukai 2026",
+     "Cara belanja online di Korea dengan nomor sendiri, kirim paket murah lewat minimarket, batas bebas bea USD 150, dan kode bea cukai pribadi yang wajib diperpanjang mulai 2026."),
     ("aplikasi-penting", "panduan", "Aplikasi Penting", "Aplikasi Penting untuk Pekerja Indonesia di Korea: Chat, Penerjemah, Peta, Taksi",
      "Aplikasi yang wajib dipunya pekerja asing di Korea: KakaoTalk, Papago, Naver Map, Kakao T, HiKorea, dan tips menghindari penipuan."),
     ("kamus-istilah", "panduan", "Kamus Istilah", "Kamus Istilah Gaji dan Kerja di Korea: 62 Kata Penting di Slip Gaji, Kontrak, dan Dokumen",
@@ -352,6 +354,13 @@ SOURCES = {
         ("Buku Saku PMI BPJS Ketenagakerjaan", "https://www.bpjsketenagakerjaan.go.id/assets/uploads/upload_file/Buku_Saku_PMI_20250812_fix.pdf"),
         ("Peraturan Menteri Ketenagakerjaan Nomor 4 Tahun 2023", "https://peraturan.go.id/files/Permenaker+-no-4-tahun-2023.pdf"),
     ],
+    "belanja-online": [
+        ("Law Times: Bea Cukai Korea umumkan perubahan 2026 (kode bea cukai pribadi berlaku 1 tahun)", "https://www.lawtimes.co.kr/news/articleView.html?idxno=216478"),
+        ("iNews24: masa berlaku dan verifikasi kode bea cukai pribadi", "https://www.inews24.com/view/1855696"),
+        ("UNI-PASS Bea Cukai Korea: kode bea cukai pribadi", "https://unipass.customs.go.kr/"),
+        ("Undang-Undang Perlindungan Konsumen E-Commerce (전자상거래법) Pasal 17", "https://www.law.go.kr/법령/전자상거래등에서의소비자보호에관한법률"),
+        ("SBS Biz: persaingan tarif paket minimarket (2026)", "https://biz.sbs.co.kr/amp/article/20000351288"),
+    ],
     "penipuan": [
         ("Undang-Undang Transaksi Keuangan Elektronik (전자금융거래법) Pasal 6 dan 49", "https://www.law.go.kr/법령/전자금융거래법"),
         ("찾기쉬운 생활법령정보: penyalahgunaan nama untuk ponsel (전기통신사업법)", "https://www.easylaw.go.kr/CSA/template/hwp/csm/1650/2-2-1-13/parsed/content.view.html"),
@@ -455,7 +464,7 @@ OUT = os.path.join(ROOT, "docs")
 
 # Ikon per halaman untuk kartu di beranda dan "halaman terkait".
 ICONS = {
-    "kalkulator-gaji": "💰", "catatan-jam-kerja": "⏱️", "gaji-kerja-korea": "💵", "visa-e-7-4": "🎓", "paspor-ditahan": "🛂", "kirim-uang": "💸", "kontrak-kerja": "📝", "cek-slip-gaji": "🔍", "gaji-2027": "📈", "kamus-istilah": "📖", "asrama-pekerja": "🏠", "kembali-ke-korea": "✈️", "kirim-barang": "📦", "bpjs-pmi": "🛡️", "hentikan-kerja-bahaya": "⛔", "kesehatan-gratis": "🩺", "bahasa-korea-kerja": "🗣️", "tanggal-penting": "🗓️", "pesangon": "🎁", "pengembalian-pensiun": "🏦", "kalkulator-tabungan": "🐷", "biaya-hidup": "🛒", "ramadan-di-korea": "🕌", "pulang-sementara": "🛫", "penipuan": "🚨",
+    "kalkulator-gaji": "💰", "catatan-jam-kerja": "⏱️", "gaji-kerja-korea": "💵", "visa-e-7-4": "🎓", "paspor-ditahan": "🛂", "kirim-uang": "💸", "kontrak-kerja": "📝", "cek-slip-gaji": "🔍", "gaji-2027": "📈", "kamus-istilah": "📖", "asrama-pekerja": "🏠", "kembali-ke-korea": "✈️", "kirim-barang": "📦", "bpjs-pmi": "🛡️", "hentikan-kerja-bahaya": "⛔", "kesehatan-gratis": "🩺", "bahasa-korea-kerja": "🗣️", "tanggal-penting": "🗓️", "pesangon": "🎁", "pengembalian-pensiun": "🏦", "kalkulator-tabungan": "🐷", "biaya-hidup": "🛒", "ramadan-di-korea": "🕌", "pulang-sementara": "🛫", "penipuan": "🚨", "belanja-online": "🛍️",
     "kalkulator-shift": "🌙", "upah-normal": "📈", "uang-libur-mingguan": "📅", "cuti-tahunan": "🏖️",
     "libur-nasional": "🎉", "pajak-akhir-tahun": "🧾", "tunjangan-pengangguran": "🤝", "potongan-asrama": "🏠",
     "slip-gaji": "📄", "batas-jam-kerja": "⏱️", "pajak-berhenti-kerja": "✈️", "kerja-musim-dingin": "❄️",

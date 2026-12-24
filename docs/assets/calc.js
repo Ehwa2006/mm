@@ -790,7 +790,34 @@
     return { interest: interest, total: amount + interest, punitiveMax: amount * 3 };
   }
 
-  var api = { RATES: RATES, lateWage: lateWage, KR_HOLIDAYS: KR_HOLIDAYS, tripLeave: tripLeave, budget: budget, prayerTimes: prayerTimes, RATES_BY_YEAR: RATES_BY_YEAR, withYear: withYear, midYearSettlement: midYearSettlement, shutdownAllowance: shutdownAllowance, workDay: workDay, pmiShipment: pmiShipment, payslipCheck: payslipCheck, monthsToTarget: monthsToTarget, annualContractSalary: annualContractSalary, remittance: remittance, remittanceNeeded: remittanceNeeded, monthLog: monthLog, epsKeyDates: epsKeyDates, addMonths: addMonths, unemployment: unemployment, sicknessBenefit: sicknessBenefit, yearEndDependents: yearEndDependents, publicHolidayPay: publicHolidayPay, shiftPay: shiftPay, weeklyLimit: weeklyLimit, maternityLeave: maternityLeave, ordinaryHourly: ordinaryHourly, dormDeductionLimit: dormDeductionLimit, savings: savings, deductions: deductions, monthlyPay: monthlyPay,
+  /* Belanja luar negeri (해외직구): batas bebas bea USD 150, atau USD 200 untuk barang daftar (목록통관) dari AS. */
+  function directPurchase(opts) {
+    var usd = Math.max(0, +opts.priceUsd || 0);
+    var limit = opts.fromUS && opts.listClearance !== false ? 200 : 150;
+    return { limit: limit, within: usd <= limit, vatEstimate: usd > limit ? Math.round(usd * 0.1 * 100) / 100 : 0 };
+  }
+
+  /* Masa berlaku kode bea cukai pribadi (개인통관고유부호) sejak 2026: terbit 2026 ke atas = 1 tahun sejak terbit
+     (dihitung konservatif, sehari lebih awal); terbit sebelum 2026 = ulang tahun pemilik di 2027.
+     Perpanjang dalam 30 hari sebelum/sesudah tanggal habis, atau kode dibatalkan otomatis. */
+  function pccExpiry(opts) {
+    var expiry;
+    if (opts.issued && String(opts.issued) >= '2026-01-01') {
+      var d = parseDate(opts.issued);
+      if (isNaN(d)) return null;
+      expiry = addDays(addMonths(d, 12), -1);
+    } else {
+      var md = String(opts.birthday || '').split('-').map(Number);
+      if (md.length !== 2 || !md[0] || !md[1]) return null;
+      var first = new Date(Date.UTC(2027, md[0] - 1, 1));
+      var last = new Date(Date.UTC(2027, md[0], 0)).getUTCDate();
+      expiry = new Date(Date.UTC(2027, md[0] - 1, Math.min(md[1], last)));
+      if (isNaN(first)) return null;
+    }
+    return { expiry: isoDate(expiry), renewFrom: isoDate(addDays(expiry, -30)), renewUntil: isoDate(addDays(expiry, 30)) };
+  }
+
+  var api = { RATES: RATES, directPurchase: directPurchase, pccExpiry: pccExpiry, lateWage: lateWage, KR_HOLIDAYS: KR_HOLIDAYS, tripLeave: tripLeave, budget: budget, prayerTimes: prayerTimes, RATES_BY_YEAR: RATES_BY_YEAR, withYear: withYear, midYearSettlement: midYearSettlement, shutdownAllowance: shutdownAllowance, workDay: workDay, pmiShipment: pmiShipment, payslipCheck: payslipCheck, monthsToTarget: monthsToTarget, annualContractSalary: annualContractSalary, remittance: remittance, remittanceNeeded: remittanceNeeded, monthLog: monthLog, epsKeyDates: epsKeyDates, addMonths: addMonths, unemployment: unemployment, sicknessBenefit: sicknessBenefit, yearEndDependents: yearEndDependents, publicHolidayPay: publicHolidayPay, shiftPay: shiftPay, weeklyLimit: weeklyLimit, maternityLeave: maternityLeave, ordinaryHourly: ordinaryHourly, dormDeductionLimit: dormDeductionLimit, savings: savings, deductions: deductions, monthlyPay: monthlyPay,
     severance: severance, pensionRefund: pensionRefund,
     weeklyHolidayPay: weeklyHolidayPay, annualLeave: annualLeave };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

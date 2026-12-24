@@ -512,3 +512,17 @@ test('unemployment 2027: batas bawah ₩68.480 lebih tinggi dari batas atas, bat
   // 2026: upah rendah naik ke batas bawah ₩66.048
   assert.strictEqual(C.unemployment({ wages3m: 8400000, periodDays: 92, insuredYears: 2 }).cappedAt, 'min');
 });
+
+test('directPurchase: batas bebas bea USD 150, AS USD 200 untuk barang daftar', () => {
+  assert.deepStrictEqual(C.directPurchase({ priceUsd: 149.99 }), { limit: 150, within: true, vatEstimate: 0 });
+  assert.strictEqual(C.directPurchase({ priceUsd: 180, fromUS: true }).within, true);
+  assert.strictEqual(C.directPurchase({ priceUsd: 180, fromUS: true, listClearance: false }).within, false);
+  assert.strictEqual(C.directPurchase({ priceUsd: 250, fromUS: true }).vatEstimate, 25);
+});
+
+test('pccExpiry: 1 tahun untuk kode terbit 2026, ulang tahun 2027 untuk kode lama', () => {
+  assert.deepStrictEqual(C.pccExpiry({ issued: '2026-03-10' }), { expiry: '2027-03-09', renewFrom: '2027-02-07', renewUntil: '2027-04-08' });
+  assert.strictEqual(C.pccExpiry({ issued: '2024-05-01', birthday: '08-17' }).expiry, '2027-08-17');
+  assert.strictEqual(C.pccExpiry({ birthday: '02-29' }).expiry, '2027-02-28');
+  assert.strictEqual(C.pccExpiry({ birthday: '' }), null);
+});
