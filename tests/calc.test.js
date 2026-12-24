@@ -388,3 +388,12 @@ test('midYearSettlement: berhenti di tengah tahun biasanya dapat pengembalian', 
   // Tanggungan tambahan menurunkan pajak akhir
   assert.ok(C.midYearSettlement({ monthlyGross: 2800000, months: 6, dependents: 2 }).finalTax <= r.finalTax);
 });
+
+test('shutdownAllowance: 70% upah rata-rata, dibatasi upah normal, usaha kecil', () => {
+  const r = C.shutdownAllowance({ avgDailyWage: 100000, ordinaryDailyWage: 82560, days: 5 });
+  assert.strictEqual(r.perDay, 70000);
+  assert.strictEqual(r.total, 350000);
+  // 70% × 130.000 = 91.000 > upah normal 82.560 → boleh dibayar upah normal
+  assert.strictEqual(C.shutdownAllowance({ avgDailyWage: 130000, ordinaryDailyWage: 82560, days: 1 }).perDay, 82560);
+  assert.strictEqual(C.shutdownAllowance({ avgDailyWage: 100000, days: 3, smallWorkplace: true }).required, false);
+});

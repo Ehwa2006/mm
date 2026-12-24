@@ -78,6 +78,8 @@ PAGES = [
      "Aturan khusus pasal 63 untuk pekerja E-9 di pertanian, peternakan, dan perikanan Korea: lembur dan hari libur tergantung kontrak, upah minimum tetap wajib."),
     ("kerja-musim-panas", "panduan", "Musim Panas", "Bekerja di Musim Panas Korea: Istirahat Wajib 20 Menit Saat 33°C (폭염)",
      "Aturan istirahat wajib saat panas ekstrem di Korea sejak Juli 2025 (20 menit setiap 2 jam pada suhu terasa 33°C), gejala penyakit panas, dan hak pekerja asing."),
+    ("hentikan-kerja-bahaya", "panduan", "Hak Hentikan Kerja", "Hak Menghentikan Pekerjaan Saat Bahaya (작업중지권): Banjir, Topan, dan Kecelakaan",
+     "Pekerja E-9 boleh menghentikan kerja dan menyingkir saat ada bahaya mendesak. Aturan baru April 2027, langkah yang harus diambil, dan tunjangan 70% upah."),
     ("kerja-musim-dingin", "panduan", "Musim Dingin", "Bekerja di Musim Dingin Korea: Keselamatan, Penyakit Akibat Dingin, dan Hak Pekerja (한파)",
      "5 aturan dasar keselamatan musim dingin di Korea, gejala hipotermia dan radang dingin, bahaya pemanas di asrama kontainer, dan hak pekerja asing jika sakit karena dingin."),
     ("sakit", "panduan", "Sakit & Cuti Sakit", "Sakit Saat Bekerja di Korea: Cuti Sakit dan Tunjangan Sakit (상병수당) untuk Pekerja Asing",
@@ -310,6 +312,12 @@ SOURCES = {
         ("Undang-Undang Keselamatan dan Kesehatan Kerja (산업안전보건법) Pasal 130", "https://www.law.go.kr/법령/산업안전보건법"),
         ("Pemerintah Kota Seoul: bantuan biaya berobat pekerja asing (외국인근로자 등 의료지원사업)", "https://news.seoul.go.kr/welfare/archives/255894"),
     ],
+    "hentikan-kerja-bahaya": [
+        ("Undang-Undang Keselamatan dan Kesehatan Kerja (산업안전보건법) Pasal 52", "https://www.law.go.kr/법령/산업안전보건법"),
+        ("Perubahan 산업안전보건법 (diumumkan 27 Okt 2026, berlaku 28 Apr 2027)", "https://www.law.go.kr/LSW/lsRvsDocInfoR.do?lsiSeq=291447"),
+        ("Undang-Undang Standar Ketenagakerjaan (근로기준법) Pasal 46: tunjangan istirahat paksa", "https://www.law.go.kr/법령/근로기준법"),
+        ("Kementerian Ketenagakerjaan: pedoman keselamatan hujan lebat dan topan 2026", "https://www.moel.go.kr/local/gyeonggi/news/notice/noticeView.do?bbs_seq=20260700823"),
+    ],
     "bpjs-pmi": [
         ("BPJS Ketenagakerjaan: Pekerja Migran Indonesia", "https://www.bpjsketenagakerjaan.go.id/pekerja-migran-indonesia.html"),
         ("BPJS Ketenagakerjaan: bayar tetap sama, manfaat PMI bertambah (Permenaker 4/2023)", "https://www.bpjsketenagakerjaan.go.id/artikel/17569/artikel-bayar-tetap-sama,-pekerja-migran-dapat-manfaat-lebih-banyak.bpjs"),
@@ -375,7 +383,7 @@ OUT = os.path.join(ROOT, "docs")
 
 # Ikon per halaman untuk kartu di beranda dan "halaman terkait".
 ICONS = {
-    "kalkulator-gaji": "💰", "catatan-jam-kerja": "⏱️", "gaji-kerja-korea": "💵", "visa-e-7-4": "🎓", "paspor-ditahan": "🛂", "kirim-uang": "💸", "kontrak-kerja": "📝", "cek-slip-gaji": "🔍", "asrama-pekerja": "🏠", "kembali-ke-korea": "✈️", "kirim-barang": "📦", "bpjs-pmi": "🛡️", "kesehatan-gratis": "🩺", "bahasa-korea-kerja": "🗣️", "tanggal-penting": "🗓️", "pesangon": "🎁", "pengembalian-pensiun": "🏦", "kalkulator-tabungan": "🐷",
+    "kalkulator-gaji": "💰", "catatan-jam-kerja": "⏱️", "gaji-kerja-korea": "💵", "visa-e-7-4": "🎓", "paspor-ditahan": "🛂", "kirim-uang": "💸", "kontrak-kerja": "📝", "cek-slip-gaji": "🔍", "asrama-pekerja": "🏠", "kembali-ke-korea": "✈️", "kirim-barang": "📦", "bpjs-pmi": "🛡️", "hentikan-kerja-bahaya": "⛔", "kesehatan-gratis": "🩺", "bahasa-korea-kerja": "🗣️", "tanggal-penting": "🗓️", "pesangon": "🎁", "pengembalian-pensiun": "🏦", "kalkulator-tabungan": "🐷",
     "kalkulator-shift": "🌙", "upah-normal": "📈", "uang-libur-mingguan": "📅", "cuti-tahunan": "🏖️",
     "libur-nasional": "🎉", "pajak-akhir-tahun": "🧾", "tunjangan-pengangguran": "🤝", "potongan-asrama": "🏠",
     "slip-gaji": "📄", "batas-jam-kerja": "⏱️", "pajak-berhenti-kerja": "✈️", "kerja-musim-dingin": "❄️",

@@ -639,7 +639,20 @@
     };
   }
 
-  var api = { RATES: RATES, midYearSettlement: midYearSettlement, workDay: workDay, pmiShipment: pmiShipment, payslipCheck: payslipCheck, monthsToTarget: monthsToTarget, annualContractSalary: annualContractSalary, remittance: remittance, remittanceNeeded: remittanceNeeded, monthLog: monthLog, epsKeyDates: epsKeyDates, addMonths: addMonths, unemployment: unemployment, sicknessBenefit: sicknessBenefit, yearEndDependents: yearEndDependents, publicHolidayPay: publicHolidayPay, shiftPay: shiftPay, weeklyLimit: weeklyLimit, maternityLeave: maternityLeave, ordinaryHourly: ordinaryHourly, dormDeductionLimit: dormDeductionLimit, savings: savings, deductions: deductions, monthlyPay: monthlyPay,
+  /* Tunjangan istirahat paksa (휴업수당, 근로기준법 Pasal 46): jika usaha dihentikan karena kesalahan majikan,
+     minimal 70% upah rata-rata per hari; jika 70% itu melebihi upah normal per hari, cukup upah normal.
+     Tidak berlaku wajib di tempat kerja dengan kurang dari 5 pekerja. */
+  function shutdownAllowance(opts) {
+    var avg = Math.max(0, +opts.avgDailyWage || 0);
+    var ordinary = Math.max(0, +opts.ordinaryDailyWage || 0);
+    var days = Math.max(0, +opts.days || 0);
+    if (opts.smallWorkplace) return { perDay: 0, total: 0, required: false };
+    var seventy = avg * 0.7;
+    var perDay = Math.round(ordinary > 0 && seventy > ordinary ? ordinary : seventy);
+    return { perDay: perDay, total: perDay * days, required: true };
+  }
+
+  var api = { RATES: RATES, midYearSettlement: midYearSettlement, shutdownAllowance: shutdownAllowance, workDay: workDay, pmiShipment: pmiShipment, payslipCheck: payslipCheck, monthsToTarget: monthsToTarget, annualContractSalary: annualContractSalary, remittance: remittance, remittanceNeeded: remittanceNeeded, monthLog: monthLog, epsKeyDates: epsKeyDates, addMonths: addMonths, unemployment: unemployment, sicknessBenefit: sicknessBenefit, yearEndDependents: yearEndDependents, publicHolidayPay: publicHolidayPay, shiftPay: shiftPay, weeklyLimit: weeklyLimit, maternityLeave: maternityLeave, ordinaryHourly: ordinaryHourly, dormDeductionLimit: dormDeductionLimit, savings: savings, deductions: deductions, monthlyPay: monthlyPay,
     severance: severance, pensionRefund: pensionRefund,
     weeklyHolidayPay: weeklyHolidayPay, annualLeave: annualLeave };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
