@@ -36,6 +36,8 @@ PAGES = [
      "Hitung perkiraan pesangon (퇴직금) di Korea dan berapa yang dibayar asuransi kepulangan (출국만기보험) serta selisih dari majikan."),
     ("pengembalian-pensiun", "kalkulator", "Pengembalian Pensiun", "Kalkulator Pengembalian Pensiun Korea (반환일시금) untuk TKI",
      "Perkirakan uang pensiun nasional Korea (국민연금) yang bisa diklaim kembali saat pulang ke Indonesia, termasuk iuran majikan dan bunga."),
+    ("gaji-2027", "kalkulator", "Gaji 2027", "Gaji Pekerja EPS 2027: Berapa Kenaikan Gaji Bersih Dibanding 2026? (Upah Minimum ₩10.700)",
+     "Bandingkan gaji kotor dan bersih 2026 dengan 2027: upah minimum ₩10.700, pensiun 5%, perawatan 13,90%. Kenaikan per bulan dalam Won dan Rupiah."),
     ("cek-slip-gaji", "kalkulator", "Cek Slip Gaji", "Cek Slip Gaji Korea: Apakah Lembur, Kerja Malam, dan Hari Libur Sudah Dibayar Benar?",
      "Masukkan angka dari slip gaji (임금명세서). Alat ini menghitung upah lembur, malam, dan hari libur yang seharusnya, lalu menunjukkan kekurangannya."),
     ("catatan-jam-kerja", "kalkulator", "Catatan Jam Kerja", "Catatan Jam Kerja Harian: Hitung Lembur, Kerja Malam, Hari Libur",
@@ -339,6 +341,12 @@ SOURCES = {
         ("Peraturan Pelaksanaan 근로기준법: standar asrama", "https://www.law.go.kr/법령/근로기준법시행령"),
         ("Undang-Undang Ketenagakerjaan Asing (외국인고용법) Pasal 22-2: penyediaan asrama", "https://www.law.go.kr/법령/외국인근로자의고용등에관한법률"),
     ],
+    "gaji-2027": [
+        ("Komisi Upah Minimum Korea (최저임금위원회)", "https://www.minimumwage.go.kr/"),
+        ("Taxnet: upah minimum 2027 ₩10.700 per jam, ₩2.236.300 per bulan", "https://www.taxnet.co.kr/contents/taxnetpost/post-detail?id=4905"),
+        ("National Pension Service (국민연금공단): iuran 10% mulai 2027", "https://www.nps.or.kr/"),
+        ("Kormedi: tarif perawatan jangka panjang 2027 disetujui kabinet (22 Des 2026)", "https://kormedi.com/2929361/"),
+    ],
     "cek-slip-gaji": [
         ("Undang-Undang Standar Ketenagakerjaan (근로기준법) Pasal 48, 49, 56", "https://www.law.go.kr/법령/근로기준법"),
         ("Peraturan Pelaksanaan 근로기준법 Pasal 27-2: isi wajib slip gaji", "https://www.law.go.kr/법령/근로기준법시행령"),
@@ -383,7 +391,7 @@ OUT = os.path.join(ROOT, "docs")
 
 # Ikon per halaman untuk kartu di beranda dan "halaman terkait".
 ICONS = {
-    "kalkulator-gaji": "💰", "catatan-jam-kerja": "⏱️", "gaji-kerja-korea": "💵", "visa-e-7-4": "🎓", "paspor-ditahan": "🛂", "kirim-uang": "💸", "kontrak-kerja": "📝", "cek-slip-gaji": "🔍", "asrama-pekerja": "🏠", "kembali-ke-korea": "✈️", "kirim-barang": "📦", "bpjs-pmi": "🛡️", "hentikan-kerja-bahaya": "⛔", "kesehatan-gratis": "🩺", "bahasa-korea-kerja": "🗣️", "tanggal-penting": "🗓️", "pesangon": "🎁", "pengembalian-pensiun": "🏦", "kalkulator-tabungan": "🐷",
+    "kalkulator-gaji": "💰", "catatan-jam-kerja": "⏱️", "gaji-kerja-korea": "💵", "visa-e-7-4": "🎓", "paspor-ditahan": "🛂", "kirim-uang": "💸", "kontrak-kerja": "📝", "cek-slip-gaji": "🔍", "gaji-2027": "📈", "asrama-pekerja": "🏠", "kembali-ke-korea": "✈️", "kirim-barang": "📦", "bpjs-pmi": "🛡️", "hentikan-kerja-bahaya": "⛔", "kesehatan-gratis": "🩺", "bahasa-korea-kerja": "🗣️", "tanggal-penting": "🗓️", "pesangon": "🎁", "pengembalian-pensiun": "🏦", "kalkulator-tabungan": "🐷",
     "kalkulator-shift": "🌙", "upah-normal": "📈", "uang-libur-mingguan": "📅", "cuti-tahunan": "🏖️",
     "libur-nasional": "🎉", "pajak-akhir-tahun": "🧾", "tunjangan-pengangguran": "🤝", "potongan-asrama": "🏠",
     "slip-gaji": "📄", "batas-jam-kerja": "⏱️", "pajak-berhenti-kerja": "✈️", "kerja-musim-dingin": "❄️",

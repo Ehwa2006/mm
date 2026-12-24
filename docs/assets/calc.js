@@ -1,19 +1,44 @@
 /* Perhitungan gaji pekerja di Korea (standar 2026). Dipakai di browser (window.Calc) dan Node (require). */
 (function (root) {
-  var RATES = {
-    year: 2026,
-    minimumWage: 10320,          // upah minimum per jam 2026
-    monthlyHours: 209,           // jam dasar per bulan (40 jam/minggu + 주휴)
-    pension: 0.0475,             // 국민연금 bagian pekerja (total 9,5%)
-    pensionMin: 410000,          // batas bawah dasar iuran (Jul 2026 - Jun 2027)
-    pensionMax: 6590000,         // batas atas dasar iuran
-    health: 0.03595,             // 건강보험 bagian pekerja
-    longTermCare: 0.9448 / 7.19, // 장기요양 = iuran kesehatan × 13,14%
-    employment: 0.009,           // 고용보험 bagian pekerja (bagian tunjangan pengangguran)
-    jobSeekMax: 68100,           // batas atas tunjangan pengangguran per hari (2026)
-    sicknessFlat: 49540,         // tunjangan sakit percontohan (상병수당) per hari, 60% upah minimum 8 jam (2026)
-    sicknessMax: 68100           // batas atas tunjangan sakit model 60% upah rata-rata (2026)
+  /* Tarif per tahun. Default = 2026; 2027 sudah ditetapkan (upah minimum, pensiun 5%, perawatan 13,90%). */
+  var RATES_BY_YEAR = {
+    2026: {
+      year: 2026,
+      minimumWage: 10320,          // upah minimum per jam 2026
+      monthlyHours: 209,           // jam dasar per bulan (40 jam/minggu + 주휴)
+      pension: 0.0475,             // 국민연금 bagian pekerja (total 9,5%)
+      pensionMin: 410000,          // batas bawah dasar iuran (Jul 2026 - Jun 2027)
+      pensionMax: 6590000,         // batas atas dasar iuran
+      health: 0.03595,             // 건강보험 bagian pekerja
+      longTermCare: 0.9448 / 7.19, // 장기요양 = iuran kesehatan × 13,14%
+      employment: 0.009,           // 고용보험 bagian pekerja (bagian tunjangan pengangguran)
+      jobSeekMax: 68100,           // batas atas tunjangan pengangguran per hari (2026)
+      sicknessFlat: 49540,         // tunjangan sakit percontohan (상병수당) per hari, 60% upah minimum 8 jam (2026)
+      sicknessMax: 68100           // batas atas tunjangan sakit model 60% upah rata-rata (2026)
+    },
+    2027: {
+      year: 2027,
+      minimumWage: 10700,          // upah minimum per jam 2027 (ditetapkan Agustus 2026)
+      monthlyHours: 209,
+      pension: 0.05,               // total 10% mulai 2027 (reformasi pensiun 2025)
+      pensionMin: 410000,          // batas dasar iuran berubah Juli 2027; sementara memakai nilai Jul 2026
+      pensionMax: 6590000,
+      health: 0.03595,             // 7,19% tetap pada 2027
+      longTermCare: 0.9994 / 7.19, // 13,90% dari iuran kesehatan (0,9994% dari penghasilan)
+      employment: 0.009,
+      jobSeekMax: 68100,           // belum diumumkan; sementara sama dengan 2026
+      sicknessFlat: 51360,         // 60% × ₩10.700 × 8 jam
+      sicknessMax: 68100
+    }
   };
+  var RATES = RATES_BY_YEAR[2026];
+
+  /* Jalankan fn dengan tarif tahun tertentu, lalu kembalikan tarif default. */
+  function withYear(year, fn) {
+    var prev = RATES;
+    RATES = RATES_BY_YEAR[year] || prev;
+    try { return fn(); } finally { RATES = prev; }
+  }
 
   function floor10(n) { return Math.floor(n / 10) * 10; }
 
@@ -652,7 +677,7 @@
     return { perDay: perDay, total: perDay * days, required: true };
   }
 
-  var api = { RATES: RATES, midYearSettlement: midYearSettlement, shutdownAllowance: shutdownAllowance, workDay: workDay, pmiShipment: pmiShipment, payslipCheck: payslipCheck, monthsToTarget: monthsToTarget, annualContractSalary: annualContractSalary, remittance: remittance, remittanceNeeded: remittanceNeeded, monthLog: monthLog, epsKeyDates: epsKeyDates, addMonths: addMonths, unemployment: unemployment, sicknessBenefit: sicknessBenefit, yearEndDependents: yearEndDependents, publicHolidayPay: publicHolidayPay, shiftPay: shiftPay, weeklyLimit: weeklyLimit, maternityLeave: maternityLeave, ordinaryHourly: ordinaryHourly, dormDeductionLimit: dormDeductionLimit, savings: savings, deductions: deductions, monthlyPay: monthlyPay,
+  var api = { RATES: RATES, RATES_BY_YEAR: RATES_BY_YEAR, withYear: withYear, midYearSettlement: midYearSettlement, shutdownAllowance: shutdownAllowance, workDay: workDay, pmiShipment: pmiShipment, payslipCheck: payslipCheck, monthsToTarget: monthsToTarget, annualContractSalary: annualContractSalary, remittance: remittance, remittanceNeeded: remittanceNeeded, monthLog: monthLog, epsKeyDates: epsKeyDates, addMonths: addMonths, unemployment: unemployment, sicknessBenefit: sicknessBenefit, yearEndDependents: yearEndDependents, publicHolidayPay: publicHolidayPay, shiftPay: shiftPay, weeklyLimit: weeklyLimit, maternityLeave: maternityLeave, ordinaryHourly: ordinaryHourly, dormDeductionLimit: dormDeductionLimit, savings: savings, deductions: deductions, monthlyPay: monthlyPay,
     severance: severance, pensionRefund: pensionRefund,
     weeklyHolidayPay: weeklyHolidayPay, annualLeave: annualLeave };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

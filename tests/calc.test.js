@@ -397,3 +397,18 @@ test('shutdownAllowance: 70% upah rata-rata, dibatasi upah normal, usaha kecil',
   assert.strictEqual(C.shutdownAllowance({ avgDailyWage: 130000, ordinaryDailyWage: 82560, days: 1 }).perDay, 82560);
   assert.strictEqual(C.shutdownAllowance({ avgDailyWage: 100000, days: 3, smallWorkplace: true }).required, false);
 });
+
+test('withYear: tarif 2027 (upah minimum 10.700, pensiun 5%, perawatan 13,90%)', () => {
+  const r27 = C.withYear(2027, () => C.monthlyPay({ hourly: 10700, baseHours: 209 }));
+  assert.strictEqual(r27.gross, 2236300);
+  assert.strictEqual(r27.deductions.pension, 111810);
+  assert.strictEqual(r27.deductions.health, 80390);
+  assert.strictEqual(r27.deductions.longTermCare, 11170);
+  assert.strictEqual(r27.net, 1991630);
+  assert.strictEqual(r27.belowMinimum, false);
+  // Setelah withYear, tarif default kembali ke 2026
+  assert.strictEqual(C.monthlyPay({ hourly: 10320, baseHours: 209 }).deductions.pension, 102450);
+  assert.strictEqual(C.withYear(2027, () => C.monthlyPay({ hourly: 10320 }).belowMinimum), true);
+  // Tahun yang tidak dikenal memakai tarif default
+  assert.strictEqual(C.withYear(1999, () => C.monthlyPay({ hourly: 10320 }).deductions.pension), 102450);
+});

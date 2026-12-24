@@ -1,0 +1,87 @@
+<h1>Gaji Pekerja EPS 2027: Berapa Kenaikan Gaji Bersih Dibanding 2026?</h1>
+<p class="lead">Mulai 1 Januari 2027 upah minimum Korea naik menjadi ₩10.700 per jam, tetapi iuran pensiun dan asuransi perawatan juga naik. Kalkulator ini membandingkan gaji kotor dan gaji bersih Anda di 2026 dan 2027 dengan jam lembur yang sama, supaya Anda tahu kenaikan yang benar-benar masuk rekening.</p>
+<form class="card grid" onsubmit="return false">
+  <div><label for="h26">Upah per jam 2026 (₩)</label><input id="h26" inputmode="numeric" data-money value="10.320"></div>
+  <div><label for="h27">Upah per jam 2027 (₩)</label><input id="h27" inputmode="numeric" data-money value=""><div class="hint">Kosongkan jika belum tahu: dipakai upah minimum 2027 atau upah 2026 jika lebih tinggi</div></div>
+  <div><label for="ot">Jam lembur per bulan</label><input id="ot" type="number" min="0" step="0.5" value="40"></div>
+  <div><label for="night">Jam kerja malam per bulan</label><input id="night" type="number" min="0" step="0.5" value="0"></div>
+  <div><label for="rate">Kurs: 1 Won = berapa Rupiah</label><input id="rate" inputmode="decimal" value="11,5"></div>
+  <div class="check"><input id="small" type="checkbox"><label for="small">Tempat kerja kurang dari 5 pekerja</label></div>
+  <div class="check"><input id="agri" type="checkbox"><label for="agri">Pertanian, peternakan, atau perikanan</label></div>
+</form>
+<div class="card result">
+  <p>Perubahan gaji bersih per bulan</p>
+  <p class="big" id="diff">-</p>
+  <p id="diffLine"></p>
+  <table class="compare" id="cmp27"></table>
+  <p id="note27" class="hint"></p>
+</div>
+<div class="ad-slot"></div>
+<h2>Apa yang berubah pada 2027?</h2>
+<table class="card compare">
+  <tr><td></td><td><strong>2026</strong></td><td><strong>2027</strong></td></tr>
+  <tr><td>Upah minimum per jam</td><td>₩10.320</td><td>₩10.700</td></tr>
+  <tr><td>Gaji minimum per bulan (209 jam)</td><td>₩2.156.880</td><td>₩2.236.300</td></tr>
+  <tr><td>Pensiun nasional (bagian pekerja)</td><td>4,75%</td><td>5%</td></tr>
+  <tr><td>Asuransi kesehatan (bagian pekerja)</td><td>3,595%</td><td>3,595%</td></tr>
+  <tr><td>Perawatan jangka panjang (dari iuran kesehatan)</td><td>13,14%</td><td>13,90%</td></tr>
+</table>
+<p>Upah minimum naik ₩380 per jam atau sekitar 3,7%. Iuran pensiun naik karena reformasi pensiun 2025 menaikkan total iuran 0,5 poin setiap tahun. Tarif asuransi kesehatan tetap, tetapi tarif perawatan jangka panjang naik. Asuransi ketenagakerjaan tetap 0,9%.</p>
+<h2>Kenaikan gaji bersih per situasi (upah minimum)</h2>
+<table class="card compare">
+  <tr><td><small>gaji bersih per bulan</small></td><td><strong>2026</strong></td><td><strong>2027</strong></td><td><strong>Naik</strong></td></tr>
+  <tr><td>Tanpa lembur</td><td>1.927.710</td><td>1.991.630</td><td>63.920</td></tr>
+  <tr><td>Lembur 40 jam</td><td>2.449.330</td><td>2.521.370</td><td>72.040</td></tr>
+  <tr><td>Lembur 60 jam</td><td>2.687.670</td><td>2.767.740</td><td>80.070</td></tr>
+  <tr><td>Shift malam: 60 jam lembur + 88 jam malam</td><td>3.037.240</td><td>3.129.830</td><td>92.590</td></tr>
+</table>
+<p>Dalam setahun, kenaikan gaji bersih berkisar dari ₩767.040 (tanpa lembur) sampai ₩1.111.080 (shift malam). Dengan kurs contoh Rp11,5, kenaikan bulanan tanpa lembur sekitar Rp735.080. Semakin banyak lembur dan kerja malam, semakin besar kenaikannya, karena semua tambahan dihitung dari upah per jam yang baru.</p>
+<h2>Kenapa gaji bersih naik lebih sedikit dari gaji kotor?</h2>
+<p>Gaji kotor tanpa lembur naik ₩79.420, tetapi gaji bersih hanya naik ₩63.920, karena potongan pensiun dan perawatan juga naik. Namun iuran pensiun bukan uang yang hilang. Pekerja EPS bisa mengklaim kembali iuran pensiun, termasuk bagian yang dibayar majikan, saat pulang. Dengan gaji minimum 2027, tarif 5% menambah iuran Anda ₩5.590 per bulan dibanding tarif lama; ditambah bagian majikan yang sama besar, simpanan pensiun bertambah ₩11.180 per bulan atau ₩134.160 per tahun. Hitung totalnya di <a href="{{prefix}}pengembalian-pensiun/">kalkulator pengembalian pensiun</a>.</p>
+<h2>Jika upah Anda sudah di atas ₩10.700</h2>
+<p>Kenaikan upah minimum hanya mewajibkan majikan menaikkan upah yang di bawah ₩10.700. Jika upah Anda sudah lebih tinggi dan tidak dinaikkan, gaji bersih justru bisa sedikit turun karena potongan naik. Contoh: upah ₩11.000 per jam dengan 40 jam lembur memberi gaji bersih ₩2.590.150 di 2026 dan ₩2.583.290 di 2027, turun ₩6.860 per bulan. Kenaikan di atas upah minimum tergantung kesepakatan dengan majikan, misalnya saat <a href="{{prefix}}perpanjangan-kerja/">perpanjangan kontrak</a>.</p>
+<h2>Kapan kenaikan terlihat di slip gaji?</h2>
+<p>Upah minimum baru berlaku untuk jam kerja mulai 1 Januari 2027, walaupun kontrak Anda masih menulis angka lama. Kenaikan biasanya terlihat di gaji Januari, yang dibayar akhir Januari atau awal Februari tergantung tanggal gajian. Cocokkan dengan <a href="{{prefix}}cek-slip-gaji/">alat cek slip gaji</a>: upah normal per jam di slip minimal harus ₩10.700.</p>
+<h2>Kesalahan yang sering terjadi</h2>
+<ul>
+  <li><strong>Majikan masih memakai upah 2026 di bulan Januari.</strong> Ini termasuk upah yang kurang dibayar. Tanyakan dengan sopan dan simpan slip gajinya.</li>
+  <li><strong>Lembur masih dihitung dari ₩10.320.</strong> Upah lembur, malam, dan hari libur harus memakai upah per jam yang baru.</li>
+  <li><strong>Mengira potongan pensiun yang naik adalah kerugian.</strong> Iuran pensiun bisa diklaim kembali saat pulang, ditambah bagian majikan.</li>
+  <li><strong>Membandingkan gaji kotor 2027 dengan gaji bersih 2026.</strong> Bandingkan yang sejenis, seperti di kalkulator di atas.</li>
+</ul>
+<h2>Pertanyaan umum</h2>
+<p><strong>Kontrak saya menulis ₩10.320. Apakah otomatis naik?</strong><br>Ya untuk batas minimum. Mulai 1 Januari 2027 majikan wajib membayar minimal ₩10.700 per jam walaupun kontrak belum diubah. Lihat <a href="{{prefix}}upah-minimum/">upah minimum</a>.</p>
+<p><strong>Apakah pekerja pertanian dan perikanan juga naik?</strong><br>Ya. Upah minimum berlaku untuk semua sektor. Yang berbeda di pertanian adalah aturan lembur dan hari libur. Lihat <a href="{{prefix}}kerja-pertanian/">panduan kerja pertanian</a>.</p>
+<p><strong>Apakah pesangon ikut naik?</strong><br>Ya. Pesangon dihitung dari upah rata-rata 3 bulan terakhir, jadi gaji yang lebih tinggi menaikkan pesangon. Hitung di <a href="{{prefix}}pesangon/">kalkulator pesangon</a>.</p>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function fmt(n) { return Math.round(n).toLocaleString('id-ID'); }
+  function run() {
+    var h26 = num($('h26'));
+    var h27 = $('h27').value.trim() ? num($('h27')) : Math.max(h26, Calc.RATES_BY_YEAR[2027].minimumWage);
+    var o = { baseHours: 209, overtimeHours: num($('ot')), nightHours: num($('night')), smallWorkplace: $('small').checked, agriculture: $('agri').checked };
+    var a = Calc.monthlyPay(Object.assign({ hourly: h26 }, o));
+    var b = Calc.withYear(2027, function () { return Calc.monthlyPay(Object.assign({ hourly: h27 }, o)); });
+    var d = b.net - a.net, rate = num($('rate'));
+    $('diff').textContent = (d >= 0 ? '+' : '−') + won(Math.abs(d));
+    $('diffLine').textContent = 'Setahun ' + (d >= 0 ? '+' : '−') + won(Math.abs(d * 12)) + (rate ? ' (≈ ' + (d >= 0 ? '+' : '−') + rp(Math.abs(d * rate)) + ' per bulan)' : '') + '.';
+    var rows = [['', '2026', '2027'], ['Upah per jam', fmt(h26), fmt(h27)], ['Gaji kotor', fmt(a.gross), fmt(b.gross)],
+      ['Pensiun', fmt(a.deductions.pension), fmt(b.deductions.pension)],
+      ['Kesehatan + perawatan', fmt(a.deductions.health + a.deductions.longTermCare), fmt(b.deductions.health + b.deductions.longTermCare)],
+      ['Pajak', fmt(a.deductions.incomeTax + a.deductions.localTax), fmt(b.deductions.incomeTax + b.deductions.localTax)],
+      ['Gaji bersih', fmt(a.net), fmt(b.net)]];
+    var t = $('cmp27'); t.innerHTML = '';
+    rows.forEach(function (r, i) {
+      var tr = document.createElement('tr');
+      r.forEach(function (c) { var td = document.createElement('td'); if (i === 0 || i === rows.length - 1) { var s = document.createElement('strong'); s.textContent = c; td.appendChild(s); } else td.textContent = c; tr.appendChild(td); });
+      t.appendChild(tr);
+    });
+    $('note27').textContent = h27 < Calc.RATES_BY_YEAR[2027].minimumWage
+      ? '⚠️ Upah 2027 di bawah upah minimum ₩10.700. Majikan wajib membayar minimal ₩10.700 per jam.'
+      : (h26 >= Calc.RATES_BY_YEAR[2027].minimumWage && !$('h27').value.trim() ? 'Upah Anda sudah di atas upah minimum 2027, jadi dianggap tidak berubah. Isi upah 2027 jika majikan menaikkannya.' : '');
+  }
+  document.querySelectorAll('main form input').forEach(function (el) { el.addEventListener('input', run); el.addEventListener('change', run); });
+  run();
+});
+</script>
