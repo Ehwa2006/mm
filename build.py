@@ -72,6 +72,8 @@ PAGES = [
      "Standar asrama majikan menurut hukum Korea: 2,5 m² per orang, pemanas, toilet, alat kebakaran, larangan asrama di rumah kaca, dan cara melapor."),
     ("kontrak-kerja", "panduan", "Kontrak Kerja", "Cara Membaca Kontrak Kerja Standar EPS (표준근로계약서): Poin yang Wajib Dicek",
      "Arti setiap bagian kontrak kerja EPS: masa kontrak, masa percobaan dan upah 90%, jam kerja, hari libur, asrama, dan langkah jika kenyataan berbeda."),
+    ("dokumen-kerja", "panduan", "Dokumen Kerja", "Dokumen Kerja yang Wajib Disimpan Pekerja EPS: Surat Keterangan Kerja, Bukti Penghasilan, Slip Gaji",
+     "Surat keterangan kerja (사용증명서) bisa diminta sampai 3 tahun setelah berhenti. Daftar dokumen untuk visa E-7-4, kembali ke Korea, dan klaim hak, plus cara mendapatkannya."),
     ("slip-gaji", "panduan", "Membaca Slip Gaji", "Cara Membaca Slip Gaji Korea (임금명세서) untuk Pekerja Indonesia",
      "Arti setiap baris di slip gaji Korea: gaji pokok, lembur, uang libur, potongan asuransi dan pajak. Daftar hal yang harus dicek setiap bulan."),
     ("batas-jam-kerja", "panduan", "Batas Jam Kerja", "Batas Jam Kerja Korea 52 Jam per Minggu (주 52시간): Aturan dan Cek Jam Anda",
@@ -356,6 +358,13 @@ SOURCES = {
         ("Buku Saku PMI BPJS Ketenagakerjaan", "https://www.bpjsketenagakerjaan.go.id/assets/uploads/upload_file/Buku_Saku_PMI_20250812_fix.pdf"),
         ("Peraturan Menteri Ketenagakerjaan Nomor 4 Tahun 2023", "https://peraturan.go.id/files/Permenaker+-no-4-tahun-2023.pdf"),
     ],
+    "dokumen-kerja": [
+        ("Undang-Undang Standar Ketenagakerjaan (근로기준법) Pasal 17, 39, 48, 49", "https://www.law.go.kr/법령/근로기준법"),
+        ("Peraturan Pelaksanaan 근로기준법 Pasal 19: syarat meminta 사용증명서", "https://www.law.go.kr/법령/근로기준법시행령"),
+        ("Gov24 (정부24): bukti penghasilan (소득금액증명)", "https://www.gov.kr/"),
+        ("Hometax (홈택스): layanan pajak online", "https://www.hometax.go.kr/"),
+        ("4대사회보험 정보연계센터: riwayat kepesertaan asuransi", "https://www.4insure.or.kr/"),
+    ],
     "belanja-online": [
         ("Law Times: Bea Cukai Korea umumkan perubahan 2026 (kode bea cukai pribadi berlaku 1 tahun)", "https://www.lawtimes.co.kr/news/articleView.html?idxno=216478"),
         ("iNews24: masa berlaku dan verifikasi kode bea cukai pribadi", "https://www.inews24.com/view/1855696"),
@@ -466,7 +475,7 @@ OUT = os.path.join(ROOT, "docs")
 
 # Ikon per halaman untuk kartu di beranda dan "halaman terkait".
 ICONS = {
-    "kalkulator-gaji": "💰", "catatan-jam-kerja": "⏱️", "gaji-kerja-korea": "💵", "visa-e-7-4": "🎓", "paspor-ditahan": "🛂", "kirim-uang": "💸", "kontrak-kerja": "📝", "cek-slip-gaji": "🔍", "gaji-2027": "📈", "kamus-istilah": "📖", "asrama-pekerja": "🏠", "kembali-ke-korea": "✈️", "kirim-barang": "📦", "bpjs-pmi": "🛡️", "hentikan-kerja-bahaya": "⛔", "kesehatan-gratis": "🩺", "bahasa-korea-kerja": "🗣️", "tanggal-penting": "🗓️", "pesangon": "🎁", "pengembalian-pensiun": "🏦", "kalkulator-tabungan": "🐷", "biaya-hidup": "🛒", "ramadan-di-korea": "🕌", "pulang-sementara": "🛫", "penipuan": "🚨", "belanja-online": "🛍️",
+    "kalkulator-gaji": "💰", "catatan-jam-kerja": "⏱️", "gaji-kerja-korea": "💵", "visa-e-7-4": "🎓", "paspor-ditahan": "🛂", "kirim-uang": "💸", "kontrak-kerja": "📝", "cek-slip-gaji": "🔍", "gaji-2027": "📈", "kamus-istilah": "📖", "asrama-pekerja": "🏠", "kembali-ke-korea": "✈️", "kirim-barang": "📦", "bpjs-pmi": "🛡️", "hentikan-kerja-bahaya": "⛔", "kesehatan-gratis": "🩺", "bahasa-korea-kerja": "🗣️", "tanggal-penting": "🗓️", "pesangon": "🎁", "pengembalian-pensiun": "🏦", "kalkulator-tabungan": "🐷", "biaya-hidup": "🛒", "ramadan-di-korea": "🕌", "pulang-sementara": "🛫", "penipuan": "🚨", "belanja-online": "🛍️", "dokumen-kerja": "📂",
     "kalkulator-shift": "🌙", "upah-normal": "📈", "uang-libur-mingguan": "📅", "cuti-tahunan": "🏖️",
     "libur-nasional": "🎉", "pajak-akhir-tahun": "🧾", "tunjangan-pengangguran": "🤝", "potongan-asrama": "🏠",
     "slip-gaji": "📄", "batas-jam-kerja": "⏱️", "pajak-berhenti-kerja": "✈️", "kerja-musim-dingin": "❄️",

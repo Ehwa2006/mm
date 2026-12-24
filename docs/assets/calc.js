@@ -817,7 +817,15 @@
     return { expiry: isoDate(expiry), renewFrom: isoDate(addDays(expiry, -30)), renewUntil: isoDate(addDays(expiry, 30)) };
   }
 
-  var api = { RATES: RATES, directPurchase: directPurchase, pccExpiry: pccExpiry, lateWage: lateWage, KR_HOLIDAYS: KR_HOLIDAYS, tripLeave: tripLeave, budget: budget, prayerTimes: prayerTimes, RATES_BY_YEAR: RATES_BY_YEAR, withYear: withYear, midYearSettlement: midYearSettlement, shutdownAllowance: shutdownAllowance, workDay: workDay, pmiShipment: pmiShipment, payslipCheck: payslipCheck, monthsToTarget: monthsToTarget, annualContractSalary: annualContractSalary, remittance: remittance, remittanceNeeded: remittanceNeeded, monthLog: monthLog, epsKeyDates: epsKeyDates, addMonths: addMonths, unemployment: unemployment, sicknessBenefit: sicknessBenefit, yearEndDependents: yearEndDependents, publicHolidayPay: publicHolidayPay, shiftPay: shiftPay, weeklyLimit: weeklyLimit, maternityLeave: maternityLeave, ordinaryHourly: ordinaryHourly, dormDeductionLimit: dormDeductionLimit, savings: savings, deductions: deductions, monthlyPay: monthlyPay,
+  /* Dokumen kerja: surat keterangan kerja (사용증명서) bisa diminta sampai 3 tahun setelah berhenti
+     (dihitung konservatif, sehari lebih awal); bukti penghasilan (소득금액증명) pekerja tersedia mulai 1 Mei tahun berikutnya. */
+  function docDeadlines(opts) {
+    var left = parseDate(opts.left);
+    if (isNaN(left)) return null;
+    return { certificateBy: isoDate(addDays(addMonths(left, 36), -1)), incomeProofFrom: (left.getUTCFullYear() + 1) + '-05-01' };
+  }
+
+  var api = { RATES: RATES, docDeadlines: docDeadlines, directPurchase: directPurchase, pccExpiry: pccExpiry, lateWage: lateWage, KR_HOLIDAYS: KR_HOLIDAYS, tripLeave: tripLeave, budget: budget, prayerTimes: prayerTimes, RATES_BY_YEAR: RATES_BY_YEAR, withYear: withYear, midYearSettlement: midYearSettlement, shutdownAllowance: shutdownAllowance, workDay: workDay, pmiShipment: pmiShipment, payslipCheck: payslipCheck, monthsToTarget: monthsToTarget, annualContractSalary: annualContractSalary, remittance: remittance, remittanceNeeded: remittanceNeeded, monthLog: monthLog, epsKeyDates: epsKeyDates, addMonths: addMonths, unemployment: unemployment, sicknessBenefit: sicknessBenefit, yearEndDependents: yearEndDependents, publicHolidayPay: publicHolidayPay, shiftPay: shiftPay, weeklyLimit: weeklyLimit, maternityLeave: maternityLeave, ordinaryHourly: ordinaryHourly, dormDeductionLimit: dormDeductionLimit, savings: savings, deductions: deductions, monthlyPay: monthlyPay,
     severance: severance, pensionRefund: pensionRefund,
     weeklyHolidayPay: weeklyHolidayPay, annualLeave: annualLeave };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

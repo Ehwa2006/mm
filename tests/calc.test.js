@@ -526,3 +526,8 @@ test('pccExpiry: 1 tahun untuk kode terbit 2026, ulang tahun 2027 untuk kode lam
   assert.strictEqual(C.pccExpiry({ birthday: '02-29' }).expiry, '2027-02-28');
   assert.strictEqual(C.pccExpiry({ birthday: '' }), null);
 });
+
+test('docDeadlines: batas minta surat keterangan kerja dan tanggal bukti penghasilan', () => {
+  assert.deepStrictEqual(C.docDeadlines({ left: '2027-03-15' }), { certificateBy: '2030-03-14', incomeProofFrom: '2028-05-01' });
+  assert.strictEqual(C.docDeadlines({ left: '' }), null);
+});
