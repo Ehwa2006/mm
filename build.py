@@ -275,6 +275,7 @@ SOURCES = {
         ("Korea.kr: pekerja asing boleh pindah kerja tanpa persetujuan jika diperlakukan tidak adil", "https://www.korea.kr/news/policyNewsView.do?newsId=148891980"),
         ("Korea.kr: pindah kerja tanpa batas jumlah untuk perlakuan tidak adil", "https://www.korea.kr/news/policyNewsView.do?newsId=148893266"),
         ("Danuri Call Center 1577-1366", "https://www.liveinkorea.kr/web/lay1/S1T40C44/contents.do"),
+        ("찾기쉬운 생활법령정보: cara menangani perundungan di tempat kerja (근로기준법 76조의3)", "https://www.easylaw.go.kr/CSA/template/hwp/csm/1658/3-3-1-8/parsed/content.view.html"),
     ],
     "gaji-tidak-dibayar": [
         ("Kementerian Ketenagakerjaan: cara menyelesaikan gaji tertunggak", "https://labor.moel.go.kr/minwonSysInfo/wagesolway.do"),
