@@ -100,6 +100,8 @@ PAGES = [
      "Batas 3 kali pindah kerja, alasan yang diizinkan, batas wilayah, dan batas waktu 1 dan 3 bulan untuk pekerja EPS/E-9 di Korea."),
     ("kekerasan-pelecehan", "panduan", "Kekerasan & Pelecehan", "Kekerasan dan Pelecehan di Tempat Kerja Korea: Cara Melapor dan Pindah Kerja Tanpa Persetujuan",
      "Pekerja E-9 yang mengalami kekerasan, kata kasar berulang, atau pelecehan seksual boleh pindah kerja tanpa izin majikan. Cara melapor dan nomor bantuan bahasa Indonesia."),
+    ("penipuan", "panduan", "Penipuan", "Penipuan yang Mengincar Pekerja Asing di Korea: Pinjam Rekening, Nomor Ponsel, Voice Phishing",
+     "Jangan pinjamkan rekening atau nomor ponsel: hukumannya sampai 5 tahun penjara. Cek tanda penipuan, cara melapor ke 112, dan cara membekukan transfer di bank."),
     ("paspor-ditahan", "panduan", "Paspor Ditahan", "Paspor, ARC, atau Buku Tabungan Ditahan Majikan? Hak dan Langkah Pekerja EPS",
      "Majikan menahan paspor, ARC, atau kartu ATM Anda? Aturan Korea melarangnya sebagai jaminan. Cara meminta kembali, bukti, dan nomor bantuan."),
     ("gaji-tidak-dibayar", "panduan", "Gaji Tidak Dibayar", "Gaji Tidak Dibayar di Korea (임금체불): Cara Melapor untuk Pekerja Asing",
@@ -346,6 +348,12 @@ SOURCES = {
         ("Buku Saku PMI BPJS Ketenagakerjaan", "https://www.bpjsketenagakerjaan.go.id/assets/uploads/upload_file/Buku_Saku_PMI_20250812_fix.pdf"),
         ("Peraturan Menteri Ketenagakerjaan Nomor 4 Tahun 2023", "https://peraturan.go.id/files/Permenaker+-no-4-tahun-2023.pdf"),
     ],
+    "penipuan": [
+        ("Undang-Undang Transaksi Keuangan Elektronik (전자금융거래법) Pasal 6 dan 49", "https://www.law.go.kr/법령/전자금융거래법"),
+        ("찾기쉬운 생활법령정보: penyalahgunaan nama untuk ponsel (전기통신사업법)", "https://www.easylaw.go.kr/CSA/template/hwp/csm/1650/2-2-1-13/parsed/content.view.html"),
+        ("Korea.kr: laporan penipuan telepon disatukan ke 112 (2023)", "https://www.korea.kr/news/policyNewsView.do?newsId=148917729"),
+        ("Financial Services Commission: sistem tanggap penipuan keuangan", "https://www.fsc.go.kr/no010101/80830"),
+    ],
     "pulang-sementara": [
         ("Imigrasi Korea: pembebasan izin masuk kembali diberlakukan lagi mulai 1 April 2022", "https://www.immigration.go.kr/bbs/immigration/47/557557/artclView.do"),
         ("Korea.kr: tidak masuk 5 hari tanpa izin dianggap meninggalkan tempat kerja (이탈)", "https://m.korea.kr/news/actuallyView.do?newsId=148909858"),
@@ -443,7 +451,7 @@ OUT = os.path.join(ROOT, "docs")
 
 # Ikon per halaman untuk kartu di beranda dan "halaman terkait".
 ICONS = {
-    "kalkulator-gaji": "💰", "catatan-jam-kerja": "⏱️", "gaji-kerja-korea": "💵", "visa-e-7-4": "🎓", "paspor-ditahan": "🛂", "kirim-uang": "💸", "kontrak-kerja": "📝", "cek-slip-gaji": "🔍", "gaji-2027": "📈", "kamus-istilah": "📖", "asrama-pekerja": "🏠", "kembali-ke-korea": "✈️", "kirim-barang": "📦", "bpjs-pmi": "🛡️", "hentikan-kerja-bahaya": "⛔", "kesehatan-gratis": "🩺", "bahasa-korea-kerja": "🗣️", "tanggal-penting": "🗓️", "pesangon": "🎁", "pengembalian-pensiun": "🏦", "kalkulator-tabungan": "🐷", "biaya-hidup": "🛒", "ramadan-di-korea": "🕌", "pulang-sementara": "🛫",
+    "kalkulator-gaji": "💰", "catatan-jam-kerja": "⏱️", "gaji-kerja-korea": "💵", "visa-e-7-4": "🎓", "paspor-ditahan": "🛂", "kirim-uang": "💸", "kontrak-kerja": "📝", "cek-slip-gaji": "🔍", "gaji-2027": "📈", "kamus-istilah": "📖", "asrama-pekerja": "🏠", "kembali-ke-korea": "✈️", "kirim-barang": "📦", "bpjs-pmi": "🛡️", "hentikan-kerja-bahaya": "⛔", "kesehatan-gratis": "🩺", "bahasa-korea-kerja": "🗣️", "tanggal-penting": "🗓️", "pesangon": "🎁", "pengembalian-pensiun": "🏦", "kalkulator-tabungan": "🐷", "biaya-hidup": "🛒", "ramadan-di-korea": "🕌", "pulang-sementara": "🛫", "penipuan": "🚨",
     "kalkulator-shift": "🌙", "upah-normal": "📈", "uang-libur-mingguan": "📅", "cuti-tahunan": "🏖️",
     "libur-nasional": "🎉", "pajak-akhir-tahun": "🧾", "tunjangan-pengangguran": "🤝", "potongan-asrama": "🏠",
     "slip-gaji": "📄", "batas-jam-kerja": "⏱️", "pajak-berhenti-kerja": "✈️", "kerja-musim-dingin": "❄️",
