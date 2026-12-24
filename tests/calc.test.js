@@ -468,3 +468,27 @@ test('prayerTimes: posisi matahari cocok dengan pustaka astral (±60 detik), kri
   // Tanpa ihtiyat, Maghrib = matahari terbenam dibulatkan ke menit terdekat
   assert.strictEqual(C.prayerTimes({ date: '2027-02-08', lat: 37.5665, lon: 126.9780, ihtiyat: 0 }).maghrib, '18:03');
 });
+
+test('tripLeave: hari cuti, libur Korea, dan batas kembali tanpa izin masuk kembali', () => {
+  const r = C.tripLeave({ depart: '2027-03-05', back: '2027-03-21' });
+  assert.strictEqual(r.days, 17);
+  assert.strictEqual(r.leaveDays, 11);
+  assert.strictEqual(r.holidayWorkdays, 0);
+  assert.strictEqual(r.reentryBy, '2028-03-04');
+  assert.strictEqual(r.limitedByStay, false);
+  assert.strictEqual(r.backInTime, true);
+  // Kerja hari Sabtu: tambah 3 hari Sabtu
+  assert.strictEqual(C.tripLeave({ depart: '2027-03-05', back: '2027-03-21', saturdayWork: true }).leaveDays, 14);
+  // Chuseok 14–16 Sep 2027 tidak perlu cuti
+  const c = C.tripLeave({ depart: '2027-09-13', back: '2027-09-19' });
+  assert.strictEqual(c.leaveDays, 2);
+  assert.strictEqual(c.holidayWorkdays, 3);
+  // Izin tinggal habis lebih dulu: batas kembali = tanggal habis izin tinggal
+  const e = C.tripLeave({ depart: '2027-03-05', back: '2027-10-10', stayExpiry: '2027-09-30' });
+  assert.strictEqual(e.reentryBy, '2027-09-30');
+  assert.strictEqual(e.limitedByStay, true);
+  assert.strictEqual(e.backInTime, false);
+  // Tanggal kembali sebelum berangkat
+  assert.strictEqual(C.tripLeave({ depart: '2027-03-10', back: '2027-03-01' }), null);
+  assert.strictEqual(C.tripLeave({ depart: '', back: '2027-03-01' }), null);
+});

@@ -114,6 +114,8 @@ PAGES = [
      "Asuransi kepulangan, jaminan upah, biaya pulang, dan kecelakaan untuk pekerja E-9: siapa yang bayar, batas waktu daftar, dan cara klaim saat pulang."),
     ("bpjs-pmi", "panduan", "BPJS untuk PMI", "BPJS Ketenagakerjaan untuk Pekerja Migran di Korea: Iuran, Manfaat, dan Cara Klaim",
      "BPJS Ketenagakerjaan untuk PMI di Korea: iuran JKK dan JKM Rp370.000 per 24 bulan, manfaat aturan 2023, hubungan dengan asuransi Korea, dan cara klaim."),
+    ("pulang-sementara", "panduan", "Pulang Sementara", "Pulang Sementara ke Indonesia Saat Kontrak EPS: Cuti, Izin Masuk Kembali, HP dan Bea Cukai",
+     "Pulang kampung saat masih kontrak di Korea: hitung hari cuti, batas kembali tanpa re-entry permit, aturan HP dan uang tunai, dan cara agar tidak dianggap kabur."),
     ("persiapan-pulang", "panduan", "Checklist Pulang", "Checklist Sebelum Pulang dari Korea: Pesangon, Pensiun, Asuransi, Pajak, ARC",
      "Checklist interaktif untuk pekerja EPS sebelum pulang ke Indonesia: pesangon, pengembalian pensiun, asuransi kepulangan, pajak, rekening, ponsel, dan ARC."),
     ("pekerja-setia", "panduan", "Pekerja Setia", "Program Pekerja Setia E-9: Kembali ke Korea Setelah 1 Bulan (성실근로자 재입국)",
@@ -332,6 +334,15 @@ SOURCES = {
         ("Buku Saku PMI BPJS Ketenagakerjaan", "https://www.bpjsketenagakerjaan.go.id/assets/uploads/upload_file/Buku_Saku_PMI_20250812_fix.pdf"),
         ("Peraturan Menteri Ketenagakerjaan Nomor 4 Tahun 2023", "https://peraturan.go.id/files/Permenaker+-no-4-tahun-2023.pdf"),
     ],
+    "pulang-sementara": [
+        ("Imigrasi Korea: pembebasan izin masuk kembali diberlakukan lagi mulai 1 April 2022", "https://www.immigration.go.kr/bbs/immigration/47/557557/artclView.do"),
+        ("Korea.kr: tidak masuk 5 hari tanpa izin dianggap meninggalkan tempat kerja (이탈)", "https://m.korea.kr/news/actuallyView.do?newsId=148909858"),
+        ("Peraturan Menteri Keuangan Nomor 141 Tahun 2023: barang PMI (JDIH Kemenkeu)", "https://jdih.kemenkeu.go.id/download/2ad57359-063b-4014-b932-e94a29d39486/2023pmkeuangan141.pdf"),
+        ("Bea Cukai: formulir e-CD (Electronic Customs Declaration)", "https://ecd.beacukai.go.id/"),
+        ("Sekretariat Kabinet: bawa uang Rp100 juta masuk/keluar wajib lapor Bea Cukai", "https://setkab.go.id/bawa-uangcek-rp100-juta-masukkeluar-pelabuhanbandara-wajib-lapor-bea-dan-cukai"),
+        ("PP Nomor 99 Tahun 2016 tentang pembawaan uang tunai", "https://peraturan.go.id/files/pp99-2016bt.pdf"),
+        ("Bea Cukai Korea (관세청): lapor uang lebih dari USD 10.000", "https://www.customs.go.kr/kcs/cm/cntnts/cntntsView.do?cntntsId=829&mi=2842"),
+    ],
     "ramadan-di-korea": [
         ("Pojoksatu: PP Muhammadiyah tetapkan 1 Ramadan 1448 H 8 Februari, Lebaran 9 Maret 2027", "https://pojoksatu.id/nasional/pp-muhammadiyah-tetapkan-bulan-ramadan-1448-hijriah-tanggal-8-februari-sementara-lebaran-9-maret-2027"),
         ("Kementerian Sekretariat Negara: SKB 3 Menteri libur nasional dan cuti bersama 2027", "https://setneg.go.id/baca/index/inilah_skb_3_menteri_libur_nasional_dan_cuti_bersama_2027"),
@@ -420,7 +431,7 @@ OUT = os.path.join(ROOT, "docs")
 
 # Ikon per halaman untuk kartu di beranda dan "halaman terkait".
 ICONS = {
-    "kalkulator-gaji": "💰", "catatan-jam-kerja": "⏱️", "gaji-kerja-korea": "💵", "visa-e-7-4": "🎓", "paspor-ditahan": "🛂", "kirim-uang": "💸", "kontrak-kerja": "📝", "cek-slip-gaji": "🔍", "gaji-2027": "📈", "kamus-istilah": "📖", "asrama-pekerja": "🏠", "kembali-ke-korea": "✈️", "kirim-barang": "📦", "bpjs-pmi": "🛡️", "hentikan-kerja-bahaya": "⛔", "kesehatan-gratis": "🩺", "bahasa-korea-kerja": "🗣️", "tanggal-penting": "🗓️", "pesangon": "🎁", "pengembalian-pensiun": "🏦", "kalkulator-tabungan": "🐷", "biaya-hidup": "🛒", "ramadan-di-korea": "🕌",
+    "kalkulator-gaji": "💰", "catatan-jam-kerja": "⏱️", "gaji-kerja-korea": "💵", "visa-e-7-4": "🎓", "paspor-ditahan": "🛂", "kirim-uang": "💸", "kontrak-kerja": "📝", "cek-slip-gaji": "🔍", "gaji-2027": "📈", "kamus-istilah": "📖", "asrama-pekerja": "🏠", "kembali-ke-korea": "✈️", "kirim-barang": "📦", "bpjs-pmi": "🛡️", "hentikan-kerja-bahaya": "⛔", "kesehatan-gratis": "🩺", "bahasa-korea-kerja": "🗣️", "tanggal-penting": "🗓️", "pesangon": "🎁", "pengembalian-pensiun": "🏦", "kalkulator-tabungan": "🐷", "biaya-hidup": "🛒", "ramadan-di-korea": "🕌", "pulang-sementara": "🛫",
     "kalkulator-shift": "🌙", "upah-normal": "📈", "uang-libur-mingguan": "📅", "cuti-tahunan": "🏖️",
     "libur-nasional": "🎉", "pajak-akhir-tahun": "🧾", "tunjangan-pengangguran": "🤝", "potongan-asrama": "🏠",
     "slip-gaji": "📄", "batas-jam-kerja": "⏱️", "pajak-berhenti-kerja": "✈️", "kerja-musim-dingin": "❄️",

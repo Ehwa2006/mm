@@ -754,7 +754,34 @@
     return out;
   }
 
-  var api = { RATES: RATES, budget: budget, prayerTimes: prayerTimes, RATES_BY_YEAR: RATES_BY_YEAR, withYear: withYear, midYearSettlement: midYearSettlement, shutdownAllowance: shutdownAllowance, workDay: workDay, pmiShipment: pmiShipment, payslipCheck: payslipCheck, monthsToTarget: monthsToTarget, annualContractSalary: annualContractSalary, remittance: remittance, remittanceNeeded: remittanceNeeded, monthLog: monthLog, epsKeyDates: epsKeyDates, addMonths: addMonths, unemployment: unemployment, sicknessBenefit: sicknessBenefit, yearEndDependents: yearEndDependents, publicHolidayPay: publicHolidayPay, shiftPay: shiftPay, weeklyLimit: weeklyLimit, maternityLeave: maternityLeave, ordinaryHourly: ordinaryHourly, dormDeductionLimit: dormDeductionLimit, savings: savings, deductions: deductions, monthlyPay: monthlyPay,
+  /* Libur resmi Korea (관공서 공휴일) termasuk libur pengganti; sama dengan daftar di /libur-nasional/. */
+  var KR_HOLIDAYS = ['2026-12-25', '2027-01-01', '2027-02-06', '2027-02-07', '2027-02-08', '2027-02-09', '2027-03-01',
+    '2027-05-01', '2027-05-03', '2027-05-05', '2027-05-13', '2027-06-06', '2027-07-17', '2027-07-19', '2027-08-15',
+    '2027-08-16', '2027-09-14', '2027-09-15', '2027-09-16', '2027-10-03', '2027-10-04', '2027-10-09', '2027-10-11',
+    '2027-12-25', '2027-12-27'];
+
+  /* Pulang sementara: hari kerja yang perlu cuti, dan batas kembali tanpa izin masuk kembali
+     (1 tahun sejak keluar, atau tanggal habis izin tinggal jika lebih awal; dihitung konservatif). */
+  function tripLeave(opts) {
+    var d0 = parseDate(opts.depart), d1 = parseDate(opts.back);
+    if (isNaN(d0) || isNaN(d1) || d1 < d0) return null;
+    var hol = {};
+    KR_HOLIDAYS.forEach(function (h) { hol[h] = true; });
+    var lastWorkday = opts.saturdayWork ? 6 : 5;
+    var days = daysBetween(d0, d1) + 1, leave = 0, holidays = 0;
+    for (var i = 0; i < days; i++) {
+      var d = addDays(d0, i), wd = d.getUTCDay();
+      if (wd < 1 || wd > lastWorkday) continue;
+      if (hol[isoDate(d)]) holidays++; else leave++;
+    }
+    var limit = addDays(addMonths(d0, 12), -1);
+    var expiry = opts.stayExpiry ? parseDate(opts.stayExpiry) : null;
+    var byStay = !!(expiry && !isNaN(expiry) && expiry < limit);
+    if (byStay) limit = expiry;
+    return { days: days, leaveDays: leave, holidayWorkdays: holidays, reentryBy: isoDate(limit), limitedByStay: byStay, backInTime: d1 <= limit };
+  }
+
+  var api = { RATES: RATES, KR_HOLIDAYS: KR_HOLIDAYS, tripLeave: tripLeave, budget: budget, prayerTimes: prayerTimes, RATES_BY_YEAR: RATES_BY_YEAR, withYear: withYear, midYearSettlement: midYearSettlement, shutdownAllowance: shutdownAllowance, workDay: workDay, pmiShipment: pmiShipment, payslipCheck: payslipCheck, monthsToTarget: monthsToTarget, annualContractSalary: annualContractSalary, remittance: remittance, remittanceNeeded: remittanceNeeded, monthLog: monthLog, epsKeyDates: epsKeyDates, addMonths: addMonths, unemployment: unemployment, sicknessBenefit: sicknessBenefit, yearEndDependents: yearEndDependents, publicHolidayPay: publicHolidayPay, shiftPay: shiftPay, weeklyLimit: weeklyLimit, maternityLeave: maternityLeave, ordinaryHourly: ordinaryHourly, dormDeductionLimit: dormDeductionLimit, savings: savings, deductions: deductions, monthlyPay: monthlyPay,
     severance: severance, pensionRefund: pensionRefund,
     weeklyHolidayPay: weeklyHolidayPay, annualLeave: annualLeave };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
