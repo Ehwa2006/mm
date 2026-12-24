@@ -32,6 +32,7 @@
     <tr><td>Pajak daerah (지방소득세)</td><td id="ltax"></td></tr>
     <tr><td>Asrama/makan</td><td id="dormOut"></td></tr>
   </table>
+  <p class="hint">Langkah berikutnya: <a id="toBudget" href="{{prefix}}biaya-hidup/">bagi gaji bersih ini untuk biaya hidup dan kiriman</a>, atau <a id="toSave" href="{{prefix}}kalkulator-tabungan/">hitung tabungan sampai kontrak selesai</a>.</p>
 </div>
 <div class="ad-slot"></div>
 <h2>Cara menghitung upah lembur di Korea</h2>
@@ -81,6 +82,8 @@ document.addEventListener('DOMContentLoaded', function () {
     care.textContent = minus(r.deductions.longTermCare); emp.textContent = minus(r.deductions.employment);
     itax.textContent = minus(r.deductions.incomeTax); ltax.textContent = minus(r.deductions.localTax);
     dormOut.textContent = minus(r.dormDeduction);
+    document.getElementById('toBudget').href = '{{prefix}}biaya-hidup/?bIncome=' + Math.max(0, Math.round(r.net));
+    document.getElementById('toSave').href = '{{prefix}}kalkulator-tabungan/?gross=' + Math.round(r.gross) + '&net=' + Math.max(0, Math.round(r.net));
   }
   [hourly, base, ot, night, hol, hol8, dorm, rate, small, agri, ei].forEach(function (el) { el.addEventListener('input', run); });
   run();
