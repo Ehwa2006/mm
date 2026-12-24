@@ -307,6 +307,8 @@ SOURCES = {
     "kartu-arc": [
         ("찾기쉬운 생활법령정보: registrasi dan laporan perubahan pekerja asing", "https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=2042&ccfNo=4&cciNo=1&cnpClsNo=1"),
         ("Gov24: laporan pindah alamat orang asing", "https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=12700000026"),
+        ("Kementerian Kehakiman Korea: penerbitan ARC versi ponsel (모바일 외국인등록증)", "https://www.moj.go.kr/bbs/immigration/220/591020/artclView.do"),
+        ("Situs resmi kartu identitas ponsel Korea", "https://www.mobileid.go.kr/"),
     ],
     "bahasa-korea-kerja": [
         ("EPS-TOPIK (HRD Korea)", "https://eps.hrdkorea.or.kr/"),
