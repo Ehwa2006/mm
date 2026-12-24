@@ -272,6 +272,8 @@ SOURCES = {
     "pindah-kerja": [
         ("Korea.kr: pembatasan wilayah dan sektor untuk pindah kerja", "https://www.korea.kr/news/policyNewsView.do?newsId=148917291"),
         ("찾기쉬운 생활법령정보: perubahan tempat kerja", "https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=2042&ccfNo=3&cciNo=2&cnpClsNo=1"),
+        ("Newsis: rencana memperpendek masa pembatasan pindah kerja menjadi 1,5 tahun (29 Juli 2026)", "https://www.newsis.com/view/NISX20260729_0003728864"),
+        ("Kementerian Ketenagakerjaan Korea: kebijakan pekerja asing (EPS)", "https://www.moel.go.kr/policyitrd/policyItrdList.do?searchMclsCdList=E"),
     ],
     "kekerasan-pelecehan": [
         ("Korea.kr: pekerja asing boleh pindah kerja tanpa persetujuan jika diperlakukan tidak adil", "https://www.korea.kr/news/policyNewsView.do?newsId=148891980"),
