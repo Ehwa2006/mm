@@ -132,6 +132,8 @@ PAGES = [
      "Cara membuat nomor ponsel Korea untuk pekerja E-9: prabayar dengan paspor, paket hemat 알뜰폰, dokumen ARC dan rekening, serta bahaya meminjamkan nama."),
     ("aplikasi-penting", "panduan", "Aplikasi Penting", "Aplikasi Penting untuk Pekerja Indonesia di Korea: Chat, Penerjemah, Peta, Taksi",
      "Aplikasi yang wajib dipunya pekerja asing di Korea: KakaoTalk, Papago, Naver Map, Kakao T, HiKorea, dan tips menghindari penipuan."),
+    ("kamus-istilah", "panduan", "Kamus Istilah", "Kamus Istilah Gaji dan Kerja di Korea: 62 Kata Penting di Slip Gaji, Kontrak, dan Dokumen",
+     "Arti 62 istilah Korea di slip gaji, kontrak, asuransi, pajak, dan visa: 통상임금, 주휴수당, 퇴직금, 연말정산, dan lainnya, dengan cara baca dan suara."),
     ("bahasa-korea-kerja", "panduan", "Bahasa Korea Kerja", "Bahasa Korea untuk Kerja di Pabrik dan Pertanian: 92 Frasa Penting dengan Suara",
      "92 frasa bahasa Korea untuk kerja EPS: salam, perintah kerja, keselamatan, lembur dan gaji, sakit. Lengkap dengan cara baca, arti, suara, dan latihan."),
     ("nomor-penting", "panduan", "Nomor Penting", "Nomor Telepon Penting untuk Pekerja Indonesia di Korea (Bahasa Indonesia)",
@@ -341,6 +343,11 @@ SOURCES = {
         ("Peraturan Pelaksanaan 근로기준법: standar asrama", "https://www.law.go.kr/법령/근로기준법시행령"),
         ("Undang-Undang Ketenagakerjaan Asing (외국인고용법) Pasal 22-2: penyediaan asrama", "https://www.law.go.kr/법령/외국인근로자의고용등에관한법률"),
     ],
+    "kamus-istilah": [
+        ("Undang-Undang Standar Ketenagakerjaan (근로기준법)", "https://www.law.go.kr/법령/근로기준법"),
+        ("Peraturan Pelaksanaan 근로기준법 Pasal 27-2: isi wajib slip gaji", "https://www.law.go.kr/법령/근로기준법시행령"),
+        ("Aturan romanisasi bahasa Korea (국립국어원)", "https://www.korean.go.kr/"),
+    ],
     "gaji-2027": [
         ("Komisi Upah Minimum Korea (최저임금위원회)", "https://www.minimumwage.go.kr/"),
         ("Taxnet: upah minimum 2027 ₩10.700 per jam, ₩2.236.300 per bulan", "https://www.taxnet.co.kr/contents/taxnetpost/post-detail?id=4905"),
@@ -391,7 +398,7 @@ OUT = os.path.join(ROOT, "docs")
 
 # Ikon per halaman untuk kartu di beranda dan "halaman terkait".
 ICONS = {
-    "kalkulator-gaji": "💰", "catatan-jam-kerja": "⏱️", "gaji-kerja-korea": "💵", "visa-e-7-4": "🎓", "paspor-ditahan": "🛂", "kirim-uang": "💸", "kontrak-kerja": "📝", "cek-slip-gaji": "🔍", "gaji-2027": "📈", "asrama-pekerja": "🏠", "kembali-ke-korea": "✈️", "kirim-barang": "📦", "bpjs-pmi": "🛡️", "hentikan-kerja-bahaya": "⛔", "kesehatan-gratis": "🩺", "bahasa-korea-kerja": "🗣️", "tanggal-penting": "🗓️", "pesangon": "🎁", "pengembalian-pensiun": "🏦", "kalkulator-tabungan": "🐷",
+    "kalkulator-gaji": "💰", "catatan-jam-kerja": "⏱️", "gaji-kerja-korea": "💵", "visa-e-7-4": "🎓", "paspor-ditahan": "🛂", "kirim-uang": "💸", "kontrak-kerja": "📝", "cek-slip-gaji": "🔍", "gaji-2027": "📈", "kamus-istilah": "📖", "asrama-pekerja": "🏠", "kembali-ke-korea": "✈️", "kirim-barang": "📦", "bpjs-pmi": "🛡️", "hentikan-kerja-bahaya": "⛔", "kesehatan-gratis": "🩺", "bahasa-korea-kerja": "🗣️", "tanggal-penting": "🗓️", "pesangon": "🎁", "pengembalian-pensiun": "🏦", "kalkulator-tabungan": "🐷",
     "kalkulator-shift": "🌙", "upah-normal": "📈", "uang-libur-mingguan": "📅", "cuti-tahunan": "🏖️",
     "libur-nasional": "🎉", "pajak-akhir-tahun": "🧾", "tunjangan-pengangguran": "🤝", "potongan-asrama": "🏠",
     "slip-gaji": "📄", "batas-jam-kerja": "⏱️", "pajak-berhenti-kerja": "✈️", "kerja-musim-dingin": "❄️",
