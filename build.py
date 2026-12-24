@@ -48,6 +48,8 @@ PAGES = [
      "Cek apakah kiriman barang ke Indonesia masih bebas bea: batas FOB USD 500 per kiriman, 3 kali setahun untuk PMI terdaftar, dan bea atas kelebihannya."),
     ("tanggal-penting", "kalkulator", "Tanggal Penting", "Kalkulator Tanggal Penting Pekerja EPS: ARC, Asuransi, Perpanjangan, Pensiun",
      "Hitung semua batas waktu pekerja E-9 dari tanggal tiba dan kontrak: ARC 90 hari, asuransi, perpanjangan kerja, 4 tahun 10 bulan, klaim pensiun. Simpan ke kalender."),
+    ("biaya-hidup", "kalkulator", "Biaya Hidup", "Biaya Hidup di Korea untuk Pekerja EPS 2026: Kalkulator Anggaran Bulanan",
+     "Kalkulator biaya hidup pekerja EPS di Korea: makan, pulsa, transportasi, dan kiriman uang. Bandingkan dengan rata-rata pekerja E-9 yang mengirim 56,5% penghasilan."),
     ("kalkulator-tabungan", "kalkulator", "Tabungan", "Kalkulator Tabungan Kerja di Korea: Berapa Uang yang Dibawa Pulang?",
      "Hitung perkiraan tabungan selama kerja di Korea 1 tahun, 3 tahun, atau 4 tahun 10 bulan, termasuk pesangon dan pengembalian pensiun, dalam Won dan Rupiah."),
     ("kalkulator-shift", "kalkulator", "Kerja Shift", "Kalkulator Gaji Kerja Shift Korea (2 Shift / 3 Shift): Lembur dan Jam Malam",
@@ -328,6 +330,15 @@ SOURCES = {
         ("Buku Saku PMI BPJS Ketenagakerjaan", "https://www.bpjsketenagakerjaan.go.id/assets/uploads/upload_file/Buku_Saku_PMI_20250812_fix.pdf"),
         ("Peraturan Menteri Ketenagakerjaan Nomor 4 Tahun 2023", "https://peraturan.go.id/files/Permenaker+-no-4-tahun-2023.pdf"),
     ],
+    "biaya-hidup": [
+        ("Kementerian Kehakiman Korea (법무부): hasil Survei Imigran 2025, porsi kiriman uang pekerja E-9 56,5%", "https://www.moj.go.kr/bbs/moj/182/491762/download.do"),
+        ("Statistics Korea: 2025 Survey on Immigrants' Living Conditions and Labour Force (PDF)", "https://kostat.go.kr/ansk/file/2025_Survey_Immigrants.pdf"),
+        ("NewDaily: Survei Imigran 2026, sebaran gaji pekerja asing (21 Des 2026)", "https://biz.newdaily.co.kr/site/data/html/2026/12/21/2026122150256.html"),
+        ("Newsis: harga makan di luar Seoul November 2026 (21 Des 2026)", "https://www.newsis.com/view/NISX20261221_0003917401"),
+        ("Pemerintah Kota Seoul: tarif transportasi umum", "https://news.seoul.go.kr/traffic/traffic_price"),
+        ("Daum/News: '모두의 카드' mulai 1 Januari 2026 (새해 달라지는 것)", "https://v.daum.net/v/20251231090351403"),
+        ("Newsis: batas pengembalian 모두의 카드 diturunkan 50% (16 Apr 2026)", "https://mobile.newsis.com/view/NISX20260416_0003594819"),
+    ],
     "kirim-barang": [
         ("Peraturan Menteri Keuangan Nomor 141 Tahun 2023 (JDIH Kemenkeu)", "https://jdih.kemenkeu.go.id/download/2ad57359-063b-4014-b932-e94a29d39486/2023pmkeuangan141.pdf"),
         ("Pajak.go.id: kemudahan impor barang milik PMI", "https://www.pajak.go.id/id/artikel/kemudahan-impor-barang-milik-pmi-wujud-apresiasi-pemerintah"),
@@ -398,7 +409,7 @@ OUT = os.path.join(ROOT, "docs")
 
 # Ikon per halaman untuk kartu di beranda dan "halaman terkait".
 ICONS = {
-    "kalkulator-gaji": "💰", "catatan-jam-kerja": "⏱️", "gaji-kerja-korea": "💵", "visa-e-7-4": "🎓", "paspor-ditahan": "🛂", "kirim-uang": "💸", "kontrak-kerja": "📝", "cek-slip-gaji": "🔍", "gaji-2027": "📈", "kamus-istilah": "📖", "asrama-pekerja": "🏠", "kembali-ke-korea": "✈️", "kirim-barang": "📦", "bpjs-pmi": "🛡️", "hentikan-kerja-bahaya": "⛔", "kesehatan-gratis": "🩺", "bahasa-korea-kerja": "🗣️", "tanggal-penting": "🗓️", "pesangon": "🎁", "pengembalian-pensiun": "🏦", "kalkulator-tabungan": "🐷",
+    "kalkulator-gaji": "💰", "catatan-jam-kerja": "⏱️", "gaji-kerja-korea": "💵", "visa-e-7-4": "🎓", "paspor-ditahan": "🛂", "kirim-uang": "💸", "kontrak-kerja": "📝", "cek-slip-gaji": "🔍", "gaji-2027": "📈", "kamus-istilah": "📖", "asrama-pekerja": "🏠", "kembali-ke-korea": "✈️", "kirim-barang": "📦", "bpjs-pmi": "🛡️", "hentikan-kerja-bahaya": "⛔", "kesehatan-gratis": "🩺", "bahasa-korea-kerja": "🗣️", "tanggal-penting": "🗓️", "pesangon": "🎁", "pengembalian-pensiun": "🏦", "kalkulator-tabungan": "🐷", "biaya-hidup": "🛒",
     "kalkulator-shift": "🌙", "upah-normal": "📈", "uang-libur-mingguan": "📅", "cuti-tahunan": "🏖️",
     "libur-nasional": "🎉", "pajak-akhir-tahun": "🧾", "tunjangan-pengangguran": "🤝", "potongan-asrama": "🏠",
     "slip-gaji": "📄", "batas-jam-kerja": "⏱️", "pajak-berhenti-kerja": "✈️", "kerja-musim-dingin": "❄️",

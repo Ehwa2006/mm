@@ -1,0 +1,106 @@
+<h1>Biaya Hidup di Korea untuk Pekerja EPS 2026: Kalkulator Anggaran Bulanan</h1>
+<p class="lead">Berapa biaya hidup pekerja EPS di Korea per bulan, dan berapa yang masih bisa dikirim ke keluarga? Isi gaji bersih dan pengeluaran Anda. Kalkulator ini membagi gaji menjadi biaya hidup, kiriman uang, dan tabungan di Korea, lalu menghitung totalnya sampai kontrak selesai.</p>
+<form class="card grid" onsubmit="return false">
+  <div><label for="bIncome">Gaji bersih per bulan (₩)</label><input id="bIncome" inputmode="numeric" data-money value="2.300.000"><div class="hint">Setelah pajak dan asuransi. Hitung di <a href="{{prefix}}kalkulator-gaji/">kalkulator gaji</a></div></div>
+  <div><label for="bFood">Makan dan belanja dapur (₩)</label><input id="bFood" inputmode="numeric" data-money value="200.000"><div class="hint">Jika makan dipotong dari gaji, isi hanya belanja tambahan</div></div>
+  <div><label for="bRent">Sewa kamar atau asrama (₩)</label><input id="bRent" inputmode="numeric" data-money value="0"><div class="hint">Isi 0 jika asrama gratis atau sudah dipotong dari gaji</div></div>
+  <div><label for="bPhone">Pulsa dan internet (₩)</label><input id="bPhone" inputmode="numeric" data-money value="30.000"></div>
+  <div><label for="bTransport">Transportasi (₩)</label><input id="bTransport" inputmode="numeric" data-money value="40.000"></div>
+  <div><label for="bPersonal">Kebutuhan pribadi dan pakaian (₩)</label><input id="bPersonal" inputmode="numeric" data-money value="70.000"></div>
+  <div><label for="bFun">Jajan, nongkrong, dan hiburan (₩)</label><input id="bFun" inputmode="numeric" data-money value="100.000"></div>
+  <div><label for="bOther">Lain-lain: obat, iuran, hadiah (₩)</label><input id="bOther" inputmode="numeric" data-money value="50.000"></div>
+  <div><label for="bRemit">Rencana kirim uang per bulan (₩)</label><input id="bRemit" inputmode="numeric" data-money value="1.300.000"></div>
+  <div><label for="bRate">Kurs: 1 Won = berapa Rupiah</label><input id="bRate" inputmode="decimal" value="11,9"><div class="hint">Contoh. Pakai kurs aplikasi kirim uang Anda</div></div>
+  <div><label for="bMonths">Sisa masa kerja</label>
+    <select id="bMonths"><option value="12">1 tahun</option><option value="24">2 tahun</option><option value="36">3 tahun</option><option value="58" selected>4 tahun 10 bulan</option></select></div>
+</form>
+<div class="card result">
+  <p>Biaya hidup per bulan</p>
+  <p class="big" id="bLiving">-</p>
+  <p id="bMsg"></p>
+  <div class="stack" aria-hidden="true"><span class="s-live" id="bBarLive"></span><span class="s-remit" id="bBarRemit"></span><span class="s-save" id="bBarSave"></span></div>
+  <p class="stack-legend"><span class="dot s-live"></span>Biaya hidup <span class="dot s-remit"></span>Kirim uang <span class="dot s-save"></span>Tabungan di Korea</p>
+  <table>
+    <tr><td>Porsi biaya hidup dari gaji</td><td id="bLivingPct"></td></tr>
+    <tr><td>Biaya hidup per hari</td><td id="bPerDay"></td></tr>
+    <tr><td>Sisa gaji setelah biaya hidup</td><td id="bFree"></td></tr>
+    <tr><td>Kirim uang per bulan</td><td id="bRemitOut"></td></tr>
+    <tr><td>Diterima keluarga per bulan</td><td id="bRemitIdr"></td></tr>
+    <tr><td>Sisa untuk tabungan di Korea</td><td id="bSave"></td></tr>
+    <tr><td>Total kiriman sampai kontrak selesai</td><td id="bTotRemit"></td></tr>
+    <tr><td>Total tabungan di Korea</td><td id="bTotSave"></td></tr>
+    <tr><td>Semua dalam Rupiah</td><td id="bTotIdr"></td></tr>
+  </table>
+  <p class="hint">Belum termasuk pesangon, asuransi kepulangan, dan pengembalian pensiun yang dibayar saat pulang. Hitung semuanya di <a id="bToSavings" href="{{prefix}}kalkulator-tabungan/">kalkulator tabungan</a>.</p>
+</div>
+<div class="ad-slot"></div>
+<h2>Berapa biaya hidup pekerja EPS di Korea?</h2>
+<p>Jawabannya sangat bergantung pada dua hal: apakah asrama dan makan disediakan perusahaan, dan apakah biayanya dipotong dari gaji. Menurut survei pemerintah Korea, sebagian besar pekerja E-9 mendapat tempat tinggal dari majikan atau pemerintah daerah. Karena itu biaya hidup pekerja EPS biasanya jauh lebih rendah daripada orang yang menyewa kamar sendiri di kota besar.</p>
+<p>Angka awal di kalkulator hanya contoh untuk pekerja yang tinggal di asrama perusahaan: sekitar ₩490.000 per bulan atau ₩16.000-an per hari. Ganti setiap baris dengan pengeluaran Anda yang sebenarnya. Cara paling mudah adalah membuka riwayat kartu debit dan aplikasi bank selama satu bulan terakhir, lalu menjumlahkan per kategori.</p>
+<p>Jika asrama dan makan dipotong dari gaji, potongan itu sudah mengurangi gaji bersih Anda. Jangan menghitungnya dua kali. Cek juga apakah potongannya wajar di <a href="{{prefix}}potongan-asrama/">kalkulator batas potongan asrama</a>, dan kenali standar minimal asrama di <a href="{{prefix}}asrama-pekerja/">panduan asrama pekerja</a>.</p>
+<h2>Harga nyata di Korea (2026)</h2>
+<p>Beberapa harga yang sering dibayar pekerja, dari data resmi dan laporan harga terbaru:</p>
+<table class="card">
+  <tr><td><strong>Barang atau layanan</strong></td><td><strong>Harga</strong></td></tr>
+  <tr><td>Nasi + kimchi-jjigae (김치찌개 백반) di Seoul</td><td>₩8.923 (rata-rata November 2026)</td></tr>
+  <tr><td>Jajangmyeon (자장면) di Seoul</td><td>₩7.808 (rata-rata November 2026)</td></tr>
+  <tr><td>Gimbap (김밥) di Seoul</td><td>₩3.923 (rata-rata November 2026)</td></tr>
+  <tr><td>Kereta bawah tanah wilayah ibu kota, tarif dasar dengan kartu</td><td>₩1.550 (sejak 28 Juni 2025)</td></tr>
+  <tr><td>Bus kota Seoul (간선·지선), tarif dasar dengan kartu</td><td>₩1.500</td></tr>
+</table>
+<p>Harga makan di luar terus naik. Laporan harga November 2026 menyebut harga kimchi-jjigae baekban di Seoul naik 4,0% dibanding setahun sebelumnya. Makan di luar setiap hari dengan harga ₩9.000 berarti sekitar ₩270.000 per bulan hanya untuk satu kali makan sehari. Memasak sendiri di asrama biasanya jauh lebih hemat. Di luar Seoul, tarif bus dan harga makanan bisa berbeda.</p>
+<h2>Berapa yang dikirim pekerja EPS lain?</h2>
+<p>Survei Imigran 2025 dari Kementerian Kehakiman dan badan statistik Korea mencatat bahwa pekerja nonprofesional (비전문취업, E-9) memakai rata-rata <strong>56,5% dari total penghasilan untuk kiriman uang</strong> ke dalam dan luar negeri. Angka ini jauh lebih tinggi dibanding rata-rata semua orang asing, yang menurut laporan media sekitar 25,5%. Penyebabnya jelas: biaya tempat tinggal pekerja E-9 rendah, dan masa tinggalnya terbatas.</p>
+<p>Untuk gaji, Survei Imigran 2026 (diumumkan 21 Desember 2026) menunjukkan bahwa 49,5% pekerja asing bergaji ₩2–3 juta per bulan, dan 37,0% bergaji ₩3 juta atau lebih. Dengan gaji bersih ₩2,3 juta, kiriman ₩1,3 juta setara 56,5%, persis rata-rata pekerja E-9. Kalkulator di atas menampilkan persentase Anda sendiri sebagai pembanding.</p>
+<h2>Tips menghemat biaya hidup</h2>
+<ul>
+  <li><strong>Tentukan kiriman dan tabungan di awal bulan.</strong> Begitu gaji masuk, langsung pisahkan uang kiriman dan tabungan. Pakai sisanya untuk hidup. Cara ini lebih berhasil daripada menabung dari sisa akhir bulan.</li>
+  <li><strong>Bandingkan aplikasi kirim uang.</strong> Selisih kurs kecil bisa bernilai ratusan ribu Rupiah per bulan. Bandingkan di <a href="{{prefix}}kirim-uang/">kalkulator kirim uang</a>.</li>
+  <li><strong>Pilih paket ponsel murah.</strong> Operator hemat (알뜰폰) sering jauh lebih murah daripada tiga operator besar. Lihat caranya di <a href="{{prefix}}ponsel-korea/">panduan nomor ponsel</a>.</li>
+  <li><strong>Cek program pengembalian ongkos transportasi.</strong> Sejak Januari 2026 sistem K-Pass pemerintah Korea dirombak menjadi 모두의 카드, yang mengembalikan seluruh ongkos transportasi umum di atas batas bulanan tertentu. Batas dan syaratnya berubah beberapa kali pada 2026, dan syarat untuk orang asing perlu dicek di situs resmi K-Pass sebelum mendaftar.</li>
+  <li><strong>Gunakan layanan kesehatan gratis.</strong> Ada pemeriksaan dan pengobatan murah atau gratis untuk pekerja migran. Lihat <a href="{{prefix}}kesehatan-gratis/">kesehatan gratis</a> sebelum membayar mahal di klinik.</li>
+  <li><strong>Hindari utang dan pinjaman online.</strong> Jangan meminjamkan ARC, rekening, atau nomor ponsel kepada siapa pun. Penyalahgunaan rekening bisa membuat rekening Anda dibekukan.</li>
+</ul>
+<h2>Jika anggaran defisit</h2>
+<p>Jika kalkulator menampilkan angka merah, rencana kiriman Anda lebih besar dari sisa gaji. Ada tiga pilihan: kurangi kiriman bulan ini, potong pengeluaran yang paling besar, atau cek apakah gaji Anda sudah dibayar benar. Banyak pekerja ternyata kurang dibayar untuk lembur, kerja malam, atau hari libur. Periksa angkanya di <a href="{{prefix}}cek-slip-gaji/">cek slip gaji</a>, dan hitung uang libur mingguan di <a href="{{prefix}}uang-libur-mingguan/">kalkulator 주휴수당</a>.</p>
+<h2>Pertanyaan umum</h2>
+<p><strong>Berapa biaya hidup per bulan di Korea untuk TKI?</strong><br>Untuk pekerja EPS yang tinggal di asrama perusahaan, biaya hidup biasanya beberapa ratus ribu Won per bulan, tergantung kebiasaan makan dan belanja. Contoh di kalkulator ini adalah ₩490.000. Orang yang menyewa kamar sendiri di kota besar perlu menambah biaya sewa, listrik, dan gas.</p>
+<p><strong>Apakah asrama dan makan pekerja EPS gratis?</strong><br>Tidak selalu. Majikan boleh memotong biaya asrama dan makan dari gaji jika sudah disepakati dalam kontrak dan tertulis. Ada batas potongan berdasarkan jenis asrama. Cek di halaman <a href="{{prefix}}potongan-asrama/">batas potongan asrama</a>.</p>
+<p><strong>Berapa persen gaji yang sebaiknya dikirim ke keluarga?</strong><br>Tidak ada angka yang wajib. Rata-rata pekerja E-9 mengirim sekitar 56,5% dari penghasilan menurut survei 2025. Sisakan juga dana darurat di Korea untuk sakit, pindah kerja, atau masa menunggu tempat kerja baru.</p>
+<p><strong>Apakah perlu menabung di Korea jika uang sudah dikirim ke Indonesia?</strong><br>Ya, sebaiknya ada dana darurat minimal satu bulan biaya hidup di rekening Korea. Saat pindah kerja, gaji bisa terhenti beberapa minggu sampai Anda mendapat tempat kerja baru.</p>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var keys = ['bFood', 'bRent', 'bPhone', 'bTransport', 'bPersonal', 'bFun', 'bOther'];
+  function pct(x) { return x.toLocaleString('id-ID', { maximumFractionDigits: 1 }) + '%'; }
+  function run() {
+    var items = {};
+    keys.forEach(function (k) { items[k] = num($(k)); });
+    var r = Calc.budget({ income: num($('bIncome')), items: items, remit: num($('bRemit')), months: +$('bMonths').value, krwToIdr: num($('bRate')) });
+    $('bLiving').textContent = won(r.living);
+    $('bLivingPct').textContent = pct(r.livingPct);
+    $('bPerDay').textContent = won(r.perDay);
+    $('bFree').textContent = won(r.free);
+    $('bRemitOut').textContent = won(r.remit) + ' (' + pct(r.remitPct) + ')';
+    $('bRemitIdr').textContent = r.remitIdr == null ? '-' : rp(r.remitIdr);
+    $('bSave').textContent = r.deficit ? '−' + won(-r.save) : won(r.save) + ' (' + pct(r.savePct) + ')';
+    $('bTotRemit').textContent = won(r.totalRemit);
+    $('bTotSave').textContent = won(r.totalSave);
+    $('bTotIdr').textContent = r.totalIdr == null ? '-' : rp(r.totalIdr);
+    $('bMsg').textContent = r.deficit
+      ? '⚠️ Defisit ' + won(-r.save) + ' per bulan. Kiriman maksimal tanpa defisit: ' + won(r.maxRemit) + '.'
+      : r.remitPct >= 56.5
+        ? '✅ Anda mengirim ' + pct(r.remitPct) + ' dari gaji, setara atau di atas rata-rata pekerja E-9 (56,5%).'
+        : 'Anda mengirim ' + pct(r.remitPct) + ' dari gaji. Rata-rata pekerja E-9: 56,5% (survei 2025).';
+    $('bMsg').className = r.deficit ? 'warn' : '';
+    var total = r.living + r.remit + Math.max(0, r.save);
+    function w(x) { return total ? (x / total * 100) + '%' : '0'; }
+    $('bBarLive').style.width = w(r.living);
+    $('bBarRemit').style.width = w(r.remit);
+    $('bBarSave').style.width = w(Math.max(0, r.save));
+    $('bToSavings').href = '{{prefix}}kalkulator-tabungan/?net=' + num($('bIncome')) + '&living=' + r.living;
+  }
+  document.querySelectorAll('main form input, main form select').forEach(function (el) { el.addEventListener('input', run); el.addEventListener('change', run); });
+  run();
+});
+</script>

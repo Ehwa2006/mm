@@ -412,3 +412,33 @@ test('withYear: tarif 2027 (upah minimum 10.700, pensiun 5%, perawatan 13,90%)',
   // Tahun yang tidak dikenal memakai tarif default
   assert.strictEqual(C.withYear(1999, () => C.monthlyPay({ hourly: 10320 }).deductions.pension), 102450);
 });
+
+test('budget: biaya hidup, kiriman, dan sisa tabungan', () => {
+  const items = { makan: 200000, pulsa: 30000, transport: 40000, pribadi: 70000, hiburan: 100000, lain: 50000, sewa: 0 };
+  const r = C.budget({ income: 2300000, items, remit: 1300000, months: 58, krwToIdr: 11.9 });
+  assert.strictEqual(r.living, 490000);
+  assert.strictEqual(r.perDay, 16333);
+  assert.strictEqual(r.free, 1810000);
+  assert.strictEqual(r.save, 510000);
+  assert.strictEqual(r.deficit, false);
+  assert.strictEqual(r.livingPct, 21.3);
+  assert.strictEqual(r.remitPct, 56.5);
+  assert.strictEqual(r.savePct, 22.2);
+  assert.strictEqual(r.yearRemit, 15600000);
+  assert.strictEqual(r.totalRemit, 75400000);
+  assert.strictEqual(r.totalSave, 29580000);
+  assert.strictEqual(r.remitIdr, 15470000);
+  assert.strictEqual(r.totalIdr, Math.round(1810000 * 58 * 11.9));
+  // Defisit: kiriman lebih besar dari sisa gaji
+  const d = C.budget({ income: 1000000, items: { a: 800000 }, remit: 500000, months: 12 });
+  assert.strictEqual(d.save, -300000);
+  assert.strictEqual(d.deficit, true);
+  assert.strictEqual(d.savePct, 0);
+  assert.strictEqual(d.totalSave, 0);
+  assert.strictEqual(d.maxRemit, 200000);
+  assert.strictEqual(d.remitIdr, null);
+  // Tanpa gaji: persentase 0, bukan NaN; nilai negatif diabaikan
+  const z = C.budget({ income: 0, items: { a: -5, b: 'x' }, remit: 0 });
+  assert.strictEqual(z.livingPct, 0);
+  assert.strictEqual(z.living, 0);
+});

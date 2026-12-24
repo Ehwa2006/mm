@@ -677,7 +677,31 @@
     return { perDay: perDay, total: perDay * days, required: true };
   }
 
-  var api = { RATES: RATES, RATES_BY_YEAR: RATES_BY_YEAR, withYear: withYear, midYearSettlement: midYearSettlement, shutdownAllowance: shutdownAllowance, workDay: workDay, pmiShipment: pmiShipment, payslipCheck: payslipCheck, monthsToTarget: monthsToTarget, annualContractSalary: annualContractSalary, remittance: remittance, remittanceNeeded: remittanceNeeded, monthLog: monthLog, epsKeyDates: epsKeyDates, addMonths: addMonths, unemployment: unemployment, sicknessBenefit: sicknessBenefit, yearEndDependents: yearEndDependents, publicHolidayPay: publicHolidayPay, shiftPay: shiftPay, weeklyLimit: weeklyLimit, maternityLeave: maternityLeave, ordinaryHourly: ordinaryHourly, dormDeductionLimit: dormDeductionLimit, savings: savings, deductions: deductions, monthlyPay: monthlyPay,
+  /* Anggaran bulanan: gaji bersih dibagi menjadi biaya hidup, kiriman ke keluarga, dan sisa tabungan di Korea. */
+  function budget(opts) {
+    var income = Math.max(0, +opts.income || 0);
+    var items = opts.items || {};
+    var living = 0;
+    Object.keys(items).forEach(function (k) { living += Math.max(0, +items[k] || 0); });
+    var remit = Math.max(0, +opts.remit || 0);
+    var free = income - living;
+    var save = free - remit;
+    var kept = Math.max(0, save);
+    var months = Math.max(0, Math.floor(+opts.months || 0));
+    var rate = Math.max(0, +opts.krwToIdr || 0);
+    function pct(x) { return income ? Math.round(x / income * 1000) / 10 : 0; }
+    return {
+      living: living, perDay: Math.round(living / 30), free: free, remit: remit, save: save, deficit: save < 0,
+      maxRemit: Math.max(0, free),
+      livingPct: pct(living), remitPct: pct(remit), savePct: pct(kept),
+      yearRemit: remit * 12, yearSave: kept * 12,
+      totalRemit: remit * months, totalSave: kept * months,
+      remitIdr: rate ? Math.round(remit * rate) : null,
+      totalIdr: rate ? Math.round((remit + kept) * months * rate) : null
+    };
+  }
+
+  var api = { RATES: RATES, budget: budget, RATES_BY_YEAR: RATES_BY_YEAR, withYear: withYear, midYearSettlement: midYearSettlement, shutdownAllowance: shutdownAllowance, workDay: workDay, pmiShipment: pmiShipment, payslipCheck: payslipCheck, monthsToTarget: monthsToTarget, annualContractSalary: annualContractSalary, remittance: remittance, remittanceNeeded: remittanceNeeded, monthLog: monthLog, epsKeyDates: epsKeyDates, addMonths: addMonths, unemployment: unemployment, sicknessBenefit: sicknessBenefit, yearEndDependents: yearEndDependents, publicHolidayPay: publicHolidayPay, shiftPay: shiftPay, weeklyLimit: weeklyLimit, maternityLeave: maternityLeave, ordinaryHourly: ordinaryHourly, dormDeductionLimit: dormDeductionLimit, savings: savings, deductions: deductions, monthlyPay: monthlyPay,
     severance: severance, pensionRefund: pensionRefund,
     weeklyHolidayPay: weeklyHolidayPay, annualLeave: annualLeave };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
