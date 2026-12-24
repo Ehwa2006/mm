@@ -94,6 +94,8 @@ PAGES = [
      "Apa yang bisa dilakukan pekerja asing di Korea saat sakit bukan karena kerja: cuti tahunan, aturan perusahaan, dan tunjangan sakit percontohan ₩49.540 per hari."),
     ("hamil-melahirkan", "panduan", "Hamil & Melahirkan", "Cuti Melahirkan di Korea untuk Pekerja Asing: 90 Hari, Cuti Suami 20 Hari (출산휴가)",
      "Hak pekerja E-9 saat hamil dan melahirkan di Korea: cuti 90 hari, 60 hari wajib dibayar, larangan PHK, dan cuti 20 hari untuk suami. Kalkulator tanggal cuti."),
+    ("perubahan-2027", "panduan", "Perubahan 2027", "Perubahan Aturan Kerja di Korea 2027 untuk Pekerja EPS: Upah, Iuran, Tunjangan, Libur",
+     "Perubahan 2027 untuk pekerja E-9 di Korea: upah minimum ₩10.700, iuran pensiun 5%, tunjangan pengangguran, cuti setengah hari, pindah kerja, dan rancangan yang belum berlaku."),
     ("gaji-kerja-korea", "panduan", "Gaji Kerja di Korea", "Gaji Kerja di Korea 2026 untuk Pekerja EPS: Rincian Gaji Bersih per Skenario",
      "Berapa gaji bersih TKI di Korea 2026? Tujuh skenario: tanpa lembur, lembur 40–60 jam, shift malam, pertanian, dan usaha kecil, dalam Won dan Rupiah."),
     ("upah-minimum", "panduan", "Upah Minimum", "Upah Minimum Korea 2026 (₩10.320) dan 2027 (₩10.700): Tabel 2020–2027",
@@ -361,6 +363,13 @@ SOURCES = {
         ("Buku Saku PMI BPJS Ketenagakerjaan", "https://www.bpjsketenagakerjaan.go.id/assets/uploads/upload_file/Buku_Saku_PMI_20250812_fix.pdf"),
         ("Peraturan Menteri Ketenagakerjaan Nomor 4 Tahun 2023", "https://peraturan.go.id/files/Permenaker+-no-4-tahun-2023.pdf"),
     ],
+    "perubahan-2027": [
+        ("Komisi Upah Minimum Korea (최저임금위원회)", "https://www.minimumwage.go.kr/"),
+        ("Law Times: cuti setengah hari masuk undang-undang, berlaku 10 Juni 2027", "https://www.lawtimes.co.kr/news/articleView.html?idxno=228955"),
+        ("Newsis: rencana pelonggaran pindah kerja pekerja asing (29 Juli 2026)", "https://www.newsis.com/view/NISX20260729_0003728864"),
+        ("Asiatop: rancangan iuran asuransi ketenagakerjaan 2,0% untuk 2027", "https://asiatop.co.kr/insurance-labor/employment-insurance-rate-2027-increase-plan/"),
+        ("NewsnNet: upah minimum 2027 ₩10.700, batas bawah tunjangan pengangguran naik", "https://www.newsnnet.com/news/articleView.html?idxno=31361"),
+    ],
     "dokumen-kerja": [
         ("Undang-Undang Standar Ketenagakerjaan (근로기준법) Pasal 17, 39, 48, 49", "https://www.law.go.kr/법령/근로기준법"),
         ("Peraturan Pelaksanaan 근로기준법 Pasal 19: syarat meminta 사용증명서", "https://www.law.go.kr/법령/근로기준법시행령"),
@@ -478,7 +487,7 @@ OUT = os.path.join(ROOT, "docs")
 
 # Ikon per halaman untuk kartu di beranda dan "halaman terkait".
 ICONS = {
-    "kalkulator-gaji": "💰", "catatan-jam-kerja": "⏱️", "gaji-kerja-korea": "💵", "visa-e-7-4": "🎓", "paspor-ditahan": "🛂", "kirim-uang": "💸", "kontrak-kerja": "📝", "cek-slip-gaji": "🔍", "gaji-2027": "📈", "kamus-istilah": "📖", "asrama-pekerja": "🏠", "kembali-ke-korea": "✈️", "kirim-barang": "📦", "bpjs-pmi": "🛡️", "hentikan-kerja-bahaya": "⛔", "kesehatan-gratis": "🩺", "bahasa-korea-kerja": "🗣️", "tanggal-penting": "🗓️", "pesangon": "🎁", "pengembalian-pensiun": "🏦", "kalkulator-tabungan": "🐷", "biaya-hidup": "🛒", "ramadan-di-korea": "🕌", "pulang-sementara": "🛫", "penipuan": "🚨", "belanja-online": "🛍️", "dokumen-kerja": "📂",
+    "kalkulator-gaji": "💰", "catatan-jam-kerja": "⏱️", "gaji-kerja-korea": "💵", "visa-e-7-4": "🎓", "paspor-ditahan": "🛂", "kirim-uang": "💸", "kontrak-kerja": "📝", "cek-slip-gaji": "🔍", "gaji-2027": "📈", "kamus-istilah": "📖", "asrama-pekerja": "🏠", "kembali-ke-korea": "✈️", "kirim-barang": "📦", "bpjs-pmi": "🛡️", "hentikan-kerja-bahaya": "⛔", "kesehatan-gratis": "🩺", "bahasa-korea-kerja": "🗣️", "tanggal-penting": "🗓️", "pesangon": "🎁", "pengembalian-pensiun": "🏦", "kalkulator-tabungan": "🐷", "biaya-hidup": "🛒", "ramadan-di-korea": "🕌", "pulang-sementara": "🛫", "penipuan": "🚨", "belanja-online": "🛍️", "dokumen-kerja": "📂", "perubahan-2027": "🆕",
     "kalkulator-shift": "🌙", "upah-normal": "📈", "uang-libur-mingguan": "📅", "cuti-tahunan": "🏖️",
     "libur-nasional": "🎉", "pajak-akhir-tahun": "🧾", "tunjangan-pengangguran": "🤝", "potongan-asrama": "🏠",
     "slip-gaji": "📄", "batas-jam-kerja": "⏱️", "pajak-berhenti-kerja": "✈️", "kerja-musim-dingin": "❄️",
