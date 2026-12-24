@@ -204,6 +204,7 @@ SOURCES = {
     "cuti-tahunan": [
         ("Undang-Undang Standar Ketenagakerjaan (근로기준법) Pasal 60–61", "https://www.law.go.kr/법령/근로기준법"),
         ("Putusan Mahkamah Agung 2021다227100 (14 Okt 2021): hak cuti muncul sehari setelah 1 tahun kerja", "https://www.law.go.kr/판례/(2021다227100)"),
+        ("Law Times: cuti setengah hari masuk undang-undang, berlaku 10 Juni 2027", "https://www.lawtimes.co.kr/news/articleView.html?idxno=228955"),
     ],
     "libur-nasional": [
         ("Kementerian Ketenagakerjaan: perluasan libur berbayar hari libur nasional", "https://www.moel.go.kr/policy/policydata/view.do?bbs_seq=20211200972"),
