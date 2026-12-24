@@ -294,6 +294,7 @@ SOURCES = {
     "rekening-bank": [
         ("Financial Supervisory Service (금융감독원): informasi konsumen keuangan", "https://www.fss.or.kr/"),
         ("Undang-Undang Transaksi Keuangan Elektronik (전자금융거래법): larangan meminjamkan atau menjual sarana akses rekening", "https://www.law.go.kr/법령/전자금융거래법"),
+        ("Komisi Jasa Keuangan Korea (금융위원회): perbaikan rekening dengan batas transaksi, berlaku 2 Mei 2024", "https://www.fsc.go.kr/no010101/82205"),
     ],
     "ponsel-korea": [
         ("Undang-Undang Bisnis Telekomunikasi (전기통신사업법): larangan meminjamkan nama untuk ponsel", "https://www.law.go.kr/법령/전기통신사업법"),
