@@ -183,6 +183,7 @@ SOURCES = {
     ],
     "kalkulator-shift": [
         ("Undang-Undang Standar Ketenagakerjaan (근로기준법) Pasal 50, 53, 56", "https://www.law.go.kr/법령/근로기준법"),
+        ("Kementerian Ketenagakerjaan (Kantor Bucheon): panduan pemeriksaan kesehatan khusus kerja malam", "https://www.moel.go.kr/local/bucheon/info/dataroom/view.do?bbs_seq=20230600946"),
     ],
     "upah-normal": [
         ("Shin & Kim: putusan Mahkamah Agung tentang upah normal (Des 2024)", "https://www.shinkim.com/kor/media/newsletter/2648"),
