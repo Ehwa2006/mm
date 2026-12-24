@@ -297,6 +297,7 @@ SOURCES = {
     ],
     "kecelakaan-kerja": [
         ("Korea Workers' Compensation & Welfare Service (근로복지공단)", "https://www.comwel.or.kr/"),
+        ("Undang-Undang Asuransi Kecelakaan Kerja (산업재해보상보험법) Pasal 112: batas waktu klaim", "https://www.law.go.kr/법령/산업재해보상보험법"),
     ],
     "asuransi-kesehatan": [
         ("National Health Insurance Service (국민건강보험공단)", "https://www.nhis.or.kr/"),
