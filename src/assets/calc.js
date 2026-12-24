@@ -701,7 +701,60 @@
     };
   }
 
-  var api = { RATES: RATES, budget: budget, RATES_BY_YEAR: RATES_BY_YEAR, withYear: withYear, midYearSettlement: midYearSettlement, shutdownAllowance: shutdownAllowance, workDay: workDay, pmiShipment: pmiShipment, payslipCheck: payslipCheck, monthsToTarget: monthsToTarget, annualContractSalary: annualContractSalary, remittance: remittance, remittanceNeeded: remittanceNeeded, monthLog: monthLog, epsKeyDates: epsKeyDates, addMonths: addMonths, unemployment: unemployment, sicknessBenefit: sicknessBenefit, yearEndDependents: yearEndDependents, publicHolidayPay: publicHolidayPay, shiftPay: shiftPay, weeklyLimit: weeklyLimit, maternityLeave: maternityLeave, ordinaryHourly: ordinaryHourly, dormDeductionLimit: dormDeductionLimit, savings: savings, deductions: deductions, monthlyPay: monthlyPay,
+  /* Perkiraan waktu sholat dengan kriteria Kemenag RI: Subuh −20°, Isya −18°, Ashar mazhab Syafi'i,
+     ihtiyat 2 menit, Imsak = Subuh − 10 menit. Posisi matahari memakai rumus PrayTimes.org.
+     Hasil "HH:MM" dalam zona waktu tz (Korea = UTC+9). */
+  var DEG = Math.PI / 180;
+  function fixHour(h) { h = h % 24; return h < 0 ? h + 24 : h; }
+  function julianDay(y, m, d) {
+    if (m <= 2) { y -= 1; m += 12; }
+    var A = Math.floor(y / 100), B = 2 - A + Math.floor(A / 4);
+    return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + B - 1524.5;
+  }
+  function sunPos(jd) {
+    var D = jd - 2451545.0;
+    var g = 357.529 + 0.98560028 * D;
+    var q = (280.459 + 0.98564736 * D) % 360;
+    var L = q + 1.915 * Math.sin(g * DEG) + 0.020 * Math.sin(2 * g * DEG);
+    var e = 23.439 - 0.00000036 * D;
+    var RA = Math.atan2(Math.cos(e * DEG) * Math.sin(L * DEG), Math.cos(L * DEG)) / DEG / 15;
+    return { decl: Math.asin(Math.sin(e * DEG) * Math.sin(L * DEG)) / DEG, eqt: q / 15 - fixHour(RA) };
+  }
+  function prayerTimes(opts) {
+    var parts = String(opts.date).split('-').map(Number);
+    var lat = +opts.lat, lon = +opts.lon, tz = opts.tz == null ? 9 : +opts.tz;
+    var ihtiyat = opts.ihtiyat == null ? 2 : +opts.ihtiyat;
+    var jd = julianDay(parts[0], parts[1], parts[2]) - lon / (15 * 24);
+    function noonAt(h) { return fixHour(12 - sunPos(jd + h / 24).eqt); }
+    function angleTime(angle, h, before) {
+      var p = sunPos(jd + h / 24);
+      var cosH = (-Math.sin(angle * DEG) - Math.sin(p.decl * DEG) * Math.sin(lat * DEG)) / (Math.cos(p.decl * DEG) * Math.cos(lat * DEG));
+      var t = Math.acos(Math.max(-1, Math.min(1, cosH))) / DEG / 15;
+      var noon = fixHour(12 - p.eqt);
+      return before ? noon - t : noon + t;
+    }
+    function asrAt(h) {
+      var decl = sunPos(jd + h / 24).decl;
+      return angleTime(-Math.atan(1 / (1 + Math.tan(Math.abs(lat - decl) * DEG))) / DEG, h, false);
+    }
+    var t = { fajr: 5, sunrise: 6, dhuhr: 12, asr: 13, sunset: 18, isha: 18 };
+    for (var i = 0; i < 2; i++) {
+      t = { fajr: angleTime(20, t.fajr, true), sunrise: angleTime(0.833, t.sunrise, true), dhuhr: noonAt(t.dhuhr),
+        asr: asrAt(t.asr), sunset: angleTime(0.833, t.sunset, false), isha: angleTime(18, t.isha, false) };
+    }
+    var raw = {};
+    Object.keys(t).forEach(function (k) { raw[k] = t[k] + tz - lon / 15; });
+    function mins(h, add) { return Math.round(h * 60 + add); }
+    function hhmm(m) { m = ((m % 1440) + 1440) % 1440; return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + m % 60).slice(-2); }
+    var m = { subuh: mins(raw.fajr, ihtiyat), terbit: mins(raw.sunrise, -ihtiyat), dzuhur: mins(raw.dhuhr, ihtiyat),
+      ashar: mins(raw.asr, ihtiyat), maghrib: mins(raw.sunset, ihtiyat), isya: mins(raw.isha, ihtiyat) };
+    m.imsak = m.subuh - 10;
+    var out = { raw: raw, fastMinutes: m.maghrib - m.imsak };
+    Object.keys(m).forEach(function (k) { out[k] = hhmm(m[k]); });
+    return out;
+  }
+
+  var api = { RATES: RATES, budget: budget, prayerTimes: prayerTimes, RATES_BY_YEAR: RATES_BY_YEAR, withYear: withYear, midYearSettlement: midYearSettlement, shutdownAllowance: shutdownAllowance, workDay: workDay, pmiShipment: pmiShipment, payslipCheck: payslipCheck, monthsToTarget: monthsToTarget, annualContractSalary: annualContractSalary, remittance: remittance, remittanceNeeded: remittanceNeeded, monthLog: monthLog, epsKeyDates: epsKeyDates, addMonths: addMonths, unemployment: unemployment, sicknessBenefit: sicknessBenefit, yearEndDependents: yearEndDependents, publicHolidayPay: publicHolidayPay, shiftPay: shiftPay, weeklyLimit: weeklyLimit, maternityLeave: maternityLeave, ordinaryHourly: ordinaryHourly, dormDeductionLimit: dormDeductionLimit, savings: savings, deductions: deductions, monthlyPay: monthlyPay,
     severance: severance, pensionRefund: pensionRefund,
     weeklyHolidayPay: weeklyHolidayPay, annualLeave: annualLeave };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

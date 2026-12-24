@@ -62,6 +62,8 @@ PAGES = [
      "Hitung jumlah hari cuti tahunan berbayar di Korea (maksimal 25 hari) dan uang pengganti cuti yang tidak terpakai (연차수당)."),
     ("libur-nasional", "kalkulator", "Libur Nasional", "Libur Nasional Korea 2027 dan Kalkulator Upah Kerja di Hari Libur (Seollal, Chuseok)",
      "Kalender 24 hari libur nasional Korea 2027 (termasuk libur pengganti) yang bisa disimpan ke ponsel, dan hitung upah jika tetap bekerja di hari libur."),
+    ("ramadan-di-korea", "kalkulator", "Ramadan & Lebaran", "Ramadan dan Lebaran 2027 di Korea: Jadwal Imsak dan Buka Puasa, Hak Cuti, Masjid",
+     "Jadwal imsak dan buka puasa Ramadan 2027 untuk 30 kota di Korea (kriteria Kemenag), cara meminta cuti Lebaran, tips kerja sambil puasa, dan cek makanan halal."),
     ("tunjangan-pengangguran", "kalkulator", "Tunjangan Pengangguran", "Kalkulator Tunjangan Pengangguran Korea (실업급여) untuk Pekerja E-9 2026",
      "Hitung tunjangan pengangguran (구직급여) di Korea: maksimal ₩68.100 per hari, 120–270 hari. Syarat khusus pekerja E-9 dan cara mendaftar."),
     ("potongan-asrama", "kalkulator", "Potongan Asrama", "Batas Potongan Asrama dan Makan Pekerja Asing di Korea (숙식비 공제) - Kalkulator",
@@ -330,6 +332,15 @@ SOURCES = {
         ("Buku Saku PMI BPJS Ketenagakerjaan", "https://www.bpjsketenagakerjaan.go.id/assets/uploads/upload_file/Buku_Saku_PMI_20250812_fix.pdf"),
         ("Peraturan Menteri Ketenagakerjaan Nomor 4 Tahun 2023", "https://peraturan.go.id/files/Permenaker+-no-4-tahun-2023.pdf"),
     ],
+    "ramadan-di-korea": [
+        ("Pojoksatu: PP Muhammadiyah tetapkan 1 Ramadan 1448 H 8 Februari, Lebaran 9 Maret 2027", "https://pojoksatu.id/nasional/pp-muhammadiyah-tetapkan-bulan-ramadan-1448-hijriah-tanggal-8-februari-sementara-lebaran-9-maret-2027"),
+        ("Kementerian Sekretariat Negara: SKB 3 Menteri libur nasional dan cuti bersama 2027", "https://setneg.go.id/baca/index/inilah_skb_3_menteri_libur_nasional_dan_cuti_bersama_2027"),
+        ("NU Online: Kemenag, kriteria waktu Subuh −20 derajat", "https://www.nu.or.id/nasional/kemenag-kriteria-waktu-subuh-20-derajat-benar-secara-fiqih-dan-sains-fDnQZ"),
+        ("PrayTimes.org: rumus perhitungan waktu sholat", "http://praytimes.org/wiki/Prayer_Times_Calculation"),
+        ("Undang-Undang Standar Ketenagakerjaan (근로기준법) Pasal 54 dan 60", "https://www.law.go.kr/법령/근로기준법"),
+        ("Interpretasi 법제처: majikan hanya boleh menggeser cuti jika ada gangguan sangat besar (Pasal 60 ayat 5)", "https://opinion.lawmaking.go.kr/nl4li/lsItptEmp/445047"),
+        ("Wikipedia: Seoul Central Mosque", "https://en.wikipedia.org/wiki/Seoul_Central_Mosque"),
+    ],
     "biaya-hidup": [
         ("Kementerian Kehakiman Korea (법무부): hasil Survei Imigran 2025, porsi kiriman uang pekerja E-9 56,5%", "https://www.moj.go.kr/bbs/moj/182/491762/download.do"),
         ("Statistics Korea: 2025 Survey on Immigrants' Living Conditions and Labour Force (PDF)", "https://kostat.go.kr/ansk/file/2025_Survey_Immigrants.pdf"),
@@ -409,7 +420,7 @@ OUT = os.path.join(ROOT, "docs")
 
 # Ikon per halaman untuk kartu di beranda dan "halaman terkait".
 ICONS = {
-    "kalkulator-gaji": "💰", "catatan-jam-kerja": "⏱️", "gaji-kerja-korea": "💵", "visa-e-7-4": "🎓", "paspor-ditahan": "🛂", "kirim-uang": "💸", "kontrak-kerja": "📝", "cek-slip-gaji": "🔍", "gaji-2027": "📈", "kamus-istilah": "📖", "asrama-pekerja": "🏠", "kembali-ke-korea": "✈️", "kirim-barang": "📦", "bpjs-pmi": "🛡️", "hentikan-kerja-bahaya": "⛔", "kesehatan-gratis": "🩺", "bahasa-korea-kerja": "🗣️", "tanggal-penting": "🗓️", "pesangon": "🎁", "pengembalian-pensiun": "🏦", "kalkulator-tabungan": "🐷", "biaya-hidup": "🛒",
+    "kalkulator-gaji": "💰", "catatan-jam-kerja": "⏱️", "gaji-kerja-korea": "💵", "visa-e-7-4": "🎓", "paspor-ditahan": "🛂", "kirim-uang": "💸", "kontrak-kerja": "📝", "cek-slip-gaji": "🔍", "gaji-2027": "📈", "kamus-istilah": "📖", "asrama-pekerja": "🏠", "kembali-ke-korea": "✈️", "kirim-barang": "📦", "bpjs-pmi": "🛡️", "hentikan-kerja-bahaya": "⛔", "kesehatan-gratis": "🩺", "bahasa-korea-kerja": "🗣️", "tanggal-penting": "🗓️", "pesangon": "🎁", "pengembalian-pensiun": "🏦", "kalkulator-tabungan": "🐷", "biaya-hidup": "🛒", "ramadan-di-korea": "🕌",
     "kalkulator-shift": "🌙", "upah-normal": "📈", "uang-libur-mingguan": "📅", "cuti-tahunan": "🏖️",
     "libur-nasional": "🎉", "pajak-akhir-tahun": "🧾", "tunjangan-pengangguran": "🤝", "potongan-asrama": "🏠",
     "slip-gaji": "📄", "batas-jam-kerja": "⏱️", "pajak-berhenti-kerja": "✈️", "kerja-musim-dingin": "❄️",

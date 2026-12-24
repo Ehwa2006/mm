@@ -442,3 +442,29 @@ test('budget: biaya hidup, kiriman, dan sisa tabungan', () => {
   assert.strictEqual(z.livingPct, 0);
   assert.strictEqual(z.living, 0);
 });
+
+test('prayerTimes: posisi matahari cocok dengan pustaka astral (±60 detik), kriteria Kemenag', () => {
+  const sec = (s) => { const [h, m, x] = s.split(':').map(Number); return h * 3600 + m * 60 + x; };
+  // Nilai acuan dari astral (Python): Subuh −20°, terbit/terbenam 0,833°, Isya −18°, Ashar bayangan 1×
+  const refs = [
+    ['2027-02-08', 37.5665, 126.9780, { fajr: '05:50:57', sunrise: '07:30:06', dhuhr: '12:46:13', asr: '15:40:20', sunset: '18:02:49', isha: '19:31:55' }],
+    ['2027-03-09', 37.5665, 126.9780, { fajr: '05:16:02', sunrise: '06:53:18', dhuhr: '12:42:46', asr: '16:00:53', sunset: '18:32:44', isha: '19:59:58' }],
+    ['2026-06-21', 37.5665, 126.9780, { fajr: '02:59:39', sunrise: '05:11:14', dhuhr: '12:33:48', asr: '16:27:20', sunset: '19:56:26', isha: '21:51:20' }],
+    ['2026-12-21', 35.1796, 129.0756, { fajr: '05:46:44', sunrise: '07:28:15', dhuhr: '12:21:31', asr: '14:57:33', sunset: '17:14:56', isha: '18:46:16' }],
+  ];
+  for (const [date, lat, lon, ref] of refs) {
+    const r = C.prayerTimes({ date, lat, lon });
+    for (const k of Object.keys(ref)) {
+      assert.ok(Math.abs(r.raw[k] * 3600 - sec(ref[k])) < 60, `${date} ${k}: ${r.raw[k]}`);
+    }
+  }
+  // Seoul, 1 Ramadan 1448 H (8 Feb 2027): ihtiyat 2 menit, imsak 10 menit sebelum Subuh
+  const s = C.prayerTimes({ date: '2027-02-08', lat: 37.5665, lon: 126.9780 });
+  assert.strictEqual(s.subuh, '05:53');
+  assert.strictEqual(s.imsak, '05:43');
+  assert.strictEqual(s.terbit, '07:28');
+  assert.strictEqual(s.maghrib, '18:05');
+  assert.strictEqual(s.fastMinutes, 742);
+  // Tanpa ihtiyat, Maghrib = matahari terbenam dibulatkan ke menit terdekat
+  assert.strictEqual(C.prayerTimes({ date: '2027-02-08', lat: 37.5665, lon: 126.9780, ihtiyat: 0 }).maghrib, '18:03');
+});
