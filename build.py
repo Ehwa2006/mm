@@ -317,6 +317,7 @@ SOURCES = {
     ],
     "pekerja-setia": [
         ("Kementerian Ketenagakerjaan: pemendekan masa tunggu masuk kembali", "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=12802"),
+        ("Kementerian Ketenagakerjaan: waktu tunggu masuk kembali dipersingkat menjadi 1 bulan (14 Okt 2020)", "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=12802"),
     ],
     "alur-eps": [
         ("Employment Permit System (EPS)", "https://www.eps.go.kr/"),
