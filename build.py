@@ -180,6 +180,7 @@ SOURCES = {
         ("National Pension Service: panduan untuk orang asing (PDF)", "https://www.nps.or.kr/html/download/guide_for_foreigners_3.pdf"),
         ("National Pension Service: pengembalian sekaligus (반환일시금)", "https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0079M0.do"),
         ("National Pension Service: Informasi Pensiun Nasional untuk Orang Asing (bahasa Indonesia, PDF)", "https://www.nps.or.kr/html/download/nps_2018guide_indonesia.pdf"),
+        ("National Pension Service: panduan pensiun untuk orang asing (bahasa Indonesia)", "https://fund.nps.or.kr:443/html/download/nps_guide_indonesia.pdf"),
     ],
     "tanggal-penting": [
         ("찾기쉬운 생활법령정보: asuransi khusus pekerja asing", "https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=2042&ccfNo=3&cciNo=1&cnpClsNo=3"),
@@ -232,6 +233,7 @@ SOURCES = {
     ],
     "slip-gaji": [
         ("Undang-Undang Standar Ketenagakerjaan (근로기준법) Pasal 48", "https://www.law.go.kr/법령/근로기준법"),
+        ("Undang-Undang Standar Ketenagakerjaan (근로기준법) Pasal 48: slip gaji", "https://www.law.go.kr/법령/근로기준법"),
     ],
     "batas-jam-kerja": [
         ("Kementerian Ketenagakerjaan: berakhirnya masa transisi untuk tempat kerja di bawah 30 pekerja", "https://www.moel.go.kr/policy/policydata/view.do?bbs_seq=20241201955"),
