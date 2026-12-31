@@ -1,7 +1,7 @@
-<h1>Kalkulator Uang Libur Mingguan Korea (주휴수당) 2026</h1>
+<h1>Kalkulator Uang Libur Mingguan Korea (주휴수당) 2027</h1>
 <p class="lead">Pekerja yang bekerja 15 jam atau lebih per minggu berhak atas satu hari libur berbayar setiap minggu. Hitung berapa uangnya.</p>
 <form class="card grid" onsubmit="return false">
-  <div><label for="hourly">Upah per jam (₩)</label><input id="hourly" inputmode="numeric" data-money value="10.320"><div class="hint">Upah minimum 2026: ₩10.320</div></div>
+  <div><label for="hourly">Upah per jam (₩)</label><input id="hourly" inputmode="numeric" data-money value="10.700"><div class="hint">Upah minimum 2027: ₩10.700</div></div>
   <div><label for="hours">Jam kerja per minggu (menurut kontrak)</label><input id="hours" type="number" min="0" step="0.5" value="40"></div>
 </form>
 <div class="card result">
@@ -23,15 +23,15 @@
 </ul>
 <h2>Rumus</h2>
 <p>Uang libur mingguan = (jam kerja per minggu ÷ 40) × 8 jam × upah per jam. Jika bekerja 40 jam atau lebih, dihitung 8 jam.</p>
-<p>Contoh: kerja 20 jam per minggu dengan upah ₩10.320 → (20 ÷ 40) × 8 × ₩10.320 = ₩41.280 per minggu.</p>
-<h2>Tabel cepat dengan upah minimum 2026 (₩10.320)</h2>
+<p>Contoh: kerja 20 jam per minggu dengan upah ₩10.700 → (20 ÷ 40) × 8 × ₩10.700 = ₩42.800 per minggu.</p>
+<h2>Tabel cepat dengan upah minimum 2027 (₩10.700)</h2>
 <table class="card">
   <tr><td><strong>Jam kerja per minggu</strong></td><td><strong>Per minggu / rata-rata per bulan</strong></td></tr>
   <tr><td>14 jam atau kurang</td><td>₩0</td></tr>
-  <tr><td>15 jam</td><td>₩30.960 / ± ₩134.529</td></tr>
-  <tr><td>20 jam</td><td>₩41.280 / ± ₩179.371</td></tr>
-  <tr><td>30 jam</td><td>₩61.920 / ± ₩269.057</td></tr>
-  <tr><td>40 jam atau lebih</td><td>₩82.560 / ± ₩358.743</td></tr>
+  <tr><td>15 jam</td><td>₩32.100 / ± ₩139.482</td></tr>
+  <tr><td>20 jam</td><td>₩42.800 / ± ₩185.976</td></tr>
+  <tr><td>30 jam</td><td>₩64.200 / ± ₩278.964</td></tr>
+  <tr><td>40 jam atau lebih</td><td>₩85.600 / ± ₩371.952</td></tr>
 </table>
 <h2>Contoh: pekerja paruh waktu</h2>
 <p>Nur bekerja di restoran 4 jam sehari, 5 hari seminggu (20 jam), dengan upah ₩10.320. Selain upah kerja ₩206.400 per minggu, Nur berhak atas uang libur mingguan (20 ÷ 40) × 8 = 4 jam × ₩10.320 = <strong>₩41.280</strong>. Dalam sebulan, uang libur mingguan saja sekitar ₩179.371.</p>
@@ -61,7 +61,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var r = Calc.weeklyHolidayPay({ hourly: num(hourly), weeklyHours: num(hours) });
     pay.textContent = won(r.weeklyHolidayPay);
     msg.innerHTML = !r.eligible ? '<span class="warn">Kurang dari 15 jam per minggu, tidak ada uang libur mingguan.</span>'
-      : r.belowMinimum ? '<span class="warn">Upah per jam di bawah upah minimum 2026 (₩10.320).</span>' : '';
+      : r.belowMinimum ? '<span class="warn">Upah per jam di bawah upah minimum 2027 (₩10.700).</span>' : '';
     hh.textContent = r.holidayHours + ' jam';
     month.textContent = won(r.monthlyHolidayPay);
   }

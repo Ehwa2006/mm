@@ -20,17 +20,17 @@ test('tempat kerja <5 pekerja: tanpa tambahan', () => {
   assert.strictEqual(r.holidayPay, 80000);
 });
 
-test('gaji bersih = kotor - potongan - asrama, konversi Rupiah', () => {
+test('gaji bersih = kotor - potongan - asrama, konversi Rupiah', () => C.withYear(2026, () => {
   const r = C.monthlyPay({ hourly: 10320, overtimeHours: 40, dormDeduction: 200000, exchangeRate: 11.5 });
   assert.strictEqual(r.net, r.gross - r.deductions.total - 200000);
   assert.strictEqual(r.netRupiah, Math.round(r.net * 11.5));
   assert.strictEqual(r.deductions.pension, Math.floor(r.gross * 0.0475 / 10) * 10);
-});
+}));
 
-test('upah di bawah minimum ditandai', () => {
+test('upah di bawah minimum ditandai', () => C.withYear(2026, () => {
   assert.strictEqual(C.monthlyPay({ hourly: 9000 }).belowMinimum, true);
   assert.strictEqual(C.monthlyPay({ hourly: 10320 }).belowMinimum, false);
-});
+}));
 
 test('pesangon 1 tahun, asuransi + selisih = pesangon', () => {
   const r = C.severance({ startDate: '2025-01-01', lastDay: '2025-12-31', wages3m: 9000000 });
@@ -73,7 +73,7 @@ test('cuti tahunan: bulan pertama, 1 tahun 15 hari, 3 tahun 16 hari, maks 25', (
   assert.strictEqual(C.annualLeave({ startDate: '2024-01-01', baseDate: '2026-01-01', hourly: 12000, unusedDays: 5 }).leavePay, 480000);
 });
 
-test('tunjangan pengangguran: batas atas ₩68.100, batas bawah ₩66.048, hari', () => {
+test('tunjangan pengangguran: batas atas ₩68.100, batas bawah ₩66.048, hari', () => C.withYear(2026, () => {
   const hi = C.unemployment({ wages3m: 15000000, periodDays: 92, insuredYears: 5 });
   assert.strictEqual(hi.dailyBenefit, 68100);
   assert.strictEqual(hi.benefitDays, 210);
@@ -81,7 +81,7 @@ test('tunjangan pengangguran: batas atas ₩68.100, batas bawah ₩66.048, hari'
   assert.strictEqual(lo.dailyBenefit, 66048);
   assert.strictEqual(lo.benefitDays, 120);
   assert.strictEqual(C.unemployment({ wages3m: 9000000, insuredYears: 10, over50: true }).benefitDays, 270);
-});
+}));
 
 test('gaji: tanpa asuransi pengangguran tidak ada potongan 고용보험', () => {
   assert.strictEqual(C.monthlyPay({ hourly: 10320, noEmploymentInsurance: true }).deductions.employment, 0);
@@ -171,14 +171,14 @@ test('upah normal per jam: bonus rutin menaikkan dasar lembur', () => {
   assert.strictEqual(r.monthlyOvertimeDifference, Math.round(1000 * 1.5 * 40));
 });
 
-test('tunjangan sakit: masa tunggu 7 hari, maks 150 hari, batas bawah/atas', () => {
+test('tunjangan sakit: masa tunggu 7 hari, maks 150 hari, batas bawah/atas', () => C.withYear(2026, () => {
   assert.deepStrictEqual(C.sicknessBenefit({ daysOff: 20 }), { paidDays: 13, daily: 49540, total: 13 * 49540 });
   assert.strictEqual(C.sicknessBenefit({ daysOff: 5 }).total, 0);
   assert.strictEqual(C.sicknessBenefit({ daysOff: 400 }).paidDays, 150);
   assert.strictEqual(C.sicknessBenefit({ daysOff: 20, scheme: 'wage', avgDailyWage: 100000 }).daily, 60000);
   assert.strictEqual(C.sicknessBenefit({ daysOff: 20, scheme: 'wage', avgDailyWage: 200000 }).daily, 68100);
   assert.strictEqual(C.sicknessBenefit({ daysOff: 20, scheme: 'wage', avgDailyWage: 50000 }).daily, 49540);
-});
+}));
 
 test('akhir tahun: tanggungan menurunkan pajak, tidak pernah negatif', () => {
   const r = C.yearEndDependents({ monthlyGross: 3500000, extraDependents: 2 });
@@ -314,7 +314,7 @@ test('monthsToTarget: bulan untuk mencapai target Rupiah', () => {
   assert.strictEqual(C.monthsToTarget({ monthlyNet: 2450000, monthlyLiving: 0, exchangeRate: 0, targetRupiah: 1 }), null);
 });
 
-test('payslipCheck: lembur dibayar tanpa tambahan 50% terdeteksi', () => {
+test('payslipCheck: lembur dibayar tanpa tambahan 50% terdeteksi', () => C.withYear(2026, () => {
   const r = C.payslipCheck({ basePay: 2156880, baseHours: 209, otHours: 40, otPay: 412800 });
   assert.strictEqual(r.hourly, 10320);
   const ot = r.items.find(i => i.key === 'ot');
@@ -327,9 +327,9 @@ test('payslipCheck: lembur dibayar tanpa tambahan 50% terdeteksi', () => {
   assert.strictEqual(r2.hourly, 11320);
   assert.strictEqual(r2.items.find(i => i.key === 'ot').expected, 169800);
   assert.strictEqual(r2.shortfall, 15000);
-});
+}));
 
-test('payslipCheck: upah minimum, pembulatan kecil, usaha kecil, potongan', () => {
+test('payslipCheck: upah minimum, pembulatan kecil, usaha kecil, potongan', () => C.withYear(2026, () => {
   const low = C.payslipCheck({ basePay: 2100000, baseHours: 209 });
   assert.strictEqual(low.belowMinimum, true);
   assert.strictEqual(low.items[0].shortfall, 2156880 - 2100000);
@@ -341,7 +341,7 @@ test('payslipCheck: upah minimum, pembulatan kecil, usaha kecil, potongan', () =
   assert.strictEqual(ded.expectedDeductions, C.deductions(2156880).total);
   assert.strictEqual(ded.deductionsHigh, true);
   assert.strictEqual(C.payslipCheck({ basePay: 2156880 }).actualDeductions, null);
-});
+}));
 
 test('tanggal penting EPS: batas 3 bulan izin kerja di tempat baru', () => {
   const r = C.epsKeyDates({ jobChangeAppliedDate: '2027-03-10' });
@@ -404,13 +404,13 @@ test('withYear: tarif 2027 (upah minimum 10.700, pensiun 5%, perawatan 13,90%)',
   assert.strictEqual(r27.deductions.pension, 111810);
   assert.strictEqual(r27.deductions.health, 80390);
   assert.strictEqual(r27.deductions.longTermCare, 11170);
-  assert.strictEqual(r27.net, 1991630);
+  assert.strictEqual(r27.deductions.employment, 22360);
   assert.strictEqual(r27.belowMinimum, false);
-  // Setelah withYear, tarif default kembali ke 2026
-  assert.strictEqual(C.monthlyPay({ hourly: 10320, baseHours: 209 }).deductions.pension, 102450);
+  // Tarif default sejak 1 Januari 2027 adalah 2027; withYear(2026) tetap tersedia
+  assert.strictEqual(C.withYear(2026, () => C.monthlyPay({ hourly: 10320, baseHours: 209 }).deductions.pension), 102450);
   assert.strictEqual(C.withYear(2027, () => C.monthlyPay({ hourly: 10320 }).belowMinimum), true);
   // Tahun yang tidak dikenal memakai tarif default
-  assert.strictEqual(C.withYear(1999, () => C.monthlyPay({ hourly: 10320 }).deductions.pension), 102450);
+  assert.strictEqual(C.withYear(1999, () => C.monthlyPay({ hourly: 10700, baseHours: 209 }).deductions.pension), 111810);
 });
 
 test('budget: biaya hidup, kiriman, dan sisa tabungan', () => {
@@ -506,11 +506,11 @@ test('unemployment 2027: batas bawah ₩68.480 lebih tinggi dari batas atas, bat
   assert.strictEqual(r.dailyBenefit, 68480);
   assert.strictEqual(r.cappedAt, 'min');
   // 2026: upah tinggi tetap dibatasi ₩68.100
-  const r26 = C.unemployment({ wages3m: 12000000, periodDays: 92, insuredYears: 4 });
+  const r26 = C.withYear(2026, () => C.unemployment({ wages3m: 12000000, periodDays: 92, insuredYears: 4 }));
   assert.strictEqual(r26.dailyBenefit, 68100);
   assert.strictEqual(r26.cappedAt, 'max');
   // 2026: upah rendah naik ke batas bawah ₩66.048
-  assert.strictEqual(C.unemployment({ wages3m: 8400000, periodDays: 92, insuredYears: 2 }).cappedAt, 'min');
+  assert.strictEqual(C.withYear(2026, () => C.unemployment({ wages3m: 8400000, periodDays: 92, insuredYears: 2 })).cappedAt, 'min');
 });
 
 test('directPurchase: batas bebas bea USD 150, AS USD 200 untuk barang daftar', () => {

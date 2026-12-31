@@ -25,13 +25,13 @@
       pensionMax: 6590000,
       health: 0.03595,             // 7,19% tetap pada 2027
       longTermCare: 0.9994 / 7.19, // 13,90% dari iuran kesehatan (0,9994% dari penghasilan)
-      employment: 0.009,
-      jobSeekMax: 68100,           // belum diumumkan; sementara sama dengan 2026
+      employment: 0.01,            // 2,0% (pekerja 1,0%), disetujui kabinet 29 Des 2026, berlaku 1 Jan 2027
+      jobSeekMax: 68100,           // rencana 103% batas bawah, tanggal berlaku belum jelas
       sicknessFlat: 51360,         // 60% × ₩10.700 × 8 jam
       sicknessMax: 68100
     }
   };
-  var RATES = RATES_BY_YEAR[2026];
+  var RATES = RATES_BY_YEAR[2027];
 
   /* Jalankan fn dengan tarif tahun tertentu, lalu kembalikan tarif default. */
   function withYear(year, fn) {

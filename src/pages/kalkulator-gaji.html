@@ -1,7 +1,7 @@
-<h1>Kalkulator Gaji Bersih Korea 2026</h1>
+<h1>Kalkulator Gaji Bersih Korea 2027</h1>
 <p class="lead">Masukkan upah per jam dan jam lembur per bulan. Hasilnya gaji kotor, semua potongan, dan gaji bersih yang diterima.</p>
 <form class="card grid" onsubmit="return false">
-  <div><label for="hourly">Upah per jam (₩)</label><input id="hourly" inputmode="numeric" data-money value="10.320"><div class="hint">Upah minimum 2026: ₩10.320</div></div>
+  <div><label for="hourly">Upah per jam (₩)</label><input id="hourly" inputmode="numeric" data-money value="10.700"><div class="hint">Upah minimum 2027: ₩10.700</div></div>
   <div><label for="base">Jam dasar per bulan</label><input id="base" type="number" min="0" value="209"><div class="hint">40 jam/minggu = 209 jam</div></div>
   <div><label for="ot">Jam lembur per bulan (연장)</label><input id="ot" type="number" min="0" step="0.5" value="40"></div>
   <div><label for="night">Jam kerja malam per bulan (야간)</label><input id="night" type="number" min="0" step="0.5" value="0"><div class="hint">Jam antara 22.00–06.00. Kerja shift? <a href="{{prefix}}kalkulator-shift/">Hitung di sini</a></div></div>
@@ -11,7 +11,7 @@
   <div><label for="rate">Kurs: 1 Won = berapa Rupiah</label><input id="rate" inputmode="decimal" value="11,5"><div class="hint">Cek kurs hari ini di aplikasi kiriman uang</div></div>
   <div class="check"><input id="small" type="checkbox"><label for="small">Tempat kerja kurang dari 5 pekerja</label></div>
   <div class="check"><input id="agri" type="checkbox"><label for="agri">Pertanian, peternakan, atau perikanan</label></div>
-  <div class="check"><input id="ei" type="checkbox" checked><label for="ei">Ikut asuransi pengangguran (고용보험 0,9%)</label></div>
+  <div class="check"><input id="ei" type="checkbox" checked><label for="ei">Ikut asuransi pengangguran (고용보험 1,0%)</label></div>
 </form>
 <div class="card result">
   <p>Perkiraan gaji bersih per bulan</p>
@@ -42,18 +42,18 @@
   <li><strong>Kerja malam</strong> (22.00–06.00): tambahan upah per jam × 0,5. Jika sekaligus lembur, totalnya × 2.</li>
   <li><strong>Hari libur</strong>: sampai 8 jam × 1,5, lebih dari 8 jam × 2.</li>
 </ul>
-<p>Contoh: upah ₩10.320 dan lembur 40 jam sebulan → 40 × ₩10.320 × 1,5 = ₩619.200.</p>
+<p>Contoh: upah ₩10.700 dan lembur 40 jam sebulan → 40 × ₩10.700 × 1,5 = ₩642.000.</p>
 <h2>Contoh perhitungan lengkap</h2>
-<p>Upah ₩10.320 per jam, 209 jam dasar, 40 jam lembur, 20 jam kerja malam, potongan asrama ₩200.000:</p>
+<p>Upah ₩10.700 per jam (upah minimum 2027), 209 jam dasar, 40 jam lembur, 20 jam kerja malam, potongan asrama ₩200.000:</p>
 <table class="card">
-  <tr><td>Gaji pokok</td><td>₩2.156.880</td></tr>
-  <tr><td>Lembur 40 × ₩10.320 × 1,5</td><td>₩619.200</td></tr>
-  <tr><td>Tambahan malam 20 × ₩10.320 × 0,5</td><td>₩103.200</td></tr>
-  <tr><td><strong>Gaji kotor</strong></td><td><strong>₩2.879.280</strong></td></tr>
-  <tr><td>Pensiun / kesehatan / perawatan / ketenagakerjaan</td><td>₩136.760 / ₩103.510 / ₩13.600 / ₩25.910</td></tr>
-  <tr><td>Pajak penghasilan / pajak daerah</td><td>₩64.300 / ₩6.430</td></tr>
+  <tr><td>Gaji pokok</td><td>₩2.236.300</td></tr>
+  <tr><td>Lembur 40 × ₩10.700 × 1,5</td><td>₩642.000</td></tr>
+  <tr><td>Tambahan malam 20 × ₩10.700 × 0,5</td><td>₩107.000</td></tr>
+  <tr><td><strong>Gaji kotor</strong></td><td><strong>₩2.985.300</strong></td></tr>
+  <tr><td>Pensiun / kesehatan / perawatan / ketenagakerjaan</td><td>₩149.260 / ₩107.320 / ₩14.910 / ₩29.850</td></tr>
+  <tr><td>Pajak penghasilan / pajak daerah</td><td>₩75.430 / ₩7.540</td></tr>
   <tr><td>Asrama</td><td>₩200.000</td></tr>
-  <tr><td><strong>Gaji bersih</strong></td><td><strong>₩2.328.770</strong> (≈ Rp26,8 juta dengan kurs Rp11,5)</td></tr>
+  <tr><td><strong>Gaji bersih</strong></td><td><strong>₩2.400.990</strong> (≈ Rp27,6 juta dengan kurs Rp11,5)</td></tr>
 </table>
 <h2>Kesalahan yang sering terjadi</h2>
 <ul>
@@ -66,7 +66,7 @@
 <p><strong>Kenapa gaji bersih saya sedikit berbeda?</strong><br>Perusahaan memotong pajak memakai tabel resmi (간이세액표), dan sebagian upah lembur pekerja produksi bisa bebas pajak. Jadi pajak sebenarnya bisa sedikit lebih kecil. Kelebihan pajak dikembalikan lewat penyesuaian pajak tahunan (연말정산) setiap Februari.</p>
 <p><strong>Apakah pekerja asing wajib bayar pensiun nasional?</strong><br>Ya, pemegang visa E-9 ikut 국민연금. Uangnya bisa diklaim kembali saat pulang. Hitung perkiraannya di <a href="{{prefix}}pengembalian-pensiun/">kalkulator pengembalian pensiun</a>.</p>
 <p><strong>Kenapa slip gaji saya tidak ada potongan 고용보험?</strong><br>Untuk pekerja E-9, bagian tunjangan pengangguran (실업급여) dari asuransi ketenagakerjaan hanya berlaku jika Anda mendaftar. Jika tidak ada potongan 0,9%, Anda belum ikut dan tidak bisa menerima <a href="{{prefix}}tunjangan-pengangguran/">tunjangan pengangguran</a>.</p>
-<p><strong>Upah saya di bawah ₩10.320 per jam, apakah boleh?</strong><br>Tidak. Laporkan ke kantor ketenagakerjaan (고용노동부, telepon 1350). Untuk konsultasi dalam bahasa Indonesia, hubungi Pusat Konsultasi Pekerja Asing (외국인력상담센터) di 1577-0071 atau pusat dukungan pekerja asing.</p>
+<p><strong>Upah saya di bawah ₩10.700 per jam, apakah boleh?</strong><br>Tidak. Laporkan ke kantor ketenagakerjaan (고용노동부, telepon 1350). Untuk konsultasi dalam bahasa Indonesia, hubungi Pusat Konsultasi Pekerja Asing (외국인력상담센터) di 1577-0071 atau pusat dukungan pekerja asing.</p>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
   function run() {
@@ -74,7 +74,7 @@ document.addEventListener('DOMContentLoaded', function () {
       holidayHours: num(hol), holidayOver8Hours: num(hol8), dormDeduction: num(dorm), exchangeRate: num(rate), smallWorkplace: small.checked, agriculture: agri.checked, noEmploymentInsurance: !ei.checked });
     net.textContent = won(r.net);
     netRp.textContent = r.netRupiah ? '≈ ' + rp(r.netRupiah) : '';
-    msg.innerHTML = r.belowMinimum ? '<span class="warn">Upah per jam di bawah upah minimum 2026 (₩10.320).</span>' : '';
+    msg.innerHTML = r.belowMinimum ? '<span class="warn">Upah per jam di bawah upah minimum 2027 (₩10.700).</span>' : '';
     basePay.textContent = won(r.basePay); otPay.textContent = won(r.overtimePay);
     nightPay.textContent = won(r.nightPay); holPay.textContent = won(r.holidayPay);
     gross.textContent = won(r.gross);
